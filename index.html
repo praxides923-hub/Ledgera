@@ -1,19 +1,18 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Ledgera | Business Intelligence & Operations</title>
+<title>Ledgera | Business OS</title>
 
 <style>
-* {
-  box-sizing: border-box;
-}
+* { box-sizing: border-box; }
 
 body {
   margin: 0;
   background: #0b1426;
-  color: #ffffff;
+  color: white;
   font-family: Arial, sans-serif;
 }
 
@@ -42,16 +41,12 @@ header {
 h1 {
   font-size: 42px;
   line-height: 1.15;
-  margin-bottom: 20px;
 }
 
-h1 span {
-  color: #52e3b5;
-}
+h1 span { color: #52e3b5; }
 
 p {
   color: #a8b6cb;
-  font-size: 17px;
   line-height: 1.6;
 }
 
@@ -63,6 +58,7 @@ p {
   color: #0b1426;
   border-radius: 8px;
   font-weight: bold;
+  text-decoration: none;
 }
 
 .section {
@@ -77,8 +73,47 @@ p {
   margin-top: 16px;
 }
 
-.card h3 {
+.card h3 { color: #52e3b5; }
+
+.dashboard {
+  padding: 40px 6% 70px;
+  border-top: 1px solid #24334a;
+}
+
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(135px, 1fr));
+  gap: 12px;
+  margin-top: 25px;
+}
+
+.metric {
+  background: #142239;
+  border: 1px solid #283a55;
+  border-radius: 12px;
+  padding: 18px;
+}
+
+.metric small { color: #a8b6cb; }
+
+.metric strong {
+  display: block;
+  font-size: 23px;
   color: #52e3b5;
+  margin-top: 12px;
+}
+
+.bar {
+  height: 12px;
+  background: #24334a;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.bar span {
+  display: block;
+  height: 100%;
+  background: #52e3b5;
 }
 
 footer {
@@ -89,16 +124,10 @@ footer {
 }
 
 @media (min-width: 800px) {
-  h1 {
-    font-size: 64px;
-  }
-
-  .hero {
-    padding: 120px 10% 80px;
-  }
-
-  .section {
-    padding: 20px 10% 80px;
+  h1 { font-size: 64px; }
+  .hero, .section, .dashboard {
+    padding-left: 10%;
+    padding-right: 10%;
   }
 }
 </style>
@@ -123,7 +152,9 @@ footer {
     manage operations and make smarter decisions.
   </p>
 
-  <div class="button">Business Command Center</div>
+  <a class="button" href="#dashboard">
+    Open Demo Command Center
+  </a>
 </section>
 
 <section class="section">
@@ -131,23 +162,73 @@ footer {
 
   <div class="card">
     <h3>01 / Business Intelligence</h3>
-    <p>Turn business records into clear, actionable insights.</p>
+    <p>Turn business records into clear insights.</p>
   </div>
 
   <div class="card">
     <h3>02 / Stock & Inventory</h3>
-    <p>Understand stock movement and identify business gaps.</p>
+    <p>Understand stock movement.</p>
   </div>
 
   <div class="card">
     <h3>03 / Financial Control</h3>
-    <p>Track business performance and improve visibility.</p>
+    <p>Track business performance.</p>
   </div>
 
   <div class="card">
     <h3>04 / Operations Automation</h3>
-    <p>Reduce repetitive work and simplify daily operations.</p>
+    <p>Simplify daily operations.</p>
   </div>
+</section>
+
+<section class="dashboard" id="dashboard">
+
+  <div class="tag">LEDGERA BUSINESS OS / DEMO</div>
+
+  <h2>Business Command Center</h2>
+
+  <p>Example Hardware Store — Demo Data Only</p>
+
+  <div class="dashboard-grid">
+
+    <div class="metric">
+      <small>Total Sales</small>
+      <strong>KSh 120,000</strong>
+    </div>
+
+    <div class="metric">
+      <small>Gross Profit</small>
+      <strong>KSh 28,000</strong>
+    </div>
+
+    <div class="metric">
+      <small>Stock Items</small>
+      <strong>245</strong>
+    </div>
+
+    <div class="metric">
+      <small>Low Stock</small>
+      <strong>12</strong>
+    </div>
+
+  </div>
+
+  <div class="card">
+    <h3>Business Performance</h3>
+    <p>Sales progress — illustrative target</p>
+    <div class="bar"><span style="width:75%"></span></div>
+    <p>75% of sample target</p>
+  </div>
+
+  <div class="card">
+    <h3>Inventory Overview</h3>
+    <p>Cement — Sufficient stock</p>
+    <p>Paint — Sufficient stock</p>
+    <p>Steel — Review stock</p>
+  </div>
+
+  <a class="button" href="#">Back to Home</a>
+
 </section>
 
 <footer>
@@ -156,3 +237,5 @@ footer {
 
 </body>
 </html>
+
+    
