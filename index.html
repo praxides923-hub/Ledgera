@@ -4,238 +4,109 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Ledgera | Business OS</title>
-
+<title>Ledgera Business OS</title>
 <style>
-* { box-sizing: border-box; }
-
-body {
-  margin: 0;
-  background: #0b1426;
-  color: white;
-  font-family: Arial, sans-serif;
-}
-
-header {
-  padding: 22px 6%;
-  border-bottom: 1px solid #24334a;
-}
-
-.logo {
-  color: #52e3b5;
-  font-size: 24px;
-  font-weight: bold;
-  letter-spacing: 3px;
-}
-
-.hero {
-  padding: 80px 6% 60px;
-}
-
-.tag {
-  color: #52e3b5;
-  font-size: 12px;
-  letter-spacing: 2px;
-}
-
-h1 {
-  font-size: 42px;
-  line-height: 1.15;
-}
-
-h1 span { color: #52e3b5; }
-
-p {
-  color: #a8b6cb;
-  line-height: 1.6;
-}
-
-.button {
-  display: inline-block;
-  margin-top: 20px;
-  padding: 15px 24px;
-  background: #52e3b5;
-  color: #0b1426;
-  border-radius: 8px;
-  font-weight: bold;
-  text-decoration: none;
-}
-
-.section {
-  padding: 20px 6% 60px;
-}
-
-.card {
-  background: #142239;
-  border: 1px solid #283a55;
-  border-radius: 14px;
-  padding: 24px;
-  margin-top: 16px;
-}
-
-.card h3 { color: #52e3b5; }
-
-.dashboard {
-  padding: 40px 6% 70px;
-  border-top: 1px solid #24334a;
-}
-
-.dashboard-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(135px, 1fr));
-  gap: 12px;
-  margin-top: 25px;
-}
-
-.metric {
-  background: #142239;
-  border: 1px solid #283a55;
-  border-radius: 12px;
-  padding: 18px;
-}
-
-.metric small { color: #a8b6cb; }
-
-.metric strong {
-  display: block;
-  font-size: 23px;
-  color: #52e3b5;
-  margin-top: 12px;
-}
-
-.bar {
-  height: 12px;
-  background: #24334a;
-  border-radius: 8px;
-  overflow: hidden;
-}
-
-.bar span {
-  display: block;
-  height: 100%;
-  background: #52e3b5;
-}
-
-footer {
-  border-top: 1px solid #24334a;
-  padding: 24px 6%;
-  color: #8291a8;
-  font-size: 13px;
-}
-
-@media (min-width: 800px) {
-  h1 { font-size: 64px; }
-  .hero, .section, .dashboard {
-    padding-left: 10%;
-    padding-right: 10%;
-  }
+*{box-sizing:border-box}
+body{margin:0;background:#0b1426;color:#fff;font-family:Arial,sans-serif}
+header{padding:20px 6%;border-bottom:1px solid #263750;display:flex;justify-content:space-between;align-items:center}
+.logo{color:#52e3b5;font-size:23px;font-weight:bold;letter-spacing:3px}
+.tag{font-size:11px;color:#52e3b5;letter-spacing:2px}
+.hero{padding:65px 6%}
+h1{font-size:38px;line-height:1.2}
+h1 span{color:#52e3b5}
+p{color:#a8b6cb;line-height:1.6}
+.btn{display:inline-block;background:#52e3b5;color:#0b1426;padding:14px 20px;border-radius:8px;text-decoration:none;font-weight:bold;margin-top:15px}
+.dashboard{padding:30px 5%;border-top:1px solid #263750}
+.top{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+h2{font-size:25px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:22px}
+.card{background:#142239;border:1px solid #293c58;border-radius:12px;padding:18px;margin-top:14px}
+.card small{color:#a8b6cb}
+.card strong{display:block;color:#52e3b5;font-size:23px;margin-top:12px}
+.positive{color:#52e3b5;font-size:12px}
+.bar{height:10px;background:#293c58;border-radius:8px;margin-top:12px;overflow:hidden}
+.bar span{display:block;background:#52e3b5;height:100%;border-radius:8px}
+.activity{border-bottom:1px solid #293c58;padding:12px 0;color:#c1ccda;font-size:14px}
+footer{padding:25px 6%;border-top:1px solid #263750;color:#8291a8;font-size:12px}
+@media(min-width:750px){
+.hero{padding:90px 10%}
+.dashboard{padding:40px 10%}
+h1{font-size:58px}
+.grid{grid-template-columns:repeat(4,minmax(0,1fr))}
 }
 </style>
 </head>
-
 <body>
 
 <header>
-  <div class="logo">LEDGERA</div>
+<div class="logo">LEDGERA</div>
+<div class="tag">BUSINESS OS</div>
 </header>
 
 <section class="hero">
-  <div class="tag">BUSINESS INTELLIGENCE & OPERATIONS</div>
-
-  <h1>
-    Know your business.<br>
-    <span>Grow with confidence.</span>
-  </h1>
-
-  <p>
-    Ledgera helps businesses understand their numbers,
-    manage operations and make smarter decisions.
-  </p>
-
-  <a class="button" href="#dashboard">
-    Open Demo Command Center
-  </a>
+<div class="tag">BUSINESS INTELLIGENCE & OPERATIONS</div>
+<h1>One system.<br><span>Better business decisions.</span></h1>
+<p>Understand performance, manage operations and make smarter decisions with Ledgera.</p>
+<a class="btn" href="#overview">Open Business Dashboard</a>
 </section>
 
-<section class="section">
-  <h2>What Ledgera Does</h2>
+<section class="dashboard" id="overview">
+<div class="top">
+<div>
+<div class="tag">LEDGERA / OVERVIEW</div>
+<h2>Business Overview</h2>
+<p>Your business at a glance.</p>
+</div>
+<div class="tag">DEMO DATA</div>
+</div>
 
-  <div class="card">
-    <h3>01 / Business Intelligence</h3>
-    <p>Turn business records into clear insights.</p>
-  </div>
+<div class="grid">
+<div class="card">
+<small>Total Revenue</small>
+<strong>KSh 250,000</strong>
+<div class="positive">Sample figure</div>
+</div>
+<div class="card">
+<small>Total Expenses</small>
+<strong>KSh 140,000</strong>
+<div class="positive">Sample figure</div>
+</div>
+<div class="card">
+<small>Net Profit</small>
+<strong>KSh 110,000</strong>
+<div class="positive">Sample figure</div>
+</div>
+<div class="card">
+<small>Business Transactions</small>
+<strong>186</strong>
+<div class="positive">Sample figure</div>
+</div>
+</div>
 
-  <div class="card">
-    <h3>02 / Stock & Inventory</h3>
-    <p>Understand stock movement.</p>
-  </div>
+<div class="card">
+<h3>Business Performance</h3>
+<p>Illustrative performance indicator</p>
+<div class="bar"><span style="width:75%"></span></div>
+<p>75% sample progress</p>
+</div>
 
-  <div class="card">
-    <h3>03 / Financial Control</h3>
-    <p>Track business performance.</p>
-  </div>
+<div class="card">
+<h3>Financial Summary</h3>
+<div class="activity">Revenue <strong>KSh 250,000</strong></div>
+<div class="activity">Expenses <strong>KSh 140,000</strong></div>
+<div class="activity">Net Profit <strong>KSh 110,000</strong></div>
+</div>
 
-  <div class="card">
-    <h3>04 / Operations Automation</h3>
-    <p>Simplify daily operations.</p>
-  </div>
-</section>
-
-<section class="dashboard" id="dashboard">
-
-  <div class="tag">LEDGERA BUSINESS OS / DEMO</div>
-
-  <h2>Business Command Center</h2>
-
-  <p>Example Hardware Store — Demo Data Only</p>
-
-  <div class="dashboard-grid">
-
-    <div class="metric">
-      <small>Total Sales</small>
-      <strong>KSh 120,000</strong>
-    </div>
-
-    <div class="metric">
-      <small>Gross Profit</small>
-      <strong>KSh 28,000</strong>
-    </div>
-
-    <div class="metric">
-      <small>Stock Items</small>
-      <strong>245</strong>
-    </div>
-
-    <div class="metric">
-      <small>Low Stock</small>
-      <strong>12</strong>
-    </div>
-
-  </div>
-
-  <div class="card">
-    <h3>Business Performance</h3>
-    <p>Sales progress — illustrative target</p>
-    <div class="bar"><span style="width:75%"></span></div>
-    <p>75% of sample target</p>
-  </div>
-
-  <div class="card">
-    <h3>Inventory Overview</h3>
-    <p>Cement — Sufficient stock</p>
-    <p>Paint — Sufficient stock</p>
-    <p>Steel — Review stock</p>
-  </div>
-
-  <a class="button" href="#">Back to Home</a>
-
+<div class="card">
+<h3>Recent Activity</h3>
+<div class="activity">Sales overview — Sample record</div>
+<div class="activity">Expense overview — Sample record</div>
+<div class="activity">Inventory overview — Sample record</div>
+</div>
 </section>
 
 <footer>
-  © 2026 Ledgera Technologies
+© 2026 Ledgera Technologies. All rights reserved.
 </footer>
-
 </body>
 </html>
-
-    
