@@ -4,40 +4,39 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Ledgera Business OS</title>
+<title>Ledgera | Business OS</title>
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#0b1426;color:#fff;font-family:Arial,sans-serif}
-header{padding:20px 6%;border-bottom:1px solid #263750;display:flex;justify-content:space-between;align-items:center}
-.logo{color:#52e3b5;font-size:23px;font-weight:bold;letter-spacing:3px}
+header{padding:20px 6%;border-bottom:1px solid #293c58;display:flex;justify-content:space-between;align-items:center}
+.logo{color:#52e3b5;font-size:24px;font-weight:bold;letter-spacing:3px}
 .tag{font-size:11px;color:#52e3b5;letter-spacing:2px}
-.hero{padding:65px 6%}
+.hero{padding:55px 6%}
 h1{font-size:38px;line-height:1.2}
 h1 span{color:#52e3b5}
 p{color:#a8b6cb;line-height:1.6}
-.btn{display:inline-block;background:#52e3b5;color:#0b1426;padding:14px 20px;border-radius:8px;text-decoration:none;font-weight:bold;margin-top:15px}
-.dashboard{padding:30px 5%;border-top:1px solid #263750}
-.top{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
-h2{font-size:25px}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:22px}
-.card{background:#142239;border:1px solid #293c58;border-radius:12px;padding:18px;margin-top:14px}
+.btn{display:inline-block;background:#52e3b5;color:#0b1426;padding:13px 18px;border:0;border-radius:8px;text-decoration:none;font-weight:bold;cursor:pointer}
+.dashboard{padding:30px 5%;border-top:1px solid #293c58}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.card{background:#142239;border:1px solid #293c58;border-radius:12px;padding:18px;margin:12px 0}
 .card small{color:#a8b6cb}
-.card strong{display:block;color:#52e3b5;font-size:23px;margin-top:12px}
-.positive{color:#52e3b5;font-size:12px}
-.bar{height:10px;background:#293c58;border-radius:8px;margin-top:12px;overflow:hidden}
-.bar span{display:block;background:#52e3b5;height:100%;border-radius:8px}
-.activity{border-bottom:1px solid #293c58;padding:12px 0;color:#c1ccda;font-size:14px}
-footer{padding:25px 6%;border-top:1px solid #263750;color:#8291a8;font-size:12px}
+.card strong{display:block;color:#52e3b5;font-size:22px;margin-top:10px}
+input,select{width:100%;padding:13px;margin:8px 0 15px;background:#0b1426;color:white;border:1px solid #40536c;border-radius:7px}
+label{color:#b9c6d8;font-size:14px}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{text-align:left;padding:12px 7px;border-bottom:1px solid #293c58}
+th{color:#52e3b5}
+.table-wrap{overflow-x:auto}
+footer{padding:25px 6%;border-top:1px solid #293c58;color:#8291a8;font-size:12px}
 @media(min-width:750px){
-.hero{padding:90px 10%}
+.hero{padding:80px 10%}
 .dashboard{padding:40px 10%}
-h1{font-size:58px}
+h1{font-size:55px}
 .grid{grid-template-columns:repeat(4,minmax(0,1fr))}
 }
 </style>
 </head>
 <body>
-
 <header>
 <div class="logo">LEDGERA</div>
 <div class="tag">BUSINESS OS</div>
@@ -45,68 +44,99 @@ h1{font-size:58px}
 
 <section class="hero">
 <div class="tag">BUSINESS INTELLIGENCE & OPERATIONS</div>
-<h1>One system.<br><span>Better business decisions.</span></h1>
-<p>Understand performance, manage operations and make smarter decisions with Ledgera.</p>
-<a class="btn" href="#overview">Open Business Dashboard</a>
+<h1>Manage your business.<br><span>Understand every sale.</span></h1>
+<p>One platform for business performance, sales and operations.</p>
+<a class="btn" href="#sales">Open Sales Management</a>
 </section>
 
-<section class="dashboard" id="overview">
-<div class="top">
-<div>
-<div class="tag">LEDGERA / OVERVIEW</div>
-<h2>Business Overview</h2>
-<p>Your business at a glance.</p>
-</div>
-<div class="tag">DEMO DATA</div>
-</div>
+<section class="dashboard" id="sales">
+<div class="tag">LEDGERA / SALES</div>
+<h2>Sales Management</h2>
+<p>Record and review business sales. This is a demonstration stored in this browser only.</p>
 
 <div class="grid">
-<div class="card">
-<small>Total Revenue</small>
-<strong>KSh 250,000</strong>
-<div class="positive">Sample figure</div>
-</div>
-<div class="card">
-<small>Total Expenses</small>
-<strong>KSh 140,000</strong>
-<div class="positive">Sample figure</div>
-</div>
-<div class="card">
-<small>Net Profit</small>
-<strong>KSh 110,000</strong>
-<div class="positive">Sample figure</div>
-</div>
-<div class="card">
-<small>Business Transactions</small>
-<strong>186</strong>
-<div class="positive">Sample figure</div>
-</div>
+<div class="card"><small>Total Sales</small><strong id="total">KSh 0</strong></div>
+<div class="card"><small>Transactions</small><strong id="count">0</strong></div>
+<div class="card"><small>Average Sale</small><strong id="average">KSh 0</strong></div>
+<div class="card"><small>Today's Sales</small><strong id="today">KSh 0</strong></div>
 </div>
 
 <div class="card">
-<h3>Business Performance</h3>
-<p>Illustrative performance indicator</p>
-<div class="bar"><span style="width:75%"></span></div>
-<p>75% sample progress</p>
+<h3>Record a Sale</h3>
+<form id="saleForm">
+<label>Product or service</label>
+<input id="product" placeholder="Enter product name" required>
+<label>Sale amount (KSh)</label>
+<input id="amount" type="number" min="1" step="0.01" placeholder="Enter amount" required>
+<label>Payment method</label>
+<select id="payment">
+<option>Cash</option>
+<option>M-Pesa</option>
+<option>Bank</option>
+<option>Other</option>
+</select>
+<button class="btn" type="submit">Save Sale</button>
+</form>
 </div>
 
 <div class="card">
-<h3>Financial Summary</h3>
-<div class="activity">Revenue <strong>KSh 250,000</strong></div>
-<div class="activity">Expenses <strong>KSh 140,000</strong></div>
-<div class="activity">Net Profit <strong>KSh 110,000</strong></div>
+<h3>Sales Transactions</h3>
+<div class="table-wrap">
+<table>
+<thead><tr><th>Product</th><th>Amount</th><th>Payment</th><th>Date</th></tr></thead>
+<tbody id="records">
+<tr><td colspan="4">No sales recorded yet.</td></tr>
+</tbody>
+</table>
 </div>
-
-<div class="card">
-<h3>Recent Activity</h3>
-<div class="activity">Sales overview — Sample record</div>
-<div class="activity">Expense overview — Sample record</div>
-<div class="activity">Inventory overview — Sample record</div>
 </div>
 </section>
 
-<footer>
-© 2026 Ledgera Technologies. All rights reserved.
-</footer>
+<footer>© 2026 Ledgera Technologies</footer>
+
+<script>
+const sales=[];
+const money=n=>"KSh "+n.toLocaleString("en-KE",{maximumFractionDigits:2});
+
+function update(){
+const total=sales.reduce((s,x)=>s+x.amount,0);
+document.getElementById("total").textContent=money(total);
+document.getElementById("count").textContent=sales.length;
+document.getElementById("average").textContent=money(sales.length?total/sales.length:0);
+const today=new Date().toLocaleDateString();
+document.getElementById("today").textContent=money(sales.filter(x=>x.date===today).reduce((s,x)=>s+x.amount,0));
+const body=document.getElementById("records");
+body.innerHTML="";
+if(!sales.length){
+body.innerHTML='<tr><td colspan="4">No sales recorded yet.</td></tr>';
+return;
+}
+sales.slice().reverse().forEach(x=>{
+const tr=document.createElement("tr");
+[x.product,money(x.amount),x.payment,x.date].forEach(value=>{
+const td=document.createElement("td");
+td.textContent=value;
+tr.appendChild(td);
+});
+body.appendChild(tr);
+});
+}
+
+document.getElementById("saleForm").addEventListener("submit",function(e){
+e.preventDefault();
+const product=document.getElementById("product").value.trim();
+const amount=Number(document.getElementById("amount").value);
+if(!product||!Number.isFinite(amount)||amount<=0)return;
+sales.push({
+product:product,
+amount:amount,
+payment:document.getElementById("payment").value,
+date:new Date().toLocaleDateString()
+});
+this.reset();
+update();
+});
+update();
+</script>
 </body>
 </html>
