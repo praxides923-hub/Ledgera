@@ -460,4 +460,83 @@ function icon(id,k,label){const e=document.getElementById(id);if(e&&!e.querySele
 icon('lcAccount','account','Account');icon('lcSettings','settings','Settings');icon('lcSearch','search','');icon('topHardware','audit','Hardware Audit & Services');
 const panel=document.getElementById('lcPanel');if(panel)new MutationObserver(()=>{const e=document.getElementById('lcAssistantEntry');if(e&&!e.querySelector('.lgIcon'))e.innerHTML=svg('assistant')+'<span>Ledgera AI Assistant<small>Navigation, voice, screen preview and preferences</small></span>';}).observe(panel,{childList:true,subtree:true});
 })();
-</script></body></html>
+</script>
+<style id="commercial-revenue-centre-style">
+#commercialDesk{display:none;position:fixed;inset:0;z-index:100001;background:#f7f4f2;color:#34242b;overflow:auto;padding:18px}
+#commercialDesk.open{display:block}
+#commercialDesk .cdHead{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;border-bottom:1px solid #d8cbd0;padding-bottom:12px}
+#commercialDesk .cdHead h2{margin:4px 0;color:#651b35}
+#commercialDesk .cdBtn{padding:9px 12px;border:1px solid #bdaab1;border-radius:4px;background:#fff;color:#651b35;cursor:pointer}
+#commercialDesk .cdPrimary{background:#651b35;color:#fff;border-color:#651b35}
+#commercialDesk .cdTabs{display:flex;gap:6px;flex-wrap:wrap;margin:14px 0}
+#commercialDesk .cdTabs button.active{background:#651b35;color:#fff}
+#commercialDesk .cdGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin:12px 0}
+#commercialDesk .cdCard,#commercialDesk .cdPanel{background:#fff;border:1px solid #ded3d7;border-radius:5px;padding:13px;min-width:0}
+#commercialDesk .cdCard small{color:#76666d}#commercialDesk .cdCard strong{display:block;font-size:21px;margin-top:7px;color:#651b35}
+#commercialDesk label{display:block;font-size:13px;margin:9px 0;color:#59454e}
+#commercialDesk input,#commercialDesk select{display:block;width:100%;padding:9px;border:1px solid #cdbdc4;border-radius:3px;background:white;color:#34242b}
+#commercialDesk table{width:100%;border-collapse:collapse;background:#fff;font-size:13px}
+#commercialDesk th,#commercialDesk td{padding:9px;border:1px solid #e2d9dc;text-align:left}
+#commercialDesk .cdTable{overflow:auto;margin-top:10px}
+#commercialDesk .cdMuted{color:#75666c;font-size:12px}
+@media(max-width:600px){#commercialDesk{padding:10px}#commercialDesk table{min-width:650px}}
+</style>
+<section id="commercialDesk" aria-label="Commercial and Revenue Centre">
+ <div class="cdHead"><div><small>LEDGERA / COMMERCIAL CONTROL</small><h2>Commercial & Revenue Centre</h2><div class="cdMuted">Client charges, invoices, payments, service packages and recurring fees</div></div><button class="cdBtn" id="cdClose">Close ×</button></div>
+ <div class="cdTabs" id="cdTabs">
+  <button class="cdBtn active" data-tab="overview">Overview</button><button class="cdBtn" data-tab="clients">Client accounts</button><button class="cdBtn" data-tab="invoices">Invoices</button><button class="cdBtn" data-tab="payments">Payments</button><button class="cdBtn" data-tab="plans">Subscriptions & packages</button><button class="cdBtn" data-tab="pricing">Pricing control</button>
+ </div><div id="cdContent"></div>
+ <p class="cdMuted">Prototype note: records are saved in this browser on this device. This is not connected to M-Pesa, a bank, an online payment gateway, or automatic recurring collection. Confirm actual receipts before marking an invoice paid.</p>
+</section>
+<script id="commercial-revenue-centre-v1">
+(()=>{
+const $=id=>document.getElementById(id), desk=$('commercialDesk'); if(!desk)return;
+const key='ledgera_commercial_v1';
+let db={clients:[],invoices:[],payments:[],plans:[]};
+try{db={...db,...JSON.parse(localStorage.getItem(key)||'{}')}}catch{}
+const save=()=>{try{localStorage.setItem(key,JSON.stringify(db));}catch(e){alert('Could not save in this browser. Export or back up your records.')}};
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const kes=n=>'KES '+Number(n||0).toLocaleString('en-KE',{maximumFractionDigits:2});
+const totalPaid=id=>db.payments.filter(p=>p.invoiceId===id).reduce((a,p)=>a+Number(p.amount),0);
+const due=i=>Math.max(0,Number(i.amount)-totalPaid(i.id));
+let tab='overview';
+function addClient(){const name=$('cdClientName').value.trim();if(!name)return alert('Enter the client or business name.');db.clients.push({id:'CL-'+Date.now(),name,contact:$('cdClientContact').value.trim(),email:$('cdClientEmail').value.trim()});save();render();}
+function addInvoice(){const clientId=$('cdInvoiceClient').value,service=$('cdService').value.trim(),amount=Number($('cdAmount').value),date=$('cdDueDate').value;if(!clientId||!service||!(amount>0)||!date)return alert('Choose a client and enter service, positive amount and due date.');db.invoices.push({id:'INV-'+Date.now(),clientId,service,amount,date,created:new Date().toISOString().slice(0,10)});save();render();}
+function addPayment(){const invoiceId=$('cdPayInvoice').value,amount=Number($('cdPayAmount').value),reference=$('cdPayRef').value.trim();const inv=db.invoices.find(x=>x.id===invoiceId);if(!inv||!(amount>0)||!reference)return alert('Choose an invoice and enter a positive payment and transaction reference.');if(amount>due(inv))return alert('Payment exceeds the outstanding invoice balance.');db.payments.push({id:'PAY-'+Date.now(),invoiceId,amount,reference,date:new Date().toISOString().slice(0,10)});save();render();}
+function clientName(id){return db.clients.find(c=>c.id===id)?.name||'Unknown client'}
+function invoiceStatus(i){const d=due(i);return d===0?'Paid':d<i.amount?'Part-paid':i.date<new Date().toISOString().slice(0,10)?'Overdue':'Unpaid'}
+function options(items,placeholder){return '<option value="">'+placeholder+'</option>'+items.map(x=>'<option value="'+esc(x.id)+'">'+esc(x.name||x.id)+'</option>').join('')}
+function table(headers,rows){return '<div class="cdTable"><table><thead><tr>'+headers.map(x=>'<th>'+x+'</th>').join('')+'</tr></thead><tbody>'+(rows.length?rows.map(r=>'<tr>'+r.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join(''):'<tr><td colspan="'+headers.length+'">No records yet.</td></tr>')+'</tbody></table></div>'}
+function render(){
+$('cdTabs').querySelectorAll('button').forEach(b=>b.classList.toggle('active',b.dataset.tab===tab));
+const outstanding=db.invoices.reduce((a,i)=>a+due(i),0),collected=db.payments.reduce((a,p)=>a+p.amount,0);
+let html='';
+if(tab==='overview'){
+html='<div class="cdGrid">'+[['Clients',db.clients.length],['Invoices',db.invoices.length],['Payments recorded',kes(collected)],['Outstanding',kes(outstanding)]].map(x=>'<div class="cdCard"><small>'+x[0]+'</small><strong>'+x[1]+'</strong></div>').join('')+'</div><div class="cdPanel"><h3>Commercial workflow</h3><p>1. Register the client → 2. Select an approved service price → 3. Issue an invoice → 4. Record the payment reference → 5. Reconcile and approve service activation.</p><p class="cdMuted">Revenue shown here means payments recorded in Ledgera, not independently verified bank or M-Pesa settlements.</p></div>'+table(['Invoice','Client','Service','Amount','Outstanding','Due date','Status'],db.invoices.map(i=>[esc(i.id),esc(clientName(i.clientId)),esc(i.service),kes(i.amount),kes(due(i)),esc(i.date),invoiceStatus(i)]));
+}else if(tab==='clients'){
+html='<div class="cdPanel"><h3>Register client account</h3><label>Business / client name<input id="cdClientName" placeholder="e.g. Bungoma Hardware"></label><label>Phone / contact<input id="cdClientContact" placeholder="Client contact"></label><label>Email (optional)<input id="cdClientEmail" type="email" placeholder="Email address"></label><button class="cdBtn cdPrimary" id="cdAddClient">Save client</button></div>'+table(['Client ID','Client','Contact','Email','Invoices'],db.clients.map(c=>[esc(c.id),esc(c.name),esc(c.contact),esc(c.email),db.invoices.filter(i=>i.clientId===c.id).length]));
+}else if(tab==='invoices'){
+html='<div class="cdPanel"><h3>Create client invoice</h3><label>Client<select id="cdInvoiceClient">'+options(db.clients,'Choose client')+'</select></label><label>Service / package<input id="cdService" placeholder="Hardware Profit & Stock Audit"></label><label>Amount (KES)<input id="cdAmount" type="number" min="1" step="0.01"></label><label>Payment due date<input id="cdDueDate" type="date"></label><button class="cdBtn cdPrimary" id="cdAddInvoice">Create invoice</button></div>'+table(['Invoice','Client','Service','Amount','Paid','Balance','Due','Status'],db.invoices.map(i=>[esc(i.id),esc(clientName(i.clientId)),esc(i.service),kes(i.amount),kes(i.amount-due(i)),kes(due(i)),esc(i.date),invoiceStatus(i)]));
+}else if(tab==='payments'){
+const open=db.invoices.filter(i=>due(i)>0);
+html='<div class="cdPanel"><h3>Record received payment</h3><label>Invoice<select id="cdPayInvoice">'+options(open.map(i=>({id:i.id,name:i.id+' — '+clientName(i.clientId)+' — '+kes(due(i))+' due'})),'Choose unpaid invoice')+'</select></label><label>Amount received (KES)<input id="cdPayAmount" type="number" min="0.01" step="0.01"></label><label>Payment reference / receipt number<input id="cdPayRef" placeholder="M-Pesa transaction code or receipt reference"></label><button class="cdBtn cdPrimary" id="cdAddPayment">Record payment</button></div>'+table(['Payment ID','Invoice','Client','Amount','Reference','Date'],db.payments.map(p=>[esc(p.id),esc(p.invoiceId),esc(clientName(db.invoices.find(i=>i.id===p.invoiceId)?.clientId)),kes(p.amount),esc(p.reference),esc(p.date)]));
+}else if(tab==='plans'){
+html='<div class="cdPanel"><h3>Subscription & service package register</h3><p>Use this register to define recurring client agreements. It does not automatically charge clients or renew contracts.</p><label>Client<select id="cdPlanClient">'+options(db.clients,'Choose client')+'</select></label><label>Package name<input id="cdPlanName" placeholder="Monthly stock and profit monitoring"></label><label>Recurring fee (KES)<input id="cdPlanFee" type="number" min="1" step="0.01"></label><label>Billing frequency<select id="cdPlanFrequency"><option>Monthly</option><option>Quarterly</option><option>Annually</option></select></label><label>Next review / billing date<input id="cdPlanDate" type="date"></label><button class="cdBtn cdPrimary" id="cdAddPlan">Save package agreement</button></div>'+table(['Client','Package','Fee','Frequency','Next date'],db.plans.map(p=>[esc(clientName(p.clientId)),esc(p.name),kes(p.fee),esc(p.frequency),esc(p.date)]));
+}else{
+html='<div class="cdPanel"><h3>Pricing control</h3><p>Maintain approved prices here before quoting clients. Actual price approval remains with the business owner.</p><label>Service / package<input id="cdPriceName" placeholder="Hardware Profit & Stock Audit"></label><label>Approved price (KES)<input id="cdPriceAmount" type="number" min="1" step="0.01"></label><button class="cdBtn cdPrimary" id="cdSavePrice">Save approved price</button></div>'+table(['Service','Approved price'],(db.prices||[]).map(p=>[esc(p.name),kes(p.amount)]));
+}
+$('cdContent').innerHTML=html;
+const bind=(id,fn)=>{const e=$(id);if(e)e.onclick=fn};
+bind('cdAddClient',addClient);bind('cdAddInvoice',addInvoice);bind('cdAddPayment',addPayment);
+bind('cdAddPlan',()=>{const clientId=$('cdPlanClient').value,name=$('cdPlanName').value.trim(),fee=Number($('cdPlanFee').value),frequency=$('cdPlanFrequency').value,date=$('cdPlanDate').value;if(!clientId||!name||!(fee>0)||!date)return alert('Complete all package details.');db.plans.push({id:'PLAN-'+Date.now(),clientId,name,fee,frequency,date});save();render()});
+bind('cdSavePrice',()=>{const name=$('cdPriceName').value.trim(),amount=Number($('cdPriceAmount').value);if(!name||!(amount>0))return alert('Enter a service and positive price.');db.prices=db.prices||[];db.prices.push({name,amount});save();render()});
+}
+$('cdClose').onclick=()=>desk.classList.remove('open);
+$('cdTabs').addEventListener('click',e=>{const b=e.target.closest('button[data-tab]');if(b){tab=b.dataset.tab;render()}});
+const b=document.createElement('button');b.id='topCommercial';b.type='button';b.textContent='Commercial & Revenue';b.title='Client billing, invoices, payments and subscriptions';b.onclick=()=>{desk.classList.add('open');tab='overview';render()};b.style.cssText='background:#fff;border:1px solid #bdaab1;color:#651b35;padding:8px 10px;border-radius:4px;cursor:pointer;font-weight:600;white-space:nowrap';
+const place=()=>{const bar=document.getElementById('lcTop'),hw=document.getElementById('topHardware');if(bar&&hw&&b.parentElement!==bar)hw.insertAdjacentElement('afterend',b)};
+place();new MutationObserver(place).observe(document.body,{childList:true,subtree:true});
+render();
+})();
+</script>
+</body></html>
