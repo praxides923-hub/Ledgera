@@ -1,130 +1,145 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Ledgera | Business OS</title>
+<title>LEDGERA | Business OS v0.2</title>
 <style>
-:root{--bg:#0b111b;--panel:#141e2c;--line:#263449;--text:#edf3fa;--muted:#9aabc1;--green:#39d6a0;--blue:#6da8ff}
+:root{--bg:#0a1019;--panel:#131e2d;--line:#29384d;--text:#eef4fb;--muted:#9aabc0;--green:#39d6a0;--amber:#ffbd69;--red:#ff7777}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--text);font:15px Arial,sans-serif}
-header{padding:22px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:10px}
-.brand{font-size:23px;font-weight:bold;letter-spacing:3px}
-.brand span{color:var(--green)}
-small{color:var(--muted)}
-nav{display:flex;overflow:auto;gap:8px;padding:12px;border-bottom:1px solid var(--line)}
-button{cursor:pointer;border:1px solid var(--line);background:var(--panel);color:var(--text);padding:11px 15px;border-radius:8px}
-button.active,.primary{background:var(--green);color:#071912;border-color:var(--green);font-weight:bold}
-main{max-width:1200px;margin:auto;padding:20px 15px}
-h1{font-size:25px;margin-bottom:6px}
-h2{font-size:18px}
-p{color:var(--muted);line-height:1.5}
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin:22px 0}
+body{margin:0;background:var(--bg);color:var(--text);font:15px system-ui,sans-serif}
+header{padding:20px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}
+.brand{font-size:25px;font-weight:800;letter-spacing:4px}.brand span{color:var(--green)}
+small,p{color:var(--muted)}p{line-height:1.6}
+nav{display:flex;gap:8px;overflow:auto;padding:12px;border-bottom:1px solid var(--line)}
+button{background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:8px;padding:11px 14px;cursor:pointer;white-space:nowrap}
+button.active,.primary{background:var(--green);color:#071911;font-weight:bold}
+main{max-width:1200px;margin:auto;padding:20px 14px}
+h1{font-size:25px}h2{font-size:17px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:12px;margin:20px 0}
 .card,.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px}
-.card strong{display:block;font-size:22px;margin-top:12px;overflow-wrap:anywhere}
-.card small{font-size:12px}
-.green{color:var(--green)}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px}
-.panel{margin-bottom:15px;overflow:auto}
-table{width:100%;border-collapse:collapse;text-align:left;white-space:nowrap}
-th,td{padding:13px 9px;border-bottom:1px solid var(--line)}
-th{color:var(--muted);font-size:12px}
-input,select{width:100%;padding:12px;background:var(--bg);color:var(--text);border:1px solid var(--line);border-radius:8px;margin:6px 0 12px}
+.panel{margin-bottom:14px;overflow:auto}
+.card strong{display:block;font-size:22px;margin-top:12px}
+.green{color:var(--green)}.warning{color:var(--amber)}.danger{color:var(--red)}
+input,select{width:100%;background:var(--bg);color:var(--text);border:1px solid var(--line);border-radius:7px;padding:12px;margin:6px 0 14px}
 label{color:var(--muted);font-size:13px}
-.badge{padding:5px 8px;border-radius:5px;background:#193c36;color:var(--green);font-size:12px}
-.warning{color:#ffbc75}
+table{width:100%;border-collapse:collapse;white-space:nowrap}
+th,td{padding:12px 9px;text-align:left;border-bottom:1px solid var(--line)}
+th{color:var(--muted);font-size:12px}
 .hidden{display:none}
-footer{text-align:center;color:var(--muted);padding:24px;font-size:12px}
+footer{text-align:center;padding:24px;color:var(--muted);font-size:12px}
 </style>
 </head>
 <body>
 <header>
-<div><div class="brand">LEDGER<span>A.</span></div><small>Business Intelligence & Operations</small></div>
-<button onclick="show('dashboard')">Home</button>
+<div><div class="brand">LEDGER<span>A.</span></div><small>BUSINESS INTELLIGENCE & OPERATIONS</small></div>
+<small>v0.2</small>
 </header>
-<nav id="navigation">
-<button class="active" onclick="show('dashboard',this)">Overview</button>
-<button onclick="show('sales',this)">Sales</button>
-<button onclick="show('stock',this)">Inventory</button>
-<button onclick="show('expenses',this)">Expenses</button>
-<button onclick="show('credit',this)">Credit</button>
-<button onclick="show('reports',this)">Reports</button>
-</nav>
+<nav id="nav"></nav>
 <main>
-<div id="dashboard">
+<section id="dashboard">
 <small class="green">● BUSINESS COMMAND CENTER</small>
 <h1>Welcome to Ledgera Business OS</h1>
-<p>Track performance, control stock and understand your business in one place.</p>
+<p>Monitor revenue, inventory, profitability and operational risks.</p>
 <div class="stats">
-<div class="card"><small>Total sales</small><strong id="totalSales">KES 0</strong></div>
-<div class="card"><small>Estimated gross profit</small><strong class="green" id="profit">KES 0</strong></div>
-<div class="card"><small>Expenses</small><strong id="totalExpenses">KES 0</strong></div>
-<div class="card"><small>Customer credit</small><strong id="totalCredit">KES 0</strong></div>
-<div class="card"><small>Inventory items</small><strong id="stockCount">0</strong></div>
-<div class="card"><small>Low stock alerts</small><strong class="warning" id="lowCount">0</strong></div>
+<div class="card"><small>Total sales</small><strong id="revenue"></strong></div>
+<div class="card"><small>Gross profit</small><strong id="gross"></strong></div>
+<div class="card"><small>Expenses</small><strong id="expensesTotal"></strong></div>
+<div class="card"><small>Customer credit</small><strong id="creditTotal"></strong></div>
+<div class="card"><small>Products</small><strong id="productsTotal"></strong></div>
+<div class="card"><small>Low stock</small><strong class="warning" id="lowTotal"></strong></div>
+<div class="card"><small>Stock discrepancies</small><strong class="warning" id="auditTotal"></strong></div>
+<div class="card"><small>Estimated operating result</small><strong class="green" id="net"></strong></div>
 </div>
-<div class="grid">
-<div class="panel"><h2>Business health</h2><p>Stock, revenue and expenses at a glance.</p><div id="health"></div></div>
 <div class="panel"><h2>Priority alerts</h2><div id="alerts"></div></div>
-</div>
 <div class="panel"><h2>Quick actions</h2>
-<button onclick="show('sales')">+ Record sale</button>
-<button onclick="show('stock')">+ Add product</button>
-<button onclick="show('expenses')">+ Expense</button>
-<button onclick="show('credit')">+ Credit</button>
+<button onclick="show('sales')">+ Sale</button>
+<button onclick="show('stock')">+ Product</button>
+<button onclick="show('audit')">Stock audit</button>
+<button onclick="show('reports')">View report</button>
 </div>
-</div>
-<div id="sales" class="hidden">
-<h1>Sales management</h1><p>Record products sold and calculate gross profit.</p>
+</section>
+<section id="sales" class="hidden">
+<h1>Sales management</h1>
 <div class="panel">
 <label>Product</label><select id="saleProduct"></select>
 <label>Quantity</label><input id="saleQty" type="number" min="1" value="1">
 <button class="primary" onclick="addSale()">Record sale</button>
 </div>
-<div class="panel"><h2>Sales history</h2><div id="salesTable"></div></div>
-</div>
-<div id="stock" class="hidden">
-<h1>Inventory control</h1><p>Monitor quantities, costs and selling prices.</p>
+<div class="panel" id="salesTable"></div>
+</section>
+<section id="stock" class="hidden">
+<h1>Inventory control</h1>
 <div class="panel">
-<label>Product name</label><input id="productName" placeholder="Example: Cement">
-<label>Quantity</label><input id="productQty" type="number" min="0">
+<label>Product name</label><input id="productName">
+<label>Opening quantity</label><input id="productQty" type="number" min="0">
 <label>Unit cost (KES)</label><input id="productCost" type="number" min="0">
 <label>Selling price (KES)</label><input id="productPrice" type="number" min="0">
 <button class="primary" onclick="addProduct()">Add product</button>
 </div>
-<div class="panel"><h2>Product inventory</h2><div id="stockTable"></div></div>
-</div>
-<div id="expenses" class="hidden">
+<div class="panel" id="stockTable"></div>
+</section>
+<section id="expenses" class="hidden">
 <h1>Expense management</h1>
 <div class="panel">
-<label>Description</label><input id="expenseName" placeholder="Example: Transport">
+<label>Description</label><input id="expenseName">
 <label>Amount (KES)</label><input id="expenseAmount" type="number" min="0">
 <button class="primary" onclick="addExpense()">Record expense</button>
 </div>
-<div class="panel"><div id="expenseTable"></div></div>
-</div>
-<div id="credit" class="hidden">
+<div class="panel" id="expenseTable"></div>
+</section>
+<section id="credit" class="hidden">
 <h1>Customer credit</h1>
 <div class="panel">
 <label>Customer name</label><input id="customerName">
 <label>Outstanding amount (KES)</label><input id="creditAmount" type="number" min="0">
 <button class="primary" onclick="addCredit()">Record credit</button>
 </div>
-<div class="panel"><div id="creditTable"></div></div>
+<div class="panel" id="creditTable"></div>
+</section>
+<section id="validator" class="hidden">
+<h1>Data Validator</h1>
+<p>Automatically inspect your records for missing, duplicated or invalid information.</p>
+<div class="stats"><div class="card"><small>Issues found</small><strong id="issueCount"></strong></div></div>
+<div class="panel" id="validationResults"></div>
+</section>
+<section id="audit" class="hidden">
+<h1>Stock Audit Engine</h1>
+<p>Compare recorded inventory with physically counted stock.</p>
+<div class="panel">
+<label>Product</label><select id="auditProduct"></select>
+<label>Actual physical quantity</label><input id="actualQty" type="number" min="0">
+<button class="primary" onclick="addAudit()">Run stock audit</button>
 </div>
-<div id="reports" class="hidden">
-<h1>Business intelligence</h1>
+<div class="panel" id="auditTable"></div>
+</section>
+<section id="profit" class="hidden">
+<h1>Profit Intelligence</h1>
+<p>Rank products by recorded gross profit.</p>
+<div class="panel" id="profitTable"></div>
+</section>
+<section id="leakage" class="hidden">
+<h1>Leakage Detection</h1>
+<p>Potential operational discrepancies requiring investigation.</p>
+<div class="panel" id="leakageResults"></div>
+</section>
+<section id="reports" class="hidden">
+<h1>Business Intelligence Report</h1>
 <div class="stats">
-<div class="card"><small>Gross profit</small><strong id="reportProfit"></strong></div>
+<div class="card"><small>Revenue</small><strong id="reportRevenue"></strong></div>
+<div class="card"><small>Gross profit</small><strong id="reportGross"></strong></div>
 <div class="card"><small>Expenses</small><strong id="reportExpenses"></strong></div>
-<div class="card"><small>Estimated net operating result</small><strong id="netProfit"></strong></div>
+<div class="card"><small>Operating result</small><strong id="reportNet"></strong></div>
 </div>
-<div class="panel"><h2>Performance insights</h2><div id="insights"></div></div>
-<div class="panel"><h2>Data management</h2><p>Export a backup of your current browser data.</p><button onclick="exportData()">Export backup</button></div>
+<div class="panel"><h2>Management recommendations</h2><div id="insights"></div></div>
+<div class="panel">
+<h2>Data management</h2>
+<button onclick="exportData()">Export backup</button>
+<p>Data remains in this browser unless exported.</p>
 </div>
+</section>
 </main>
-<footer>LEDGERA BUSINESS OS · v0.1 · Demo workspace</footer>
+<footer>LEDGERA BUSINESS OS · VERSION 0.2 · PROTOTYPE</footer>
 <script>
 const sample={
 products:[
@@ -137,71 +152,157 @@ sales:[{name:'Cement',qty:10,revenue:8500,profit:1700}],
 expenses:[{name:'Transport',amount:1200}],
 credit:[{name:'Sample customer',amount:3500}]
 };
-let db;
-try{db=JSON.parse(localStorage.getItem('ledgera_v01'))||sample}catch(e){db=sample}
+const sections={
+dashboard:'Overview',sales:'Sales',stock:'Inventory',
+expenses:'Expenses',credit:'Credit',validator:'Validator',
+audit:'Stock Audit',profit:'Profit',leakage:'Leakage',
+reports:'Reports'
+};
 const el=id=>document.getElementById(id);
-const money=n=>'KES '+n.toLocaleString('en-KE');
-const sum=(a,k)=>a.reduce((s,x)=>s+Number(x[k]),0);
-const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-function save(){localStorage.setItem('ledgera_v01',JSON.stringify(db));render()}
-function show(id,btn){
-['dashboard','sales','stock','expenses','credit','reports'].forEach(x=>el(x).classList.toggle('hidden',x!==id));
-document.querySelectorAll('nav button').forEach(x=>x.classList.remove('active'));
-if(btn)btn.classList.add('active');
-else{let ids=['dashboard','sales','stock','expenses','credit','reports'];document.querySelectorAll('nav button')[ids.indexOf(id)].classList.add('active')}
-window.scrollTo(0,0)
+let db=sample;
+try{
+const old=JSON.parse(localStorage.getItem('ledgera_v01'));
+if(old&&Array.isArray(old.products))db=old;
+}catch(e){}
+db.audits=db.audits||[];
+db.products=db.products||[];
+db.sales=db.sales||[];
+db.expenses=db.expenses||[];
+db.credit=db.credit||[];
+const money=n=>'KES '+Number(n||0).toLocaleString('en-KE');
+const sum=(arr,key)=>arr.reduce((s,x)=>s+Number(x[key]||0),0);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function show(id){
+Object.keys(sections).forEach(k=>el(k).classList.toggle('hidden',k!==id));
+document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));
+window.scrollTo(0,0);
+}
+el('nav').innerHTML=Object.entries(sections).map(([id,name])=>'<button data-page="'+id+'" onclick="show(\''+id+'\')">'+name+'</button>').join('');
+function save(){
+try{localStorage.setItem('ledgera_v01',JSON.stringify(db))}
+catch(e){alert('Could not save data. Export a backup.')}
+render();
 }
 function table(headers,rows){
-return '<table><thead><tr>'+headers.map(x=>'<th>'+x+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+r.map(v=>'<td>'+v+'</td>').join('')+'</tr>').join('')+'</tbody></table>'
+if(!rows.length)return '<p>No records yet.</p>';
+return '<table><thead><tr>'+headers.map(h=>'<th>'+h+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+r.map(c=>'<td>'+c+'</td>').join('')+'</tr>').join('')+'</tbody></table>';
+}
+function messages(items){
+return items.length?items.map(x=>'<p class="warning">⚠ '+esc(x)+'</p>').join(''):'<p class="green">✓ No issues detected in the available records.</p>';
+}
+function validation(){
+let issues=[],names=new Set();
+db.products.forEach(p=>{
+if(!p.name||!p.name.trim())issues.push('Product name missing.');
+let n=String(p.name||'').trim().toLowerCase();
+if(names.has(n))issues.push('Duplicate product: '+p.name);
+names.add(n);
+if(!Number.isFinite(Number(p.qty))||Number(p.qty)<0)issues.push('Invalid stock: '+p.name);
+if(Number(p.price)<0||Number(p.cost)<0||!Number.isFinite(Number(p.price))||!Number.isFinite(Number(p.cost)))issues.push('Invalid pricing: '+p.name);
+if(Number(p.price)<Number(p.cost))issues.push('Selling price below cost: '+p.name);
+});
+db.sales.forEach(s=>{
+if(!s.name||!Number.isFinite(Number(s.qty))||Number(s.qty)<=0||!Number.isFinite(Number(s.revenue))||Number(s.revenue)<0)issues.push('Invalid sale record.');
+});
+db.expenses.forEach(x=>{if(!x.name||!Number.isFinite(Number(x.amount))||Number(x.amount)<=0)issues.push('Invalid expense record.')});
+db.credit.forEach(x=>{if(!x.name||!Number.isFinite(Number(x.amount))||Number(x.amount)<=0)issues.push('Invalid credit record.')});
+return issues;
+}
+function latestAudits(){
+let m=new Map();
+db.audits.forEach(a=>m.set(a.name,a));
+return [...m.values()];
 }
 function render(){
-let sales=sum(db.sales,'revenue'),profit=sum(db.sales,'profit'),expenses=sum(db.expenses,'amount'),credit=sum(db.credit,'amount');
-let low=db.products.filter(x=>x.qty<=10);
-el('totalSales').textContent=money(sales);
-el('profit').textContent=money(profit);
-el('totalExpenses').textContent=money(expenses);
-el('totalCredit').textContent=money(credit);
-el('stockCount').textContent=db.products.length;
-el('lowCount').textContent=low.length;
-el('health').innerHTML='<p>Recorded sales: <b>'+money(sales)+'</b></p><p>Gross profit: <b>'+money(profit)+'</b></p><p>Gross margin: <b>'+(sales?(profit/sales*100).toFixed(1):0)+'%</b></p>';
-el('alerts').innerHTML=low.length?low.map(x=>'<p class="warning">Low stock: '+esc(x.name)+' — '+x.qty+' units</p>').join(''):'<p class="green">No low-stock alerts.</p>';
-el('saleProduct').innerHTML=db.products.map((x,i)=>'<option value="'+i+'">'+esc(x.name)+' — '+money(x.price)+'</option>').join('');
-el('salesTable').innerHTML=table(['Product','Qty','Revenue','Profit'],db.sales.map(x=>[esc(x.name),x.qty,money(x.revenue),money(x.profit)]));
-el('stockTable').innerHTML=table(['Product','Qty','Cost','Price','Status'],db.products.map(x=>[esc(x.name),x.qty,money(x.cost),money(x.price),x.qty<=10?'<span class="warning">Low</span>':'<span class="badge">OK</span>']));
+let revenue=sum(db.sales,'revenue'),gross=sum(db.sales,'profit'),expenses=sum(db.expenses,'amount'),credit=sum(db.credit,'amount'),net=gross-expenses;
+let low=db.products.filter(p=>Number(p.qty)<=10);
+let audits=latestAudits(),discrepancies=audits.filter(a=>a.diff!==0);
+let issues=validation();
+el('revenue').textContent=money(revenue);
+el('gross').textContent=money(gross);
+el('expensesTotal').textContent=money(expenses);
+el('creditTotal').textContent=money(credit);
+el('productsTotal').textContent=db.products.length;
+el('lowTotal').textContent=low.length;
+el('auditTotal').textContent=discrepancies.length;
+el('net').textContent=money(net);
+el('issueCount').textContent=issues.length;
+let alerts=low.map(p=>'Low stock: '+p.name+' ('+p.qty+' units)');
+discrepancies.forEach(a=>alerts.push('Stock discrepancy: '+a.name+' ('+a.diff+' units)'));
+el('alerts').innerHTML=messages(alerts);
+let options=db.products.map((p,i)=>'<option value="'+i+'">'+esc(p.name)+'</option>').join('');
+el('saleProduct').innerHTML=options;
+el('auditProduct').innerHTML=options;
+el('salesTable').innerHTML=table(['Product','Quantity','Revenue','Gross profit'],db.sales.map(s=>[esc(s.name),s.qty,money(s.revenue),money(s.profit)]));
+el('stockTable').innerHTML=table(['Product','Stock','Cost','Price','Status'],db.products.map(p=>[esc(p.name),p.qty,money(p.cost),money(p.price),p.qty<=10?'<span class="warning">Low</span>':'<span class="green">OK</span>']));
 el('expenseTable').innerHTML=table(['Description','Amount'],db.expenses.map(x=>[esc(x.name),money(x.amount)]));
 el('creditTable').innerHTML=table(['Customer','Outstanding'],db.credit.map(x=>[esc(x.name),money(x.amount)]));
-el('reportProfit').textContent=money(profit);
+el('validationResults').innerHTML=messages(issues);
+el('auditTable').innerHTML=table(['Product','Expected','Actual','Difference','Date'],db.audits.map(a=>[esc(a.name),a.expected,a.actual,a.diff,esc(a.date)]));
+let ranking=[...db.products].map(p=>{
+let sold=db.sales.filter(s=>s.name===p.name);
+return {name:p.name,revenue:sum(sold,'revenue'),profit:sum(sold,'profit'),qty:sum(sold,'qty')};
+}).sort((a,b)=>b.profit-a.profit);
+el('profitTable').innerHTML=table(['Rank','Product','Units sold','Revenue','Gross profit'],ranking.map((p,i)=>[i+1,esc(p.name),p.qty,money(p.revenue),money(p.profit)]));
+let leakage=discrepancies.map(a=>{
+let p=db.products.find(x=>x.name===a.name);
+let value=p?Math.abs(a.diff)*Number(p.cost):0;
+return a.name+': '+(a.diff<0?'Stock shortage':'Stock surplus')+' of '+Math.abs(a.diff)+' units. Estimated cost impact: '+money(value)+'. Verify physical count and records.';
+});
+issues.filter(x=>x.includes('below cost')).forEach(x=>leakage.push(x));
+el('leakageResults').innerHTML=messages(leakage);
+el('reportRevenue').textContent=money(revenue);
+el('reportGross').textContent=money(gross);
 el('reportExpenses').textContent=money(expenses);
-el('netProfit').textContent=money(profit-expenses);
-el('insights').innerHTML='<p>Outstanding customer credit: '+money(credit)+'</p><p>Products requiring restocking: '+low.length+'</p><p>Review high expenses and overdue balances regularly.</p>'
+el('reportNet').textContent=money(net);
+let insights=[];
+if(low.length)insights.push('Review and replenish '+low.length+' low-stock products.');
+if(discrepancies.length)insights.push('Investigate '+discrepancies.length+' current stock discrepancies.');
+if(credit>0)insights.push('Review outstanding customer credit of '+money(credit)+'.');
+if(net<0)insights.push('Operating result is negative. Review expenses and margins.');
+if(ranking[0]&&ranking[0].profit>0)insights.push('Leading product by recorded gross profit: '+ranking[0].name+'.');
+if(issues.length)insights.push('Correct '+issues.length+' data-quality issues.');
+el('insights').innerHTML=insights.length?insights.map(x=>'<p>• '+esc(x)+'</p>').join(''):'<p>No immediate recommendations based on available records.</p>';
 }
 function addProduct(){
 let name=el('productName').value.trim(),qty=Number(el('productQty').value),cost=Number(el('productCost').value),price=Number(el('productPrice').value);
-if(!name||!Number.isInteger(qty)||qty<0||cost<0||price<0)return alert('Enter valid product details.');
+if(!name||el('productQty').value===''||el('productCost').value===''||el('productPrice').value===''||!Number.isInteger(qty)||qty<0||cost<0||price<0||!Number.isFinite(cost)||!Number.isFinite(price))return alert('Enter valid product details.');
 db.products.push({name,qty,cost,price});
-['productName','productQty','productCost','productPrice'].forEach(x=>el(x).value='');save()
+['productName','productQty','productCost','productPrice'].forEach(x=>el(x).value='');
+save();
 }
 function addSale(){
 let p=db.products[Number(el('saleProduct').value)],q=Number(el('saleQty').value);
 if(!p||!Number.isInteger(q)||q<=0||q>p.qty)return alert('Enter a valid quantity within available stock.');
-p.qty-=q;db.sales.push({name:p.name,qty:q,revenue:q*p.price,profit:q*(p.price-p.cost)});save();alert('Sale recorded.')
+p.qty-=q;
+db.sales.push({name:p.name,qty:q,revenue:q*p.price,profit:q*(p.price-p.cost)});
+save();alert('Sale recorded successfully.');
 }
 function addExpense(){
 let name=el('expenseName').value.trim(),amount=Number(el('expenseAmount').value);
-if(!name||amount<=0)return alert('Enter valid expense details.');
-db.expenses.push({name,amount});el('expenseName').value='';el('expenseAmount').value='';save()
+if(!name||!Number.isFinite(amount)||amount<=0)return alert('Enter valid expense details.');
+db.expenses.push({name,amount});
+el('expenseName').value='';el('expenseAmount').value='';save();
 }
 function addCredit(){
 let name=el('customerName').value.trim(),amount=Number(el('creditAmount').value);
-if(!name||amount<=0)return alert('Enter valid customer details.');
-db.credit.push({name,amount});el('customerName').value='';el('creditAmount').value='';save()
+if(!name||!Number.isFinite(amount)||amount<=0)return alert('Enter valid credit details.');
+db.credit.push({name,amount});
+el('customerName').value='';el('creditAmount').value='';save();
+}
+function addAudit(){
+let p=db.products[Number(el('auditProduct').value)],actual=Number(el('actualQty').value);
+if(!p||el('actualQty').value===''||!Number.isInteger(actual)||actual<0)return alert('Enter a valid physical quantity.');
+db.audits.push({name:p.name,expected:Number(p.qty),actual,diff:actual-Number(p.qty),date:new Date().toLocaleDateString('en-KE')});
+el('actualQty').value='';
+save();alert('Stock audit completed. Review the results below.');
 }
 function exportData(){
 let blob=new Blob([JSON.stringify(db,null,2)],{type:'application/json'});
 let url=URL.createObjectURL(blob),a=document.createElement('a');
-a.href=url;a.download='ledgera-backup.json';a.click();URL.revokeObjectURL(url)
+a.href=url;a.download='ledgera-backup.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
 }
-render();
+render();show('dashboard');
 </script>
 </body>
 </html>
