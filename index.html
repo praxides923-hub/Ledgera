@@ -833,4 +833,34 @@ addNav();addHomeTile();new MutationObserver(()=>{addNav();addHomeTile()}).observ
 })();
 </script>
 
+
+<style id="ledgeraVoiceV1Style">
+#ledgeraVoiceDock{position:fixed;right:14px;bottom:14px;z-index:100900;display:flex;gap:8px;align-items:center;background:#421329;color:#fff;border:1px solid #aa7945;border-radius:28px;padding:7px 9px;box-shadow:0 5px 22px #21091644;font:13px "Segoe UI",Arial}
+#ledgeraVoiceDock button{border:1px solid #d8b7c3;border-radius:22px;background:#fff;color:#421329;padding:9px 12px;font-weight:650;cursor:pointer}
+#ledgeraVoiceDock button[aria-pressed="true"]{background:#aa7945;color:#211018}
+#ledgeraVoiceStatus{max-width:150px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#f6eaf0}
+#ledgeraVoiceTools{display:flex;gap:6px;flex-wrap:wrap;margin:7px 0}
+#ledgeraVoiceTools button{border:1px solid #cdbdc4;border-radius:5px;background:#fff;color:#651b35;padding:7px 10px}
+@media(max-width:520px){#ledgeraVoiceDock{left:10px;right:10px;justify-content:center}#ledgeraVoiceStatus{max-width:100px}}
+</style>
+<script id="ledgeraVoiceV1">
+(()=>{'use strict';
+if(window.LedgeraVoice)return;
+const SpeechRecognition=window.SpeechRecognition||window.webkitSpeechRecognition;
+let rec=null,listening=false,lastTarget=null;
+const getLang=()=>{try{const p=JSON.parse(localStorage.getItem('ledgera.assistant.v1')||'{}');return p.language==='sw'?'sw-KE':'en-KE'}catch{return 'en-KE'}};
+const dock=document.createElement('div');dock.id='ledgeraVoiceDock';dock.innerHTML='<span id="ledgeraVoiceStatus">Voice ready</span><button type="button" id="ledgeraVoiceMic" aria-pressed="false" title="Dictate into the selected field">🎙 Dictate</button><button type="button" id="ledgeraVoiceRead" title="Read selected or pasted text aloud">🔊 Read</button><button type="button" id="ledgeraVoiceStop" title="Stop voice">■</button>';document.body.appendChild(dock);
+const status=t=>{const n=document.getElementById('ledgeraVoiceStatus');if(n)n.textContent=t};
+function targetField(){const a=document.activeElement;if(a&&(/^(INPUT|TEXTAREA)$/.test(a.tagName))&&!['button','submit','checkbox','radio','file','color'].includes(a.type))return a;if(lastTarget&&document.contains(lastTarget))return lastTarget;return document.querySelector('#ledgeraAIHub textarea, #assistPanel input[name="command"], #app textarea, textarea:not([readonly])')}
+function insertText(el,text){if(!el)return false;const start=typeof el.selectionStart==='number'?el.selectionStart:el.value.length,end=typeof el.selectionEnd==='number'?el.selectionEnd:el.value.length;const before=el.value.slice(0,start),after=el.value.slice(end);const join=before&&!/\s$/.test(before)?' ':'';el.value=before+join+text+after;const pos=(before+join+text).length;try{el.setSelectionRange(pos,pos)}catch{}el.dispatchEvent(new Event('input',{bubbles:true}));el.dispatchEvent(new Event('change',{bubbles:true}));el.focus();return true}
+function start(){if(!SpeechRecognition){status('Voice typing unsupported here');return}if(listening){rec?.stop();return}const el=targetField();if(el)lastTarget=el;rec=new SpeechRecognition();rec.lang=getLang();rec.interimResults=true;rec.continuous=false;let finalText='';rec.onstart=()=>{listening=true;document.getElementById('ledgeraVoiceMic').setAttribute('aria-pressed','true');status('Listening… speak now')};rec.onresult=e=>{let interim='';for(let i=e.resultIndex;i<e.results.length;i++){const t=e.results[i][0].transcript;if(e.results[i].isFinal)finalText+=t;else interim+=t}status(finalText||interim||'Listening…')};rec.onerror=e=>{status('Mic: '+e.error);listening=false;document.getElementById('ledgeraVoiceMic').setAttribute('aria-pressed','false')};rec.onend=()=>{listening=false;document.getElementById('ledgeraVoiceMic').setAttribute('aria-pressed','false');if(finalText.trim()){const t=targetField()||lastTarget;if(insertText(t,finalText.trim()))status('Added spoken text');else status('Speech captured, but no text field is open')}else if(!String(document.getElementById('ledgeraVoiceStatus').textContent).startsWith('Mic:'))status('Voice ready')};try{rec.start()}catch(e){status('Microphone could not start')}}
+function speak(){let text='';const s=window.getSelection?.().toString().trim();if(s)text=s;else{const el=targetField();if(el)text=(typeof el.value==='string'?el.value.slice(el.selectionStart??0,el.selectionEnd??el.value.length):'').trim()||String(el.value||'').trim();if(!text)text=document.querySelector('#ledgeraAIHub [data-response], #assistPanel [data-status]')?.textContent?.trim()||'';if(!text)text=window.getSelection?.().toString().trim()||''}if(!text){status('Select text or focus a pasted-text field first');return}if(!('speechSynthesis'in window)){status('Read-aloud unsupported in this browser');return}speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang=getLang();u.onstart=()=>status('Reading aloud…');u.onend=()=>status('Finished reading');u.onerror=()=>status('Read-aloud stopped');speechSynthesis.speak(u)}
+function stop(){if(rec)try{rec.stop()}catch{}if('speechSynthesis'in window)speechSynthesis.cancel();status('Voice stopped')}
+document.getElementById('ledgeraVoiceMic').onclick=start;document.getElementById('ledgeraVoiceRead').onclick=speak;document.getElementById('ledgeraVoiceStop').onclick=stop;
+document.addEventListener('focusin',e=>{if(e.target&&(/^(INPUT|TEXTAREA)$/.test(e.target.tagName)))lastTarget=e.target});
+document.addEventListener('keydown',e=>{if(e.altKey&&e.shiftKey&&e.key.toLowerCase()==='v'){e.preventDefault();start()}});
+window.LedgeraVoice={start,stop,speak,supported:!!SpeechRecognition};
+})();
+</script>
+
 </body></html>
