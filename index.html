@@ -531,7 +531,7 @@ bind('cdAddClient',addClient);bind('cdAddInvoice',addInvoice);bind('cdAddPayment
 bind('cdAddPlan',()=>{const clientId=$('cdPlanClient').value,name=$('cdPlanName').value.trim(),fee=Number($('cdPlanFee').value),frequency=$('cdPlanFrequency').value,date=$('cdPlanDate').value;if(!clientId||!name||!(fee>0)||!date)return alert('Complete all package details.');db.plans.push({id:'PLAN-'+Date.now(),clientId,name,fee,frequency,date});save();render()});
 bind('cdSavePrice',()=>{const name=$('cdPriceName').value.trim(),amount=Number($('cdPriceAmount').value);if(!name||!(amount>0))return alert('Enter a service and positive price.');db.prices=db.prices||[];db.prices.push({name,amount});save();render()});
 }
-$('cdClose').onclick=()=>desk.classList.remove('open);
+$('cdClose').onclick=()=>desk.classList.remove('open');
 $('cdTabs').addEventListener('click',e=>{const b=e.target.closest('button[data-tab]');if(b){tab=b.dataset.tab;render()}});
 const b=document.createElement('button');b.id='topCommercial';b.type='button';b.textContent='Commercial & Revenue';b.title='Client billing, invoices, payments and subscriptions';b.onclick=()=>{desk.classList.add('open');tab='overview';render()};b.style.cssText='background:#fff;border:1px solid #bdaab1;color:#651b35;padding:8px 10px;border-radius:4px;cursor:pointer;font-weight:600;white-space:nowrap';
 const place=()=>{const bar=document.getElementById('lcTop'),hw=document.getElementById('topHardware');if(bar&&hw&&b.parentElement!==bar)hw.insertAdjacentElement('afterend',b)};
