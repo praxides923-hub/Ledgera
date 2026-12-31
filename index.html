@@ -595,4 +595,73 @@ function sample(){load([['SKU','Product','Opening Stock','Received','Sold','Clos
 root.querySelectorAll('[data-pw]').forEach(b=>b.onclick=()=>{view=b.dataset.pw;render()});$('pwClose').onclick=()=>root.classList.remove('open');window.LedgeraProWorkbench={open:()=>{root.classList.add('open');render()}};
 })();
 </script>
-<script id="ledgera-workbench-launcher">(()=>{const add=()=>{const bar=document.getElementById('lcTop');if(!bar||document.getElementById('topDataWorkbench'))return;const b=document.createElement('button');b.id='topDataWorkbench';b.type='button';b.textContent='Data & Analytics';b.title='Open Data Workbench, Data Analytics and Audit';b.onclick=()=>window.LedgeraProWorkbench?.open();b.style.cssText='background:#fff;color:#651b35;border:1px solid #aa7945;padding:8px 10px;border-radius:4px;font-weight:600;white-space:nowrap';const h=document.getElementById('topHardware');if(h)h.insertAdjacentElement('afterend',b);else bar.append(b)};add();new MutationObserver(add).observe(document.body,{childList:true,subtree:true})})();</script></body></html>
+<script id="ledgera-workbench-launcher">(()=>{const add=()=>{const bar=document.getElementById('lcTop');if(!bar||document.getElementById('topDataWorkbench'))return;const b=document.createElement('button');b.id='topDataWorkbench';b.type='button';b.textContent='Data & Analytics';b.title='Open Data Workbench, Data Analytics and Audit';b.onclick=()=>window.LedgeraProWorkbench?.open();b.style.cssText='background:#fff;color:#651b35;border:1px solid #aa7945;padding:8px 10px;border-radius:4px;font-weight:600;white-space:nowrap';const h=document.getElementById('topHardware');if(h)h.insertAdjacentElement('afterend',b);else bar.append(b)};add();new MutationObserver(add).observe(document.body,{childList:true,subtree:true})})();</script>
+<style id="ledgeraAIHubStyle">
+#ledgeraAIHub{display:none;position:fixed;inset:0;z-index:100700;background:#f6f0e9;color:#30242a;font:14px "Segoe UI",Arial;overflow:auto}
+#ledgeraAIHub.open{display:block}#ledgeraAIHub *{box-sizing:border-box}
+#ledgeraAIHub .aiHead{background:#421329;color:#fff;padding:14px 18px;border-bottom:3px solid #aa7945;display:flex;align-items:center;gap:12px}
+#ledgeraAIHub .aiHead strong{font-size:16px;letter-spacing:.4px}#ledgeraAIHub .aiHead span{flex:1}
+#ledgeraAIHub .aiShell{max-width:1180px;margin:auto;padding:22px}
+#ledgeraAIHub h1{color:#651b35;margin:0 0 7px;font-size:25px}#ledgeraAIHub h2{color:#651b35;font-size:16px;margin:0 0 10px}
+#ledgeraAIHub .aiGrid{display:grid;grid-template-columns: minmax(250px, .8fr) minmax(0,1.4fr);gap:14px;margin-top:16px}
+#ledgeraAIHub .aiPanel{background:#fff;border:1px solid #ded3d7;padding:15px;min-width:0}
+#ledgeraAIHub label{display:block;font-weight:600;color:#59434d;margin:10px 0 5px}
+#ledgeraAIHub input,#ledgeraAIHub select,#ledgeraAIHub textarea{width:100%;padding:10px;border:1px solid #cdbdc4;background:#fff;color:#30242a;border-radius:3px}
+#ledgeraAIHub textarea{min-height:140px;resize:vertical}
+#ledgeraAIHub button{padding:9px 12px;border:1px solid #cdbdc4;background:#fff;color:#651b35;border-radius:3px;cursor:pointer}
+#ledgeraAIHub button.primary{background:#651b35;color:white;border-color:#651b35}
+#ledgeraAIHub .aiStatus{display:inline-flex;align-items:center;gap:7px;padding:6px 9px;background:#f3ecef;border:1px solid #ded3d7;color:#651b35;font-weight:600}
+#ledgeraAIHub .aiDot{width:8px;height:8px;border-radius:50%;background:#b47b31;display:inline-block}
+#ledgeraAIHub .aiHint{background:#fff8ed;border-left:3px solid #aa7945;padding:11px;margin:12px 0;line-height:1.5}
+#ledgeraAIHub .aiResult{white-space:pre-wrap;overflow-wrap:anywhere;min-height:140px;background:#fbf9f7;border:1px solid #e5dadd;padding:12px;line-height:1.55}
+#ledgeraAIHub .aiProvider{border:1px solid #e5dadd;padding:10px;margin:8px 0;background:#fbf9f7}
+#ledgeraAIHub .aiActions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+@media(max-width:760px){#ledgeraAIHub .aiShell{padding:11px}#ledgeraAIHub .aiGrid{grid-template-columns:1fr}#ledgeraAIHub .aiHead{flex-wrap:wrap}}
+</style>
+<section id="ledgeraAIHub" aria-label="Ledgera Intelligence Centre">
+ <div class="aiHead"><strong>LEDGERA · INTELLIGENCE CENTRE</strong><span id="aiConnectionState">Backend not connected</span><button id="aiClose">Close ×</button></div>
+ <div class="aiShell">
+  <h1>AI Provider Control Centre</h1><p>One assistant layer, multiple replaceable AI providers, and Ledgera-controlled permissions.</p>
+  <div class="aiHint"><b>Security boundary:</b> AI providers must be called through a private server. Never paste an API key into this page. This GitHub Pages version is the control interface; a secure backend is still required before live provider requests can run.</div>
+  <div class="aiGrid">
+   <section class="aiPanel">
+    <h2>Provider routing</h2>
+    <label for="aiProvider">Preferred provider</label><select id="aiProvider"><option value="openai">OpenAI</option><option value="anthropic">Anthropic</option><option value="google">Google Gemini</option><option value="compatible">Other compatible provider</option></select>
+    <label for="aiModel">Model identifier</label><input id="aiModel" placeholder="Set the model name on your server">
+    <label for="aiEndpoint">Private Ledgera backend URL</label><input id="aiEndpoint" placeholder="https://your-private-api.example">
+    <div class="aiActions"><button id="aiSave" class="primary">Save routing settings</button><button id="aiClear">Clear settings</button></div>
+    <p class="aiStatus"><i class="aiDot"></i><span id="aiStatusText">Not configured</span></p>
+    <div class="aiProvider"><b>Provider adapter design</b><p>OpenAI · Anthropic · Gemini · compatible APIs. Each provider is called by the backend adapter, not directly by this browser.</p></div>
+   </section>
+   <section class="aiPanel">
+    <h2>Ledgera work assistant</h2>
+    <label for="aiRole">Work area</label><select id="aiRole"><option>Data cleaning and preparation</option><option>Hardware stock audit</option><option>Business analytics</option><option>Audit report drafting</option><option>Operations planning</option></select>
+    <label for="aiTask">What should Ledgera help with?</label><textarea id="aiTask" placeholder="Example: Review the current dataset, identify inconsistent date formats and duplicate transactions, and recommend safe corrections. Do not alter financial figures."></textarea>
+    <div class="aiActions"><button id="aiUseDataset">Attach current Data Workbench summary</button><button id="aiRun" class="primary">Send task to AI</button></div>
+    <h2 style="margin-top:18px">Assistant response</h2><div id="aiOutput" class="aiResult">No AI task has been sent.</div>
+   </section>
+  </div>
+  <section class="aiPanel" style="margin-top:14px"><h2>Permission and approval policy</h2>
+   <div class="aiProvider"><b>Automatic — safe and reversible</b><p>Whitespace trimming, consistent text casing, date-format suggestions, duplicate detection, missing-value detection, and quality summaries. Original source data is preserved.</p></div>
+   <div class="aiProvider"><b>Approval required — material or destructive</b><p>Deleting records, changing prices or costs, adjusting stock, changing financial figures, overwriting source files, bulk updates, and issuing final audit reports.</p></div>
+   <div class="aiProvider"><b>Audit trail</b><p>Every proposed change should include the source row, before value, proposed value, reason, provider/model, timestamp and approval outcome.</p></div>
+  </section>
+ </div>
+</section>
+<script id="ledgeraAIHub">
+(()=>{const root=document.getElementById('ledgeraAIHub'),$=id=>document.getElementById(id);if(!root)return;
+const KEY='ledgera_ai_routing_v1';
+function status(t){$('aiStatusText').textContent=t;$('aiConnectionState').textContent=t}
+function load(){try{const s=JSON.parse(localStorage.getItem(KEY)||'{}');$('aiProvider').value=s.provider||'openai';$('aiModel').value=s.model||'';$('aiEndpoint').value=s.endpoint||'';status(s.endpoint?'Backend URL saved · not verified':'Not configured')}catch(e){status('Not configured')}}
+$('aiSave').onclick=()=>{const endpoint=$('aiEndpoint').value.trim();if(endpoint&&!/^https:\/\//i.test(endpoint)){alert('Use an HTTPS backend URL.');return}const s={provider:$('aiProvider').value,model:$('aiModel').value.trim(),endpoint};localStorage.setItem(KEY,JSON.stringify(s));status(endpoint?'Routing saved · backend not verified':'Provider selected · backend URL missing');};
+$('aiClear').onclick=()=>{localStorage.removeItem(KEY);$('aiEndpoint').value='';$('aiModel').value='';status('Not configured')};
+$('aiClose').onclick=()=>root.classList.remove('open');
+$('aiUseDataset').onclick=()=>{let summary='';try{const el=document.getElementById('pwSource');summary=el?('Current Data Workbench: '+el.textContent+'. '):''}catch(e){}$('aiTask').value=summary+'Please help me review this business-data task. Explain any assumptions and separate verified facts from recommendations. '+$('aiTask').value;};
+$('aiRun').onclick=async()=>{let s={};try{s=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}if(!s.endpoint){$('aiOutput').textContent='AI is not connected yet. Save a private backend URL first. A secure backend must be deployed and configured with provider credentials before this assistant can send requests.';return}const task=$('aiTask').value.trim();if(!task){$('aiOutput').textContent='Enter a task first.';return}const btn=$('aiRun');btn.disabled=true;btn.textContent='Working…';$('aiOutput').textContent='Sending request to your private Ledgera backend…';try{const r=await fetch(s.endpoint.replace(/\/$/,'')+'/api/ai',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({provider:s.provider,model:s.model,role:$('aiRole').value,task,permission_mode:'safe_auto_approval_required',source:'ledgera-business-os'})});if(!r.ok)throw Error('Backend returned HTTP '+r.status);const j=await r.json();$('aiOutput').textContent=j.output||j.answer||JSON.stringify(j,null,2);status('Backend responded · '+s.provider)}catch(e){$('aiOutput').textContent='Connection failed: '+e.message+'\n\nCheck that your private backend is deployed, supports HTTPS and allows this site through CORS.';status('Connection failed')}finally{btn.disabled=false;btn.textContent='Send task to AI'}};
+load();window.LedgeraAIHub={open:()=>{root.classList.add('open');load()}};
+const add=()=>{const bar=document.getElementById('lcTop');if(!bar||document.getElementById('topAIHub'))return;const b=document.createElement('button');b.id='topAIHub';b.type='button';b.textContent='Intelligence Centre';b.title='Open Ledgera AI provider control centre';b.onclick=()=>window.LedgeraAIHub.open();b.style.cssText='background:#421329;color:#fff;border:1px solid #aa7945;padding:8px 10px;border-radius:4px;font-weight:600;white-space:nowrap';const d=document.getElementById('topDataWorkbench');if(d)d.insertAdjacentElement('afterend',b);else bar.append(b)};
+add();new MutationObserver(add).observe(document.body,{childList:true,subtree:true});
+})();
+</script>
+
+</body></html>
