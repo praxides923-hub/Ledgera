@@ -1,0 +1,14 @@
+name: Ledgera engine tests
+on: [push, pull_request]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Syntax and calculation assertions
+        run: |
+          node --check blueprint/intelligence.mjs
+          node --input-type=module -e "import('./blueprint/intelligence.mjs').then(m=>console.log(m.selfTest()))"
