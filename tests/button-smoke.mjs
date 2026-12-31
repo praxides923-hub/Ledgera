@@ -21,12 +21,18 @@ try{
  await page.getByRole('button',{name:/Refresh/}).click();
  await page.locator('.history-head').waitFor();
  await page.locator('#nav button').filter({hasText:'Data Studio'}).click();
- await page.getByRole('button',{name:'Sample data'}).click();
- assert.match(await page.locator('#data').innerText(),/Hammer/);
+ await page.getByRole('button',{name:'Load sample'}).click();
+ assert.match(await page.locator('#sheetView').innerText(),/Hammer/);
+ await page.locator('.worknav').getByRole('button',{name:'Transform'}).click();
  await page.getByRole('button',{name:'Trim spaces'}).click();
- assert.match(await page.locator('#message').innerText(),/completed/);
+ assert.match(await page.locator('#workMessage').innerText(),/Modified/);
  await page.getByRole('button',{name:'Undo'}).click();
- assert.match(await page.locator('#message').innerText(),/Undo/);
+ assert.match(await page.locator('#workMessage').innerText(),/Original/);
+ await page.locator('#nav button').filter({hasText:'Inventory'}).click();
+ await page.getByRole('button',{name:'New product'}).click();
+ await page.locator('#opscontent form').waitFor();
+ await page.getByRole('button',{name:'Cancel'}).click();
+ await page.locator('#opscontent form').waitFor({state:'detached'});
  assert.deepEqual(errors,[], 'Browser JavaScript errors');
  console.log('Passed: search, keyboard navigation, history, data sample, cleaning and undo');
 }finally{await browser.close()}
