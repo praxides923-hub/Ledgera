@@ -387,4 +387,30 @@ function ledgeraAudit(p,s,c,e){
  body.onclick=e=>{const id=e.target.id;if(id==='evExportProfit')csv([['Product','Revenue','Expected','Physical','Variance','Gross profit'],...result.report.map(x=>[x.id,x.revenue,x.expected,x.count,x.variance,x.profit])],'ledgera-profit-stock.csv');if(id==='evExportIssues')csv([['Type','Reference','Flagged KES','Evidence','Decision'],...result.issues.map((x,i)=>[x.type,x.id,x.amount,x.detail,decisions[i]||'Pending'])],'ledgera-exceptions.csv');if(id==='evExportCredit')csv([['Sale','Recorded','Paid','Balance'],...credit.map(x=>[x.sale,x.recorded,x.paid,x.recorded-x.paid])],'ledgera-credit.csv');if(id==='evExportRaw')csv([['Sale','Product','Qty','Price','Mode'],...sales.map(x=>[x.id,x.pid,x.qty,x.price,x.mode])],'ledgera-original-sales.csv')};
  document.getElementById('evidenceOpen').onclick=()=>{desk.style.display='block';render()};document.getElementById('evidenceClose').onclick=()=>desk.style.display='none';
 })();
+</script>
+<style>
+#nav .businessGroup{padding:10px 4px 8px;margin:4px 0 8px;border-bottom:1px solid #a56e813f}
+#nav .businessGroup small{display:block;color:#d9b78b;font-size:9px;letter-spacing:1.1px;font-weight:bold;padding:5px 8px}
+#nav .businessGroup button{display:block;width:100%;text-align:left;padding:9px 8px;margin:2px 0;background:#ffffff0b;color:#fff;border:0;border-left:2px solid transparent;font-size:12px;cursor:pointer}
+#nav .businessGroup button:hover,#nav .businessGroup button:focus{background:#7c2947;border-left-color:#d9b78b}
+#lcTop #assistLauncher{position:static;display:inline-block;width:auto;height:auto;box-shadow:none;border-radius:5px;background:#651b35;color:white;padding:10px;border:1px solid #aa7945;white-space:nowrap;font-size:13px;z-index:auto}
+#assistPanel{top:65px!important;bottom:auto!important;z-index:10001!important}
+@media(max-width:650px){#lcTop{gap:3px!important;padding:4px!important}#lcTop button,#lcTop #assistLauncher{padding:8px 5px!important;font-size:10px!important}#nav .businessGroup button{font-size:11px}}
+</style>
+<script>
+(()=>{
+const sidebar=document.getElementById('nav');
+function mountBusiness(){
+ if(!sidebar||sidebar.querySelector('.businessGroup'))return;
+ const group=document.createElement('div');group.className='businessGroup';
+ group.innerHTML='<small>BUSINESS COMMAND CENTER</small><button type="button" data-work="hpOpen">Hardware Audit & Service Operations</button><button type="button" data-work="evidenceOpen">Audit Evidence & Approval Centre</button>';
+ const home=sidebar.firstElementChild;
+ if(home)home.insertAdjacentElement('afterend',group);else sidebar.prepend(group);
+}
+sidebar?.addEventListener('click',e=>{const b=e.target.closest('[data-work]');if(!b)return;const target=document.getElementById(b.dataset.work);if(target)target.click()});
+mountBusiness();
+if(sidebar)new MutationObserver(mountBusiness).observe(sidebar,{childList:true});
+function mountAssistant(){const bar=document.getElementById('lcTop'),assistant=document.getElementById('assistLauncher');if(bar&&assistant&&assistant.parentElement!==bar){assistant.textContent='Assistant';bar.prepend(assistant);return true}return false}
+if(!mountAssistant()){const observer=new MutationObserver(()=>{if(mountAssistant())observer.disconnect()});observer.observe(document.body,{childList:true,subtree:true})}
+})();
 </script></body></html>
