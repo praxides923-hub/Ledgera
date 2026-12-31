@@ -1283,7 +1283,7 @@ header{position:relative}
    <h2>Clean a spreadsheet file</h2>
    <p>Upload a CSV file to remove empty rows, trim extra spaces, standardise column headings and remove exact duplicate rows. Your file is processed in this browser; it is not uploaded to a server.</p>
    <input id="gwCsvFile" type="file" accept=".csv,text/csv"/>
-   <div class="gw-actions"><button id="gwClean" type="button" disabled>Clean spreadsheet</button><button id="gwDownload" type="button" class="secondary" disabled>Download cleaned CSV</button><button id="gwReset" type="button" class="secondary">Reset</button></div>
+   <div class="gw-actions"><button id="gwClean" type="button" disabled>Clean spreadsheet</button><button id="gwUndo" type="button" class="secondary" disabled>Undo cleaning</button><button id="gwDownload" type="button" class="secondary" disabled>Download cleaned CSV</button><button id="gwReset" type="button" class="secondary">Reset</button></div>
    <div class="gw-result" id="gwReport" role="status" aria-live="polite">No file selected.</div>
    <div style="overflow:auto;margin-top:12px" id="gwPreview"></div>
   </section>
@@ -1323,7 +1323,7 @@ header{position:relative}
  ['Secret Manager + OAuth','Protect credentials and obtain client-authorised access.']
  ];
  $('gwServices').innerHTML=services.map(x=>'<div class="gw-card"><b>'+x[0]+'</b><small>'+x[1]+'</small><span class="gw-status">● SETUP REQUIRED</span></div>').join('');
- let originalName='',cleanedText='';
+ let originalName='',cleanedText='',originalRows=null;
  function parseCSV(text){
   const rows=[];let row=[],cell='',quoted=false;
   for(let i=0;i<text.length;i++){const ch=text[i];if(quoted){if(ch==='"'&&text[i+1]==='"'){cell+='"';i++}else if(ch==='"')quoted=false;else cell+=ch}
@@ -1344,6 +1344,7 @@ header{position:relative}
  function esc(v){return String(v??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
  $('gwClean').onclick=()=>{
   const raw=window.__ledgeraGwRawRows;if(!raw?.length)return;
+  originalRows=raw.map(r=>r.slice());$('gwUndo').disabled=false;
   const width=Math.max(...raw.map(r=>r.length));let headers=raw[0].map((h,i)=>String(h??'').trim().replace(/\s+/g,' ').replace(/[^\w -]/g,'').replace(/\s/g,'_')||'column_'+(i+1));
   while(headers.length<width)headers.push('column_'+(headers.length+1));
   const seenHeaders={};headers=headers.map(h=>{const k=h.toLowerCase();seenHeaders[k]=(seenHeaders[k]||0)+1;return seenHeaders[k]>1?h+'_'+seenHeaders[k]:h});
@@ -1355,11 +1356,12 @@ header{position:relative}
   }
   const all=[headers,...kept];cleanedText=all.map(r=>r.map(quote).join(',')).join('\r\n');
   $('gwDownload').disabled=false;
-  $('gwReport').textContent='Cleaning complete for '+originalName+'\nRows retained: '+kept.length+'\nEmpty rows removed: '+blank+'\nExact duplicate rows removed: '+duplicates+'\nHeaders standardised: yes\nColumns: '+headers.length+'\n\nReview the preview, then download the cleaned CSV.';
+  $('gwReport').textContent='Cleaning complete for '+originalName+'\nRows retained: '+kept.length+'\nEmpty rows removed: '+blank+'\nExact duplicate rows removed: '+duplicates+'\nHeaders standardised: yes\nColumns: '+headers.length+'\nQuality check: '+kept.reduce((n,r)=>n+r.filter(v=>v==='').length,0)+' missing cells remain in retained rows.\n\nReview the preview, then download the cleaned CSV.';
   $('gwPreview').innerHTML='<table><tbody>'+all.slice(0,8).map((r,i)=>'<tr>'+r.slice(0,8).map(c=>i===0?'<th>'+esc(c)+'</th>':'<td>'+esc(c)+'</td>').join('')+'</tr>').join('')+'</tbody></table>';
  };
  $('gwDownload').onclick=()=>{if(!cleanedText)return;const blob=new Blob([cleanedText],{type:'text/csv;charset=utf-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=(originalName.replace(/\.csv$/i,'')||'spreadsheet')+'-cleaned.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),2000)};
- $('gwReset').onclick=reset;
+ $('gwUndo').onclick=()=>{if(!originalRows)return;window.__ledgeraGwRawRows=originalRows.map(r=>r.slice());cleanedText='';$('gwDownload').disabled=true;$('gwUndo').disabled=true;$('gwClean').disabled=false;$('gwReport').textContent='Original uploaded data restored. Clean again when ready.';const p=originalRows.slice(0,6);$('gwPreview').innerHTML='<table><tbody>'+p.map((r,i)=>'<tr>'+r.slice(0,8).map(v=>i===0?'<th>'+esc(v)+'</th>':'<td>'+esc(v)+'</td>').join('')+'</tr>').join('')+'</tbody></table>';};
+ $('gwReset').onclick=()=>{reset();originalRows=null;window.__ledgeraGwRawRows=null;$('gwUndo').disabled=true;};
  $('gwRunCommand').onclick=()=>{
   const command=$('gwCommand').value.trim().toLowerCase(),field=$('gwTextInput'),original=field.value;
   if(/spreadsheet|sheet|csv|duplicate|rows|columns|data/.test(command)){
