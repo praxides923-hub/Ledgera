@@ -4,6 +4,8 @@
 <style>
 :root{--ink:#142e36;--line:#d4e2e4;--teal:#00695e;--muted:#587178}
 body{color:var(--ink)}.worktop{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.worktop h1{font-size:25px}.crumb{font-size:12px;color:var(--muted);margin:8px 0 18px}.workspace{display:grid;grid-template-columns:220px minmax(0,1fr);gap:12px}.worknav,.workbody{background:#fff;border:1px solid var(--line);border-radius:5px;min-width:0}.worknav{padding:8px}.worknav h4{padding:8px;margin:0;font-size:11px;letter-spacing:1px;color:var(--muted)}.worknav button{width:100%;border:0;background:white;text-align:left;padding:10px;border-left:3px solid transparent;color:var(--ink)}.worknav button.active{background:#e0f2ef;border-left-color:var(--teal);color:var(--teal);font-weight:bold}.workbody{padding:15px}.workbody h2{font-size:20px;margin:0}.actions{display:flex;flex-wrap:wrap;gap:5px;margin:10px 0}.actions button,.actions select,.actions input,.workbody input,.workbody select{padding:8px;border:1px solid #b9ced0;background:#fff;border-radius:3px;min-width:0}.actions button.primary{background:var(--teal);color:white;border-color:var(--teal)}.metricrow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:12px 0}.metric{border:1px solid var(--line);padding:10px;min-width:0}.metric small{color:var(--muted)}.metric b{display:block;font-size:20px;margin-top:5px;overflow-wrap:anywhere}.tabs{display:flex;border-bottom:1px solid var(--line);overflow:auto;margin:12px 0}.tabs button{white-space:nowrap;border:0;background:white;padding:10px;color:var(--muted)}.tabs button.active{border-bottom:3px solid var(--teal);color:var(--teal)}.sheet{overflow:auto;max-height:460px;border:1px solid var(--line)}.sheet table{min-width:100%;width:max-content}.sheet th{position:sticky;top:0;background:#edf4f4;z-index:1}.sheet td,.sheet th{min-width:100px;max-width:280px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.sheet td:first-child,.sheet th:first-child{min-width:40px}.step{display:flex;align-items:center;gap:8px;border-bottom:1px solid var(--line);padding:8px 0}.step b{background:#e0f2ef;color:var(--teal);padding:5px}.notice{padding:10px;background:#edf7f5;border-left:3px solid var(--teal);margin:10px 0}.warning{background:#fff5df;border-left-color:#c78b13}.detailgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.fieldgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.fieldgrid label{display:grid;gap:5px}.pill{font-size:11px;padding:3px 7px;background:#e4f3ef;color:#00634e;border-radius:12px}.empty{padding:35px;text-align:center;color:var(--muted)}@media(max-width:850px){.workspace{grid-template-columns:1fr}.worknav{display:flex;overflow:auto;gap:4px}.worknav h4{display:none}.worknav button{white-space:nowrap;width:auto}.metricrow{grid-template-columns:repeat(2,1fr)}.detailgrid{grid-template-columns:1fr}.fieldgrid{grid-template-columns:1fr}}
+</style><style>
+.ops{display:grid;grid-template-columns:220px minmax(0,1fr);gap:16px}.opsnav,.opsbox{background:#fff;border:1px solid #d4e1e2;border-radius:6px;padding:16px}.opsnav button{display:block;width:100%;text-align:left;border:0;background:transparent;padding:12px 8px;color:#174f4d}.opsnav button.active{background:#d8efea;border-left:3px solid #00866e;font-weight:bold}.opshead{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.opshead h2{margin:0}.opsmetrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:10px;margin:15px 0}.opsmetrics .opsbox{padding:13px}.opsmetrics strong{display:block;font-size:22px;color:#006b59;margin-top:7px}.opstool{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:12px 0}.opstool button,.ops button,.ops select,.ops input{border:1px solid #a9c4c2;border-radius:4px;background:white;color:#173e40;padding:9px}.ops button.primary{background:#007c65;color:white;border-color:#007c65}.ops button:hover{border-color:#007c65}.ops form{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}.ops label{display:grid;gap:5px}.ops form .opstool{grid-column:1/-1}.ops .sheet{max-height:500px;overflow:auto}.ops th{position:sticky;top:0;background:#edf5f3}.ops .danger{color:#a53a32}.ops .note{padding:12px;background:#e8f4f0;border-left:3px solid #007c65;margin:12px 0}.ops .warn{background:#fff3d8;border-left-color:#c58b21}.ops .empty{padding:25px;color:#617978}.ops .opsbox h3{margin:0 0 12px}.ops .opsbox+.opsbox{margin-top:12px}.ops .muted{font-size:12px}@media(max-width:760px){.ops{grid-template-columns:1fr}.opsnav{display:flex;overflow:auto;padding:4px}.opsnav button{width:auto;white-space:nowrap}.ops .sheet{max-height:420px}.opshead{align-items:flex-start}}
 </style></head><body><header><b>▦　LEDGERA</b>　│　Business Intelligence & Operations <input placeholder="Search for anything in Ledgera..." oninput="search(this.value)">　♧　⚙　?　◉</header><aside id="nav"></aside><main id="app"></main><script>
 const sections=['Home','Finance','Inventory','Sales','Procurement','Data Studio','Reports','Analytics','Settings','Help & Support','About Ledgera'];
 const icons=['⌂','▥','⬡','↗','🛒','▤','▥','⌁','⚙','?','ⓘ'];
@@ -88,5 +90,133 @@ function restore(){if(!confirm('Restore imported rows and discard transformation
 function exportStudio(){if(!headers.length)return msg('No data to export.');download('ledgera-cleaned.csv',csv([headers,...rows]))}
 window.L={dep:department,add,saveEntry,cancelEntry:()=>department(area,module),regSearch,exportRegister,importCSV,sample:sampleV,stab:x=>{tab=x;studioV()},squery:x=>{query=x;refreshPreview()},sfilter:x=>{filter=x;tab='Preview';studioV()},sort:x=>{sortIndex=x;refreshPreview()},reverse:()=>{sortDir*=-1;refreshPreview()},transform,rename,undo:undoV,restore,exportStudio};
 const oldOpen=openPage;openPage=function(s){if(s==='Data Studio'){tab='Preview';studioV()}else if(config[s])department(s,'Overview');else oldOpen(s)};
+})();
+</script><script>
+(function(){
+'use strict';
+const KEY='ledgera.operations.v3';
+const E=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const N=x=>Number(x)||0, money=x=>'KES '+N(x).toLocaleString('en-KE',{maximumFractionDigits:2});
+const copy=x=>JSON.parse(JSON.stringify(x));
+const fresh=()=>({products:[],customers:[],suppliers:[],orders:[],purchases:[],receipts:[],expenses:[],audit:[],seq:0});
+let db;try{db=Object.assign(fresh(),JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){db=fresh()}
+let area='Home',view='Overview',term='',formKind='',notice='';
+const modules={Home:['Overview','Activity'],Finance:['Overview','Receipts','Expenses','Receivables','Cash summary'],Inventory:['Overview','Products','Stock ledger','Reorder watch','Valuation'],Sales:['Overview','Customers','Orders','Receivables'],Procurement:['Overview','Suppliers','Purchase orders'],Reports:['Overview','Profit summary','Stock report','Customer balances'],Analytics:['Overview','Revenue trends','Margin analysis'],Settings:['Overview','Data management']};
+function totals(d){
+ const stock={},balances={};d.products.forEach(p=>stock[p.id]=N(p.opening));d.customers.forEach(c=>balances[c.id]=0);
+ d.purchases.forEach(p=>{if(p.status==='Received')stock[p.product]=(stock[p.product]||0)+N(p.qty)});
+ d.orders.forEach(o=>{if(o.status!=='Cancelled'){stock[o.product]=(stock[o.product]||0)-N(o.qty);balances[o.customer]=(balances[o.customer]||0)+N(o.total)}});
+ d.receipts.forEach(r=>balances[r.customer]=(balances[r.customer]||0)-N(r.amount));
+ const revenue=d.orders.filter(o=>o.status!=='Cancelled').reduce((a,o)=>a+N(o.total),0);
+ const cost=d.orders.filter(o=>o.status!=='Cancelled').reduce((a,o)=>a+N(o.cost),0);
+ const expenses=d.expenses.reduce((a,o)=>a+N(o.amount),0),received=d.receipts.reduce((a,o)=>a+N(o.amount),0);
+ const purchases=d.purchases.filter(o=>o.status==='Received').reduce((a,o)=>a+N(o.total),0);
+ return {stock,balances,revenue,cost,expenses,received,purchases,profit:revenue-cost-expenses};
+}
+function save(){localStorage.setItem(KEY,JSON.stringify(db))}
+function commit(action,fn){let next=copy(db);fn(next);next.audit.unshift({date:new Date().toISOString(),action});db=next;save();notice=action;render()}
+function id(d,p){d.seq++;return p+'-'+String(d.seq).padStart(4,'0')}
+function validate(kind,v,d){
+ if(['product','order','purchase'].includes(kind)&&!(N(v.qty??v.opening)>0))throw Error('Quantity must be greater than zero.');
+ if(['product','order','purchase'].includes(kind)&&N(v.price)<0)throw Error('Price cannot be negative.');
+ if(['receipt','expense'].includes(kind)&&!(N(v.amount)>0))throw Error('Amount must be greater than zero.');
+ if(kind==='order'){
+ const p=d.products.find(x=>x.id===v.product),c=d.customers.find(x=>x.id===v.customer);
+ if(!p||!c)throw Error('Select a valid product and customer.');
+ if(N(v.qty)>totals(d).stock[p.id])throw Error('Insufficient stock. Available: '+totals(d).stock[p.id]);
+ }
+ if(kind==='purchase'&&(!d.products.some(p=>p.id===v.product)||!d.suppliers.some(p=>p.id===v.supplier)))throw Error('Select a valid product and supplier.');
+ if(kind==='receipt'){
+ if(!d.customers.some(c=>c.id===v.customer))throw Error('Select a valid customer.');
+ if(N(v.amount)>totals(d).balances[v.customer])throw Error('Receipt exceeds the outstanding customer balance.');
+ }
+ if(['product','customer','supplier','expense'].includes(kind)&&!String(v.name||'').trim())throw Error('Enter a name.');
+}
+function addRecord(kind,v){validate(kind,v,db);commit('Created '+kind,d=>{
+ const p=d.products.find(x=>x.id===v.product);
+ if(kind==='product')d.products.push({id:id(d,'SKU'),name:v.name.trim(),opening:N(v.opening),price:N(v.price),cost:N(v.cost),reorder:N(v.reorder)});
+ if(kind==='customer'||kind==='supplier')d[kind+'s'].push({id:id(d,kind==='customer'?'CUS':'SUP'),name:v.name.trim(),phone:v.phone||''});
+ if(kind==='order')d.orders.push({id:id(d,'SO'),date:v.date,customer:v.customer,product:v.product,qty:N(v.qty),price:N(v.price),total:N(v.qty)*N(v.price),cost:N(v.qty)*p.cost,status:'Posted'});
+ if(kind==='purchase')d.purchases.push({id:id(d,'PO'),date:v.date,supplier:v.supplier,product:v.product,qty:N(v.qty),price:N(v.price),total:N(v.qty)*N(v.price),status:'Draft'});
+ if(kind==='receipt')d.receipts.push({id:id(d,'RC'),date:v.date,customer:v.customer,amount:N(v.amount),method:v.method});
+ if(kind==='expense')d.expenses.push({id:id(d,'EX'),date:v.date,name:v.name,amount:N(v.amount)});
+ });formKind='';render()}
+function receive(idv){let p=db.purchases.find(x=>x.id===idv);if(!p||p.status!=='Draft')return;commit('Received '+idv,d=>{d.purchases.find(x=>x.id===idv).status='Received'})}
+function cancel(idv){let o=db.orders.find(x=>x.id===idv);if(!o||o.status==='Cancelled')return;let bal=totals(db).balances[o.customer];if(bal<o.total){notice='Cannot cancel: payments have already been allocated to this customer.';render();return}commit('Cancelled '+idv,d=>{d.orders.find(x=>x.id===idv).status='Cancelled'})}
+function metrics(t){return '<div class="opsmetrics">'+t.map(x=>'<div class="opsbox"><small>'+E(x[0])+'</small><strong>'+E(x[1])+'</strong></div>').join('')+'</div>'}
+function btn(t,a,primary){return '<button class="'+(primary?'primary':'')+'" onclick="Ops.'+a+'">'+E(t)+'</button>'}
+function tbl(cols,rows){let rr=term?rows.filter(r=>r.join(' ').toLowerCase().includes(term.toLowerCase())):rows;return '<div class="sheet"><table><thead><tr>'+cols.map(c=>'<th>'+E(c)+'</th>').join('')+'</tr></thead><tbody>'+rr.map(r=>'<tr>'+r.map(c=>'<td>'+E(c)+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>'+(rr.length?'':'<div class="empty">No matching records.</div>')}
+function options(a){return '<option value="">Select…</option>'+a.map(x=>'<option value="'+E(x.id)+'">'+E(x.name)+'</option>').join('')}
+function field(n,label,type,opts){return '<label>'+E(label)+(opts?'<select name="'+n+'" required>'+options(opts)+'</select>':'<input name="'+n+'" type="'+(type||'text')+'" '+(type==='number'?'min="0" step="any"':'required')+'>')+'</label>'}
+function form(){let k=formKind;if(!k)return '';let date=field('date','Date','date'),name=field('name','Name'),amount=field('amount','Amount (KES)','number'),price=field('price','Unit price (KES)','number'),qty=field('qty','Quantity','number'),product=field('product','Product',null,db.products),customer=field('customer','Customer',null,db.customers),supplier=field('supplier','Supplier',null,db.suppliers);let fields={product:name+field('opening','Opening stock','number')+price+field('cost','Unit cost','number')+field('reorder','Reorder threshold','number'),customer:name+field('phone','Phone'),supplier:name+field('phone','Phone'),order:date+customer+product+qty+price,purchase:date+supplier+product+qty+price,receipt:date+customer+amount+field('method','Payment method'),expense:date+name+amount}[k];return '<div class="opsbox"><h3>New '+E(k)+'</h3><form onsubmit="Ops.submit(event)">'+fields+'<div class="opstool"><button class="primary">Save</button>'+btn('Cancel','hide()')+'</div></form><div id="opserror" class="danger"></div></div>'}
+function names(a,id){return a.find(x=>x.id===id)?.name||id}
+function render(){
+ let t=totals(db),body='',action='';
+ if(area==='Home'){body=metrics([['Revenue',money(t.revenue)],['Gross profit',money(t.revenue-t.cost)],['Operating profit',money(t.profit)],['Receivables',money(Object.values(t.balances).reduce((a,b)=>a+b,0))],['Stock value',money(db.products.reduce((a,p)=>a+t.stock[p.id]*p.cost,0))]])+'<div class="opsbox"><h3>Operational command centre</h3><div class="opstool">'+['Finance','Inventory','Sales','Procurement','Reports','Analytics','Settings'].map(x=>btn(x,"open('"+x+"')")).join('')+'</div><p>Business totals are calculated from posted sales, receipts, stock and expenses. Data is stored on this browser only.</p></div>';if(view==='Activity')body+=tbl(['Time','Action'],db.audit.map(x=>[x.date,x.action]))}
+ if(area==='Inventory'){
+ if(view==='Overview')body=metrics([['Products',db.products.length],['Stock units',Object.values(t.stock).reduce((a,b)=>a+b,0)],['Stock value',money(db.products.reduce((a,p)=>a+t.stock[p.id]*p.cost,0))],['Below reorder',db.products.filter(p=>t.stock[p.id]<=p.reorder).length]])+'<div class="opsbox"><h3>Inventory operations</h3>'+btn('New product',"show('product')",true)+btn('Stock ledger',"open('Inventory','Stock ledger')")+'</div>';
+ if(view==='Products'||view==='Reorder watch'||view==='Valuation'){action=btn('New product',"show('product')",true)+btn('Import CSV','importProducts()');let ps=db.products.filter(p=>view!=='Reorder watch'||t.stock[p.id]<=p.reorder);body=tbl(['SKU','Product','Opening','On hand','Reorder','Cost','Value'],ps.map(p=>[p.id,p.name,p.opening,t.stock[p.id],p.reorder,money(p.cost),money(t.stock[p.id]*p.cost)]))}
+ if(view==='Stock ledger'){let rows=[];db.products.forEach(p=>{rows.push(['Opening',p.id,p.name,p.opening,0]);db.purchases.filter(x=>x.product===p.id&&x.status==='Received').forEach(x=>rows.push([x.id,p.id,p.name,x.qty,0]));db.orders.filter(x=>x.product===p.id&&x.status!=='Cancelled').forEach(x=>rows.push([x.id,p.id,p.name,0,x.qty]))});body=tbl(['Reference','SKU','Product','In','Out'],rows)}
+ }
+ if(area==='Sales'){
+ if(view==='Overview')body=metrics([['Posted sales',db.orders.filter(o=>o.status==='Posted').length],['Revenue',money(t.revenue)],['Gross margin',money(t.revenue-t.cost)],['Customers',db.customers.length]])+'<div class="opsbox"><h3>Sales operations</h3>'+btn('New customer',"show('customer')")+btn('New sale',"show('order')",true)+'</div>';
+ if(view==='Customers'){action=btn('New customer',"show('customer')",true);body=tbl(['ID','Customer','Phone','Balance'],db.customers.map(c=>[c.id,c.name,c.phone,money(t.balances[c.id])]))}
+ if(view==='Orders'){action=btn('New sale',"show('order')",true);body=tbl(['Order','Date','Customer','Product','Qty','Total','Status','Action'],db.orders.map(o=>[o.id,o.date,names(db.customers,o.customer),names(db.products,o.product),o.qty,money(o.total),o.status,o.status==='Posted'?'Cancel':'—']));body=body.replace(/<td>Cancel<\/td>/g,'<td>'+btn('Cancel',"cancelSelected(this)")+'</td>')}
+ if(view==='Receivables')body=tbl(['Customer','Outstanding'],db.customers.map(c=>[c.name,money(t.balances[c.id])]));
+ }
+ if(area==='Procurement'){
+ if(view==='Overview')body=metrics([['Suppliers',db.suppliers.length],['Draft orders',db.purchases.filter(x=>x.status==='Draft').length],['Received orders',db.purchases.filter(x=>x.status==='Received').length],['Received spend',money(t.purchases)]])+'<div class="opsbox"><h3>Purchasing operations</h3>'+btn('New supplier',"show('supplier')")+btn('New purchase order',"show('purchase')",true)+'</div>';
+ if(view==='Suppliers'){action=btn('New supplier',"show('supplier')",true);body=tbl(['ID','Supplier','Phone'],db.suppliers.map(x=>[x.id,x.name,x.phone]))}
+ if(view==='Purchase orders'){action=btn('New purchase order',"show('purchase')",true);body=tbl(['Order','Date','Supplier','Product','Qty','Total','Status','Action'],db.purchases.map(o=>[o.id,o.date,names(db.suppliers,o.supplier),names(db.products,o.product),o.qty,money(o.total),o.status,o.status==='Draft'?'Receive':'—']));body=body.replace(/<td>Receive<\/td>/g,'<td>'+btn('Receive',"receiveSelected(this)",true)+'</td>')}
+ }
+ if(area==='Finance'){
+ if(view==='Overview'||view==='Cash summary')body=metrics([['Cash received',money(t.received)],['Expenses',money(t.expenses)],['Net cash (partial)',money(t.received-t.expenses)],['Receivables',money(Object.values(t.balances).reduce((a,b)=>a+b,0))]])+'<div class="note warn">Partial cash view: supplier payments, opening cash and taxes are not included.</div>';
+ if(view==='Receipts'){action=btn('New receipt',"show('receipt')",true);body=tbl(['Receipt','Date','Customer','Amount','Method'],db.receipts.map(r=>[r.id,r.date,names(db.customers,r.customer),money(r.amount),r.method]))}
+ if(view==='Expenses'){action=btn('New expense',"show('expense')",true);body=tbl(['Expense','Date','Description','Amount'],db.expenses.map(r=>[r.id,r.date,r.name,money(r.amount)]))}
+ if(view==='Receivables')body=tbl(['Customer','Balance'],db.customers.map(c=>[c.name,money(t.balances[c.id])]));
+ }
+ if(area==='Reports'||area==='Analytics'){
+ if(view==='Overview'||view==='Profit summary'||view==='Margin analysis')body=metrics([['Revenue',money(t.revenue)],['Cost of sales',money(t.cost)],['Gross profit',money(t.revenue-t.cost)],['Expenses',money(t.expenses)],['Operating profit',money(t.profit)]])+'<div class="note">Cost of sales uses product cost at posting time. No tax or accounting journal is included.</div>';
+ if(view==='Stock report')body=tbl(['SKU','Product','On hand','Cost value'],db.products.map(p=>[p.id,p.name,t.stock[p.id],money(t.stock[p.id]*p.cost)]));
+ if(view==='Customer balances')body=tbl(['Customer','Balance'],db.customers.map(c=>[c.name,money(t.balances[c.id])]));
+ if(view==='Revenue trends'){let m={};db.orders.filter(o=>o.status==='Posted').forEach(o=>{let k=o.date.slice(0,7);m[k]=(m[k]||0)+o.total});body=tbl(['Month','Revenue'],Object.entries(m).sort())}
+ }
+ if(area==='Settings'){body='<div class="opsbox"><h3>Local data controls</h3><p>Export a JSON backup before clearing this browser data.</p>'+btn('Export backup','backup()',true)+btn('Import backup','importPrompt()')+btn('Load demo data','demo()')+btn('Clear operational data','clear()')+'</div><div class="note warn">No cloud sync, user authentication or shared company database.</div>'}
+ let nav=modules[area].map(v=>'<button class="'+(v===view?'active':'')+'" onclick="Ops.open(\''+area+'\',\''+v+'\')">'+E(v)+'</button>').join('');
+ document.getElementById('app').innerHTML='<div class="ops"><div class="opsnav"><b>'+E(area)+' / Workspace</b>'+nav+'</div><div><div class="opshead"><div><h2>'+E(view)+'</h2><p class="muted">LEDGERA · '+E(area)+' · Local operations</p></div>'+action+'</div>'+(notice?'<div class="note">'+E(notice)+'</div>':'')+form()+'<div class="opstool"><input id="opsFilter" placeholder="Filter this table" value="'+E(term)+'" oninput="Ops.filter(this.value)">'+btn('Export visible records','exportTable()')+'</div><div id="opscontent">'+body+'</div></div></div>';
+}
+function open(a,v){if(!modules[a])return old(a);area=a;view=v||'Overview';term='';formKind='';notice='';render()}
+function show(k){formKind=k;notice='';render()}
+function submit(e){e.preventDefault();let v=Object.fromEntries(new FormData(e.target));try{addRecord(formKind,v)}catch(err){document.getElementById('opserror').textContent=err.message}}
+function filter(v){term=v;render();let el=document.getElementById('opsFilter');if(el){el.focus();el.setSelectionRange(v.length,v.length)}}
+function selected(b){return b.closest('tr').firstElementChild.textContent}
+function backup(){let u=URL.createObjectURL(new Blob([JSON.stringify(db,null,2)],{type:'application/json'}));let a=document.createElement('a');a.href=u;a.download='ledgera-operations-backup.json';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)}
+function exportTable(){let table=document.querySelector('#opscontent table');if(!table){notice='No table in this view.';render();return}let csv=Array.from(table.rows,r=>Array.from(r.cells,c=>'"'+c.textContent.replace(/"/g,'""')+'"').join(',')).join('\r\n');let u=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));let a=document.createElement('a');a.href=u;a.download='ledgera-'+area+'-'+view+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)}
+function validBackup(d){return d&&['products','customers','suppliers','orders','purchases','receipts','expenses','audit'].every(k=>Array.isArray(d[k]))&&Number.isSafeInteger(d.seq)&&d.seq>=0}
+function importPrompt(){let input=document.createElement('input');input.type='file';input.accept='.json,application/json';input.onchange=async()=>{try{let d=JSON.parse(await input.files[0].text());if(!validBackup(d))throw Error('Invalid backup format');if(confirm('Replace current operational data?')){db=d;save();notice='Backup imported';render()}}catch(e){notice='Import failed: '+e.message;render()}};input.click()}
+function clear(){if(confirm('Clear all local operational data?')){db=fresh();save();notice='Data cleared';render()}}
+function demo(){if(!confirm('Replace current data with demonstration records? Export first if needed.'))return;db=fresh();let p={id:id(db,'SKU'),name:'Hammer',opening:20,price:1200,cost:800,reorder:5};db.products.push(p);let c={id:id(db,'CUS'),name:'Bungoma Hardware',phone:'0712345678'};db.customers.push(c);db.suppliers.push({id:id(db,'SUP'),name:'Local Tools Supplier',phone:''});db.orders.push({id:id(db,'SO'),date:'2026-12-30',customer:c.id,product:p.id,qty:4,price:1200,total:4800,cost:3200,status:'Posted'});db.receipts.push({id:id(db,'RC'),date:'2026-12-30',customer:c.id,amount:3000,method:'M-Pesa'});db.expenses.push({id:id(db,'EX'),date:'2026-12-30',name:'Delivery',amount:300});save();notice='Demonstration data loaded';render()}
+const old=window.openPage;window.openPage=function(a){if(modules[a])open(a);else old(a)};
+window.Ops={open,show,hide:()=>{formKind='';render()},submit,filter,receiveSelected:b=>receive(selected(b)),cancelSelected:b=>cancel(selected(b)),backup,exportTable,importPrompt,clear,demo,test:{totals,validate,addRecord,receive,cancel,get:()=>copy(db),reset:()=>{db=fresh();save()},set:x=>{db=x;save()}}};
+
+let importRows=null;
+function parseImportCSV(text){
+ let rows=[],row=[],cell='',quoted=false;
+ text=String(text).replace(/^\uFEFF/,'');
+ for(let i=0;i<text.length;i++){let c=text[i];if(quoted){if(c==='"'){if(text[i+1]==='"'){cell+='"';i++}else quoted=false}else cell+=c}else if(c==='"'){if(cell!=='')throw Error('Unexpected quote at character '+i);quoted=true}else if(c===','){row.push(cell);cell=''}else if(c==='\n'||c==='\r'){if(c==='\r'&&text[i+1]==='\n')i++;row.push(cell);if(row.some(x=>x.trim()))rows.push(row);row=[];cell=''}else cell+=c}
+ if(quoted)throw Error('Unclosed quoted field');row.push(cell);if(row.some(x=>x.trim()))rows.push(row);return rows;
+}
+function prepareProducts(text,d){
+ let a=parseImportCSV(text);if(a.length<2)throw Error('CSV must contain headers and at least one product.');
+ let h=a.shift().map(x=>x.trim().toLowerCase());let expected=['name','opening','price','cost','reorder'];
+ if(new Set(h).size!==h.length||expected.some(x=>!h.includes(x)))throw Error('Required unique headers: '+expected.join(', '));
+ let seen=new Set(d.products.map(p=>p.name.trim().toLowerCase()));
+ return a.map((r,i)=>{let errors=[],v={};if(r.length!==h.length)errors.push('Column count differs from header');expected.forEach(k=>v[k]=String(r[h.indexOf(k)]??'').trim());if(!v.name)errors.push('Missing name');let key=v.name.toLowerCase();if(seen.has(key))errors.push('Duplicate product name');seen.add(key);['opening','price','cost','reorder'].forEach(k=>{if(!/^(?:\d+\.?\d*|\.\d+)$/.test(v[k])||!Number.isFinite(Number(v[k])))errors.push('Invalid '+k);else v[k]=Number(v[k])});if(v.cost>v.price)errors.push('Cost exceeds selling price (review)');return {line:i+2,v,errors}});
+}
+function importProducts(){let el=document.createElement('input');el.type='file';el.accept='.csv,text/csv';el.onchange=async()=>{try{importRows=prepareProducts(await el.files[0].text(),db);renderImport()}catch(e){notice='Import failed: '+e.message;render()}};el.click()}
+function renderImport(){let good=importRows.filter(x=>!x.errors.length),bad=importRows.length-good.length;document.getElementById('opscontent').insertAdjacentHTML('afterbegin','<div class="opsbox"><h3>Product import review</h3>'+metrics([['Rows',importRows.length],['Ready',good.length],['Rejected',bad]])+'<div class="note">Only valid rows will be added. Review rejected rows and correct the CSV before re-importing.</div>'+tbl(['Line','Product','Opening','Price','Cost','Reorder','Result'],importRows.map(x=>[x.line,x.v.name,x.v.opening,x.v.price,x.v.cost,x.v.reorder,x.errors.join('; ')||'Ready']))+'<div class="opstool">'+btn('Import '+good.length+' valid rows','commitImport()',true)+btn('Discard preview','discardImport()')+'</div></div>')}
+function commitImport(){if(!importRows)return;let rows=importRows.filter(x=>!x.errors.length);if(!rows.length){notice='No valid rows to import';render();return}commit('Imported '+rows.length+' products',d=>rows.forEach(x=>d.products.push({id:id(d,'SKU'),...x.v})));importRows=null;notice='Imported '+rows.length+' products';render()}
+function discardImport(){importRows=null;notice='Import preview discarded';render()}
+Object.assign(window.Ops,{importProducts,commitImport,discardImport});Object.assign(window.Ops.test,{parseImportCSV,prepareProducts,validBackup});
 })();
 </script></body></html>
