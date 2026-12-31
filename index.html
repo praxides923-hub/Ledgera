@@ -1333,7 +1333,7 @@ header{position:relative}
  function quote(v){const s=String(v??'');return /[",\n\r]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s}
  function reset(){cleanedText='';$('gwReport').textContent='No file selected.';$('gwPreview').innerHTML='';$('gwDownload').disabled=true;$('gwClean').disabled=true;$('gwCsvFile').value=''}
  $('gwCsvFile').addEventListener('change',async e=>{
-  const f=e.target.files?.[0];reset();if(!f)return;
+  const f=e.target.files?.[0];cleanedText='';$('gwReport').textContent='No file selected.';$('gwPreview').innerHTML='';$('gwDownload').disabled=true;$('gwClean').disabled=true;if(!f)return;
   if(f.size>12*1024*1024){$('gwReport').textContent='File is larger than 12 MB. Please use a smaller CSV file.';return}
   originalName=f.name;
   try{const txt=await f.text();if(!txt.trim())throw Error('The file is empty.');const rows=parseCSV(txt);if(rows.length<1)throw Error('No rows found.');
@@ -1382,7 +1382,7 @@ header{position:relative}
   location.href='sms:'+encodeURIComponent(number)+'?body='+encodeURIComponent(body);
   $('gwSmsResult').textContent='Your messaging app should open. Review the message and press Send.';
  };
- const open=()=>panel.classList.add('open'),close=()=>panel.classList.remove('open');
+ const open=()=>{const app=document.getElementById('app');if(app&&panel.parentElement!==app){app.innerHTML='';app.appendChild(panel)}panel.style.position='relative';panel.style.inset='auto';panel.style.zIndex='auto';panel.style.minHeight='calc(100vh - 80px)';panel.style.overflow='visible';panel.classList.add('open');window.scrollTo({top:0,behavior:'instant'});},close=()=>{panel.classList.remove('open');panel.style.cssText='';document.body.appendChild(panel);if(typeof window.home==='function')window.home();};
  $('gwClose').onclick=close;document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
  function addButton(){const bar=$('ledgeraHeaderTools')||$('lcTop');if(!bar||$('ledgeraGoogleWorkbenchLaunch'))return false;const b=document.createElement('button');b.id='ledgeraGoogleWorkbenchLaunch';b.type='button';b.textContent='Google & Data';b.title='Open Google integrations and data-cleaning workbench';b.style.cssText='height:38px;padding:5px 10px;border:1px solid #aa7945;border-radius:6px;background:#651b35;color:#fff;font-size:12px;cursor:pointer';b.onclick=open;bar.appendChild(b);return true}
  if(!addButton()){const mo=new MutationObserver(()=>{if(addButton())mo.disconnect()});mo.observe(document.body,{childList:true,subtree:true})}
