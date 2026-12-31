@@ -1,308 +1,65 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>LEDGERA | Business OS v0.2</title>
+<!doctype html>
+<html lang="en" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Ledgera | Business Intelligence & Operations</title>
 <style>
-:root{--bg:#0a1019;--panel:#131e2d;--line:#29384d;--text:#eef4fb;--muted:#9aabc0;--green:#39d6a0;--amber:#ffbd69;--red:#ff7777}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--text);font:15px system-ui,sans-serif}
-header{padding:20px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}
-.brand{font-size:25px;font-weight:800;letter-spacing:4px}.brand span{color:var(--green)}
-small,p{color:var(--muted)}p{line-height:1.6}
-nav{display:flex;gap:8px;overflow:auto;padding:12px;border-bottom:1px solid var(--line)}
-button{background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:8px;padding:11px 14px;cursor:pointer;white-space:nowrap}
-button.active,.primary{background:var(--green);color:#071911;font-weight:bold}
-main{max-width:1200px;margin:auto;padding:20px 14px}
-h1{font-size:25px}h2{font-size:17px}
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:12px;margin:20px 0}
-.card,.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px}
-.panel{margin-bottom:14px;overflow:auto}
-.card strong{display:block;font-size:22px;margin-top:12px}
-.green{color:var(--green)}.warning{color:var(--amber)}.danger{color:var(--red)}
-input,select{width:100%;background:var(--bg);color:var(--text);border:1px solid var(--line);border-radius:7px;padding:12px;margin:6px 0 14px}
-label{color:var(--muted);font-size:13px}
-table{width:100%;border-collapse:collapse;white-space:nowrap}
-th,td{padding:12px 9px;text-align:left;border-bottom:1px solid var(--line)}
-th{color:var(--muted);font-size:12px}
-.hidden{display:none}
-footer{text-align:center;padding:24px;color:var(--muted);font-size:12px}
-</style>
-</head>
-<body>
-<header>
-<div><div class="brand">LEDGER<span>A.</span></div><small>BUSINESS INTELLIGENCE & OPERATIONS</small></div>
-<small>v0.2</small>
-</header>
-<nav id="nav"></nav>
-<main>
-<section id="dashboard">
-<small class="green">● BUSINESS COMMAND CENTER</small>
-<h1>Welcome to Ledgera Business OS</h1>
-<p>Monitor revenue, inventory, profitability and operational risks.</p>
-<div class="stats">
-<div class="card"><small>Total sales</small><strong id="revenue"></strong></div>
-<div class="card"><small>Gross profit</small><strong id="gross"></strong></div>
-<div class="card"><small>Expenses</small><strong id="expensesTotal"></strong></div>
-<div class="card"><small>Customer credit</small><strong id="creditTotal"></strong></div>
-<div class="card"><small>Products</small><strong id="productsTotal"></strong></div>
-<div class="card"><small>Low stock</small><strong class="warning" id="lowTotal"></strong></div>
-<div class="card"><small>Stock discrepancies</small><strong class="warning" id="auditTotal"></strong></div>
-<div class="card"><small>Estimated operating result</small><strong class="green" id="net"></strong></div>
-</div>
-<div class="panel"><h2>Priority alerts</h2><div id="alerts"></div></div>
-<div class="panel"><h2>Quick actions</h2>
-<button onclick="show('sales')">+ Sale</button>
-<button onclick="show('stock')">+ Product</button>
-<button onclick="show('audit')">Stock audit</button>
-<button onclick="show('reports')">View report</button>
-</div>
-</section>
-<section id="sales" class="hidden">
-<h1>Sales management</h1>
-<div class="panel">
-<label>Product</label><select id="saleProduct"></select>
-<label>Quantity</label><input id="saleQty" type="number" min="1" value="1">
-<button class="primary" onclick="addSale()">Record sale</button>
-</div>
-<div class="panel" id="salesTable"></div>
-</section>
-<section id="stock" class="hidden">
-<h1>Inventory control</h1>
-<div class="panel">
-<label>Product name</label><input id="productName">
-<label>Opening quantity</label><input id="productQty" type="number" min="0">
-<label>Unit cost (KES)</label><input id="productCost" type="number" min="0">
-<label>Selling price (KES)</label><input id="productPrice" type="number" min="0">
-<button class="primary" onclick="addProduct()">Add product</button>
-</div>
-<div class="panel" id="stockTable"></div>
-</section>
-<section id="expenses" class="hidden">
-<h1>Expense management</h1>
-<div class="panel">
-<label>Description</label><input id="expenseName">
-<label>Amount (KES)</label><input id="expenseAmount" type="number" min="0">
-<button class="primary" onclick="addExpense()">Record expense</button>
-</div>
-<div class="panel" id="expenseTable"></div>
-</section>
-<section id="credit" class="hidden">
-<h1>Customer credit</h1>
-<div class="panel">
-<label>Customer name</label><input id="customerName">
-<label>Outstanding amount (KES)</label><input id="creditAmount" type="number" min="0">
-<button class="primary" onclick="addCredit()">Record credit</button>
-</div>
-<div class="panel" id="creditTable"></div>
-</section>
-<section id="validator" class="hidden">
-<h1>Data Validator</h1>
-<p>Automatically inspect your records for missing, duplicated or invalid information.</p>
-<div class="stats"><div class="card"><small>Issues found</small><strong id="issueCount"></strong></div></div>
-<div class="panel" id="validationResults"></div>
-</section>
-<section id="audit" class="hidden">
-<h1>Stock Audit Engine</h1>
-<p>Compare recorded inventory with physically counted stock.</p>
-<div class="panel">
-<label>Product</label><select id="auditProduct"></select>
-<label>Actual physical quantity</label><input id="actualQty" type="number" min="0">
-<button class="primary" onclick="addAudit()">Run stock audit</button>
-</div>
-<div class="panel" id="auditTable"></div>
-</section>
-<section id="profit" class="hidden">
-<h1>Profit Intelligence</h1>
-<p>Rank products by recorded gross profit.</p>
-<div class="panel" id="profitTable"></div>
-</section>
-<section id="leakage" class="hidden">
-<h1>Leakage Detection</h1>
-<p>Potential operational discrepancies requiring investigation.</p>
-<div class="panel" id="leakageResults"></div>
-</section>
-<section id="reports" class="hidden">
-<h1>Business Intelligence Report</h1>
-<div class="stats">
-<div class="card"><small>Revenue</small><strong id="reportRevenue"></strong></div>
-<div class="card"><small>Gross profit</small><strong id="reportGross"></strong></div>
-<div class="card"><small>Expenses</small><strong id="reportExpenses"></strong></div>
-<div class="card"><small>Operating result</small><strong id="reportNet"></strong></div>
-</div>
-<div class="panel"><h2>Management recommendations</h2><div id="insights"></div></div>
-<div class="panel">
-<h2>Data management</h2>
-<button onclick="exportData()">Export backup</button>
-<p>Data remains in this browser unless exported.</p>
-</div>
-</section>
-</main>
-<footer>LEDGERA BUSINESS OS · VERSION 0.2 · PROTOTYPE</footer>
+:root{--bg:#10151d;--side:#141b25;--panel:#19222e;--line:#2b3746;--text:#e6ebf2;--muted:#91a0b2;--accent:#49c5ba;--hover:#233243;--good:#49c5ba;--bad:#f28b82;--shadow:#0003}
+[data-theme=light]{--bg:#f1f4f8;--side:#fff;--panel:#fff;--line:#dce3eb;--text:#182332;--muted:#627286;--accent:#087f78;--hover:#e7f1f2;--good:#087f78;--bad:#ba3d36;--shadow:#1a334410}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:14px/1.55 system-ui,-apple-system,sans-serif}button,input,select{font:inherit}button{cursor:pointer}button,input,select{border:1px solid var(--line);background:var(--panel);color:var(--text);border-radius:6px;padding:9px 12px}button:hover{background:var(--hover)}button:focus-visible,input:focus-visible{outline:2px solid var(--accent)}.shell{display:grid;grid-template-columns:255px minmax(0,1fr);min-height:100vh}.sidebar{background:var(--side);border-right:1px solid var(--line);padding:20px 14px;position:sticky;top:0;height:100vh;overflow:auto}.brand{text-align:center;padding:12px 0 26px}.logo{width:42px;height:42px;margin:auto auto 8px;background:var(--accent);color:var(--bg);display:grid;place-items:center;border-radius:9px;font-size:23px;font-weight:800}.brand strong{font-size:21px;letter-spacing:3px}.muted,small{color:var(--muted)}.brand small{display:block;font-size:10px}.navlabel{text-transform:uppercase;letter-spacing:1.5px;font-size:10px;color:var(--muted);margin:15px 10px 7px}.nav,.sub{width:100%;text-align:left;border:0;background:transparent;display:flex;justify-content:space-between;gap:8px;padding:10px;color:var(--muted)}.nav.active,.sub.active{background:var(--hover);color:var(--accent)}.sub{padding:7px 12px 7px 24px;font-size:12px}.main{min-width:0}.top{display:flex;align-items:center;gap:10px;padding:14px 24px;background:var(--side);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:2}.top input{flex:1;min-width:50px}.content{padding:25px;max-width:1500px;margin:auto}.eyebrow{text-transform:uppercase;color:var(--accent);font-size:11px;letter-spacing:1.6px}h1{font-size:30px;margin:5px 0}h2{font-size:17px;margin:0}p{margin:5px 0 15px}.heading{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:24px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px}.card{background:var(--panel);border:1px solid var(--line);border-radius:9px;padding:18px;box-shadow:0 3px 10px var(--shadow);min-width:0}.metric{font-size:26px;font-weight:650;margin:10px 0 3px;overflow-wrap:anywhere}.section{margin-top:20px}.tablewrap{overflow:auto}table{border-collapse:collapse;width:100%;white-space:nowrap}th,td{text-align:left;padding:12px;border-bottom:1px solid var(--line)}th{font-size:11px;text-transform:uppercase;letter-spacing:.7px;color:var(--muted)}tr:last-child td{border-bottom:0}.accent{background:var(--accent);color:var(--bg);border-color:var(--accent);font-weight:650}.badge{display:inline-block;padding:3px 8px;border-radius:4px;background:var(--hover);color:var(--accent);font-size:11px}.bad{color:var(--bad)}.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.toolbar input{flex:1;min-width:130px}.formgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px}.field{display:grid;gap:4px}.field label{font-size:12px;color:var(--muted)}.empty{padding:24px;text-align:center;color:var(--muted)}.hidden{display:none!important}.mobile{display:none}.footer{padding:18px 25px;color:var(--muted);font-size:11px}.bar{height:9px;background:var(--hover);border-radius:5px;overflow:hidden;margin:10px 0}.bar i{display:block;height:100%;background:var(--accent)}.notice{border-left:3px solid var(--accent);padding:12px;background:var(--hover);margin:8px 0}.overlay{display:none}
+@media(max-width:760px){.shell{display:block}.sidebar{position:fixed;z-index:5;left:-270px;width:255px;transition:left .2s}.sidebar.open{left:0}.overlay.open{display:block;position:fixed;inset:0;background:#0009;z-index:4}.mobile{display:inline-block}.content{padding:16px}.top{padding:10px}.heading{align-items:flex-start}.heading h1{font-size:24px}.metric{font-size:22px}.top button{padding:8px}}
+</style></head><body><div class="overlay" id="overlay"></div><div class="shell"><aside class="sidebar" id="sidebar"><div class="brand"><div class="logo">L</div><strong>LEDGERA</strong><small>BUSINESS INTELLIGENCE & OPERATIONS</small></div><div id="navigation"></div><div class="navlabel">System</div><button class="nav" data-dept="Administration">⚙ Administration <span>›</span></button><p style="padding:12px;font-size:11px" class="muted">EXECUTIVE EDITION<br>v0.3 · Local workspace</p></aside><main class="main"><header class="top"><button class="mobile" id="menu" aria-label="Menu">☰</button><strong>Workspace</strong><input id="globalSearch" placeholder="Search products, sales, records…"><button id="theme" title="Toggle appearance">◐</button></header><div class="content" id="content"></div><footer class="footer">LEDGERA BUSINESS OS · Executive Operating Edition · Local prototype · KES</footer></main></div>
 <script>
-const sample={
-products:[
-{name:'Cement',qty:45,cost:680,price:850},
-{name:'Iron sheets',qty:8,cost:950,price:1200},
-{name:'Paint',qty:20,cost:1500,price:2100},
-{name:'Nails',qty:5,cost:120,price:180}
-],
-sales:[{name:'Cement',qty:10,revenue:8500,profit:1700}],
-expenses:[{name:'Transport',amount:1200}],
-credit:[{name:'Sample customer',amount:3500}]
-};
-const sections={
-dashboard:'Overview',sales:'Sales',stock:'Inventory',
-expenses:'Expenses',credit:'Credit',validator:'Validator',
-audit:'Stock Audit',profit:'Profit',leakage:'Leakage',
-reports:'Reports'
-};
-const el=id=>document.getElementById(id);
-let db=sample;
-try{
-const old=JSON.parse(localStorage.getItem('ledgera_v01'));
-if(old&&Array.isArray(old.products))db=old;
-}catch(e){}
-db.audits=db.audits||[];
-db.products=db.products||[];
-db.sales=db.sales||[];
-db.expenses=db.expenses||[];
-db.credit=db.credit||[];
-const money=n=>'KES '+Number(n||0).toLocaleString('en-KE');
-const sum=(arr,key)=>arr.reduce((s,x)=>s+Number(x[key]||0),0);
-const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-function show(id){
-Object.keys(sections).forEach(k=>el(k).classList.toggle('hidden',k!==id));
-document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));
-window.scrollTo(0,0);
-}
-el('nav').innerHTML=Object.entries(sections).map(([id,name])=>'<button data-page="'+id+'" onclick="show(\''+id+'\')">'+name+'</button>').join('');
-function save(){
-try{localStorage.setItem('ledgera_v01',JSON.stringify(db))}
-catch(e){alert('Could not save data. Export a backup.')}
+'use strict';
+const $=s=>document.querySelector(s), esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])), num=v=>Number(v)||0, money=v=>'KES '+num(v).toLocaleString('en-KE',{maximumFractionDigits:2}), uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const modules={
+'Executive Overview':['Business summary','Performance indicators'],
+'Sales & Revenue':['Transactions','Revenue analysis'],
+'Inventory & Products':['Product registry','Stock intelligence','Pricing intelligence'],
+'Procurement & Suppliers':['Purchase records'],
+'Finance & Expenses':['Expense records','Financial summary'],
+'Customers & Credit':['Credit accounts','Outstanding balances'],
+'Audit & Business Control':['Validation','Business findings'],
+'Data Intelligence':['CSV import','Import history'],
+'Analytics & Reports':['Profit report','Inventory report'],
+'Command Center':['Command console'],
+'Administration':['Settings','Backup & restore']};
+const icons=['▦','▤','▣','▥','▧','♙','◇','▨','▥','⌘','⚙'];
+const schemas={
+products:{title:'Product registry',fields:[['name','Product name','text'],['sku','SKU','text'],['cost','Unit cost','number'],['price','Selling price','number'],['stock','Quantity in stock','number'],['reorder','Reorder level','number']],columns:['name','sku','cost','price','stock','reorder']},
+sales:{title:'Sales transactions',fields:[['date','Date','date'],['item','Product / description','text'],['qty','Quantity','number'],['revenue','Revenue (KES)','number'],['cost','Total cost (KES)','number']],columns:['date','item','qty','revenue','cost']},
+purchases:{title:'Purchase records',fields:[['date','Date','date'],['supplier','Supplier','text'],['item','Product','text'],['qty','Quantity','number'],['amount','Total cost (KES)','number']],columns:['date','supplier','item','qty','amount']},
+expenses:{title:'Expense records',fields:[['date','Date','date'],['category','Category','text'],['description','Description','text'],['amount','Amount (KES)','number']],columns:['date','category','description','amount']},
+credit:{title:'Customer credit accounts',fields:[['customer','Customer','text'],['date','Due date','date'],['amount','Original amount','number'],['paid','Paid amount','number']],columns:['customer','date','amount','paid']}};
+const key='ledgera_v03',legacyKey='ledgera_v01';
+function read(k){try{return JSON.parse(localStorage.getItem(k)||'null')}catch{return null}}
+let saved=read(key)||{},db={products:[],sales:[],purchases:[],expenses:[],credit:[],imports:[],business:'My Business',theme:'dark',...saved};
+if(!saved.migrationChecked){let old=read(legacyKey);if(old&&typeof old==='object'){for(const k of ['products','sales','purchases','expenses','credit'])if(Array.isArray(old[k]))db[k]=old[k];}db.migrationChecked=true;save();}
+function save(){localStorage.setItem(key,JSON.stringify(db))}
+function theme(){document.documentElement.dataset.theme=db.theme;save()}
+theme();let dept='Executive Overview',page=modules[dept][0],preview=null,editId=null,filter='';
+function toggleMenu(force){let on=force??!$('#sidebar').classList.contains('open');$('#sidebar').classList.toggle('open',on);$('#overlay').classList.toggle('open',on)}
+$('#menu').onclick=()=>toggleMenu();$('#overlay').onclick=()=>toggleMenu(false);
+$('#theme').onclick=()=>{db.theme=db.theme==='dark'?'light':'dark';theme()};
+function navigate(d,p){dept=d;page=p||modules[d][0];filter='';$('#globalSearch').value='';toggleMenu(false);render()}
+function nav(){let n=0;$('#navigation').innerHTML=Object.keys(modules).filter(d=>d!=='Administration').map(d=>`<button class="nav ${dept===d?'active':''}" data-dept="${d}"><span>${icons[n++]} &nbsp;${esc(d)}</span><span>${dept===d?'⌄':'›'}</span></button>${dept===d?modules[d].map(p=>`<button class="sub ${p===page?'active':''}" data-dept="${d}" data-page="${p}">${esc(p)}</button>`).join(''):''}`).join('');}
+document.addEventListener('click',e=>{let b=e.target.closest('[data-dept]');if(b)navigate(b.dataset.dept,b.dataset.page)});
+function totals(){let revenue=db.sales.reduce((a,r)=>a+num(r.revenue),0),cost=db.sales.reduce((a,r)=>a+num(r.cost),0),expense=db.expenses.reduce((a,r)=>a+num(r.amount),0),stock=db.products.reduce((a,r)=>a+num(r.stock)*num(r.cost),0),credit=db.credit.reduce((a,r)=>a+num(r.amount)-num(r.paid),0);return{revenue,cost,expense,stock,credit,gross:revenue-cost,net:revenue-cost-expense}}
+const metric=(label,value,note)=>`<div class="card"><small>${label}</small><div class="metric">${value}</div><small>${note}</small></div>`;
+function panel(title,body){return `<section class="card section"><h2>${esc(title)}</h2>${body}</section>`}
+function table(headers,rows){return rows.length?`<div class="tablewrap"><table><thead><tr>${headers.map(x=>`<th>${esc(x)}</th>`).join('')}</tr></thead><tbody>${rows.map(row=>`<tr>${row.map(x=>`<td>${x}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`:'<div class="empty">No matching records. Add or import business data to begin.</div>'}
+function header(desc){return `<div class="heading"><div><div class="eyebrow">${esc(dept)} / ${esc(page)}</div><h1>${esc(page)}</h1><p class="muted">${esc(desc)}</p></div><span class="badge">Local workspace</span></div>`}
+function overview(){let t=totals();return header('Management visibility across revenue, costs, stock and customer credit.')+`<div class="grid">${metric('Revenue',money(t.revenue),'Recorded sales')}${metric('Gross profit',money(t.gross),'Before operating expenses')}${metric('Net operating result',money(t.net),'Sales less costs and expenses')}${metric('Inventory value',money(t.stock),'Recorded quantity × unit cost')}${metric('Outstanding credit',money(t.credit),'Amounts less payments')}${metric('Low-stock products',db.products.filter(r=>num(r.stock)<=num(r.reorder)).length,'At or below reorder level')}</div>`+panel('Management priorities',findings().map(x=>`<div class="notice">${esc(x)}</div>`).join('')||'<div class="empty">No current exceptions detected.</div>')+panel('Business activity',table(['Department','Records','Status'],Object.entries(schemas).map(([k,s])=>[esc(s.title),db[k].length,'<span class="badge">Available</span>'])))}
+function findings(){let f=[];db.products.forEach(r=>{if(num(r.stock)<=num(r.reorder))f.push(`${r.name||'Unnamed product'}: stock at or below reorder level (${num(r.stock)}).`);if(num(r.price)<num(r.cost))f.push(`${r.name}: selling price below unit cost.`)});db.credit.forEach(r=>{if(r.date&&r.date<new Date().toISOString().slice(0,10)&&num(r.amount)>num(r.paid))f.push(`${r.customer}: overdue balance ${money(num(r.amount)-num(r.paid))}.`)});return f}
+function record(k){let s=schemas[k],editing=(db[k].find(r=>r.id===editId)||{});let fields=s.fields.map(([name,label,type],i)=>`<div class="field"><label>${label}</label><input name="${name}" type="${type}" ${i===0?'required':''} ${type==='number'?'step="any" min="0"':''} value="${esc(editing[name]??'')}"></div>`).join('');let rows=db[k].filter(r=>JSON.stringify(r).toLowerCase().includes(filter.toLowerCase())).map(r=>[...s.columns.map(c=>['cost','price','revenue','amount','paid'].includes(c)?esc(money(r[c])):esc(r[c])),`<button data-edit="${k}:${r.id}">Edit</button> <button data-delete="${k}:${r.id}">Delete</button>`]);return header('Create, inspect and maintain detailed operational records.')+panel(editId?'Edit record':'New record',`<form id="recordForm" class="formgrid">${fields}<div class="field"><label>Action</label><button class="accent">${editId?'Save changes':'Add record'}</button></div></form>${editId?'<button id="cancelEdit">Cancel editing</button>':''}`)+panel(s.title,`<div class="toolbar"><input id="filter" placeholder="Filter records…" value="${esc(filter)}"><button data-export="${k}">Export CSV</button></div>${table([...s.columns,'Actions'],rows)}`)}
+function analysis(){let t=totals();if(page==='Stock intelligence'||page==='Inventory report')return header('Inventory quantities, valuation and reorder priorities.')+panel('Stock analysis',table(['Product','Stock','Unit cost','Stock value','Status'],db.products.map(r=>[esc(r.name),num(r.stock),money(r.cost),money(num(r.stock)*num(r.cost)),num(r.stock)<=num(r.reorder)?'<span class="bad">Reorder</span>':'<span class="badge">Normal</span>'])));if(page==='Pricing intelligence')return header('Review product markup and selling margin.')+panel('Pricing analysis',table(['Product','Cost','Price','Unit profit','Markup','Margin'],db.products.map(r=>{let c=num(r.cost),p=num(r.price);return[esc(r.name),money(c),money(p),money(p-c),c?((p-c)/c*100).toFixed(1)+'%':'N/A',p?((p-c)/p*100).toFixed(1)+'%':'N/A']})));if(page==='Outstanding balances')return header('Monitor unpaid customer balances.')+panel('Credit exposure',table(['Customer','Due','Original','Paid','Balance'],db.credit.map(r=>[esc(r.customer),esc(r.date),money(r.amount),money(r.paid),money(num(r.amount)-num(r.paid))])));if(page==='Business findings'||page==='Validation')return header('Rule-based checks for operational exceptions.')+panel('Findings',findings().map(f=>`<div class="notice">${esc(f)}</div>`).join('')||'<div class="empty">No exceptions found by the current rules.</div>');return header('Business performance calculated from recorded data.')+`<div class="grid">${metric('Revenue',money(t.revenue),'Sales')}${metric('Direct cost',money(t.cost),'Recorded sale costs')}${metric('Expenses',money(t.expense),'Operating expenses')}${metric('Operating result',money(t.net),'Revenue less costs and expenses')}</div>`}
+function parseCSV(text){let rows=[],row=[],cell='',q=false;for(let i=0;i<text.length;i++){let c=text[i];if(c==='"'){if(q&&text[i+1]==='"'){cell+='"';i++}else q=!q}else if(c===','&&!q){row.push(cell);cell=''}else if((c==='\n'||c==='\r')&&!q){if(c==='\r'&&text[i+1]==='\n')i++;row.push(cell);if(row.some(v=>v.trim()))rows.push(row);row=[];cell=''}else cell+=c}if(q)throw Error('Unclosed CSV quote');row.push(cell);if(row.some(v=>v.trim()))rows.push(row);return rows}
+function csv(rows){return rows.map(r=>r.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(',')).join('\n')}
+function download(name,content,type){let url=URL.createObjectURL(new Blob([content],{type}));let a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}
+function dataPage(){if(page==='Import history')return header('Local history of cleaned file exports.')+panel('File history',table(['Filename','Original rows','Unique rows','Duplicates'],db.imports.map(r=>[esc(r.name),r.original,r.unique,r.duplicates])));return header('Inspect and clean CSV files before using them.')+panel('CSV inspection','<div class="toolbar"><input type="file" id="file" accept=".csv,text/csv"><button id="inspect" class="accent">Inspect file</button></div><small>Supports comma-separated CSV. Cleaning trims whitespace and removes exact duplicate rows. It does not automatically import records into departments.</small>')+(preview?panel('Cleaning results',`<div class="grid">${metric('Original rows',preview.original,'Excluding header')}${metric('Unique rows',preview.rows.length-1,'Excluding header')}${metric('Duplicates removed',preview.duplicates,'Exact matches after trimming')}</div><div class="toolbar"><button id="cleanExport">Export cleaned CSV</button></div>${table(preview.rows[0],preview.rows.slice(1,11).map(r=>r.map(esc)))}`):'')}
+function command(){return header('Navigate the operating system using supported commands.')+panel('Command console','<div class="toolbar"><input id="cmd" placeholder="Try: show low stock"><button id="run" class="accent">Execute</button></div><div id="result" class="notice">Available: show low stock · show profit · show credit · show inventory · show expenses · open settings</div>')}
+function settings(){return header('Configure the local workspace and manage backups.')+panel('Business settings',`<form id="settingsForm" class="formgrid"><div class="field"><label>Business name</label><input name="business" value="${esc(db.business)}" required></div><div class="field"><label>Appearance</label><select name="theme"><option ${db.theme==='dark'?'selected':''}>dark</option><option ${db.theme==='light'?'selected':''}>light</option></select></div><button class="accent">Save settings</button></form>`)+panel('Backup & restore','<div class="toolbar"><button id="backup">Download full backup</button><input id="restore" type="file" accept=".json"><button id="restoreBtn">Restore backup</button></div><small>Backups contain business records. Keep them private.</small>')}
+function render(){nav();let html;if(dept==='Executive Overview'&&page==='Business summary')html=overview();else if(page==='CSV import'||page==='Import history')html=dataPage();else if(dept==='Command Center')html=command();else if(dept==='Administration')html=settings();else{let k=Object.keys(schemas).find(k=>schemas[k].title===page);html=k?record(k):analysis()}$('#content').innerHTML=html}
+$('#globalSearch').onkeydown=e=>{if(e.key!=='Enter')return;let q=e.target.value.toLowerCase().trim();if(!q)return;let match=Object.keys(schemas).find(k=>k.includes(q)||schemas[k].title.toLowerCase().includes(q));if(match){navigate(Object.keys(modules).find(d=>modules[d].includes(schemas[match].title)),schemas[match].title);filter=q;render()}else{navigate('Command Center');$('#result').textContent='No record category found for: '+q}};
+document.addEventListener('submit',e=>{if(e.target.id==='recordForm'){e.preventDefault();let k=Object.keys(schemas).find(k=>schemas[k].title===page),r=Object.fromEntries(new FormData(e.target));for(let [n,,t] of schemas[k].fields)if(t==='number')r[n]=num(r[n]);r.id=editId||uid();let i=db[k].findIndex(x=>x.id===editId);if(i>=0)db[k][i]=r;else db[k].push(r);editId=null;save();render()}if(e.target.id==='settingsForm'){e.preventDefault();let f=new FormData(e.target);db.business=f.get('business');db.theme=f.get('theme');save();theme();render()}});
+document.addEventListener('input',e=>{if(e.target.id==='filter'){filter=e.target.value;let pos=e.target.selectionStart;render();$('#filter').focus();$('#filter').setSelectionRange(pos,pos)}});
+document.addEventListener('click',e=>{let b=e.target.closest('button');if(!b)return;let d=b.dataset;if(d.edit){editId=d.edit.split(':')[1];render();window.scrollTo(0,0)}if(d.delete){let[k,id]=d.delete.split(':');if(confirm('Delete this record?')){db[k]=db[k].filter(r=>r.id!==id);editId=null;save();render()}}if(d.export){let k=d.export,s=schemas[k];download(k+'.csv',csv([s.columns,...db[k].map(r=>s.columns.map(c=>r[c]))]),'text/csv')}if(b.id==='cancelEdit'){editId=null;render()}if(b.id==='inspect'){let f=$('#file').files[0];if(!f)return alert('Choose a CSV file first.');f.text().then(text=>{try{let rows=parseCSV(text);if(rows.length<2)throw Error('CSV needs a header and data rows.');let unique=[rows[0].map(v=>v.trim())],seen=new Set(),duplicates=0;for(let r of rows.slice(1)){r=r.map(v=>v.trim());if(r.length!==unique[0].length)throw Error('Inconsistent column count.');let k=JSON.stringify(r);if(seen.has(k))duplicates++;else{seen.add(k);unique.push(r)}}preview={name:f.name,original:rows.length-1,duplicates,rows:unique};render()}catch(err){alert(err.message)}})}if(b.id==='cleanExport'&&preview){download('cleaned-'+preview.name,csv(preview.rows),'text/csv');db.imports.push({name:preview.name,original:preview.original,unique:preview.rows.length-1,duplicates:preview.duplicates});save()}if(b.id==='run'){let q=$('#cmd').value.toLowerCase().trim();let routes={'show low stock':['Inventory & Products','Stock intelligence'],'show profit':['Analytics & Reports','Profit report'],'show credit':['Customers & Credit','Outstanding balances'],'show inventory':['Inventory & Products','Product registry'],'show expenses':['Finance & Expenses','Expense records'],'open settings':['Administration','Settings']};if(routes[q])navigate(...routes[q]);else $('#result').textContent='Command not recognized. Try: '+Object.keys(routes).join(' · ')}if(b.id==='backup')download('ledgera-backup.json',JSON.stringify(db,null,2),'application/json');if(b.id==='restoreBtn'){let f=$('#restore').files[0];if(!f)return alert('Choose a backup file.');f.text().then(t=>{try{let x=JSON.parse(t);if(!Object.keys(schemas).every(k=>Array.isArray(x[k])))throw Error('Invalid backup structure');if(confirm('Replace current v0.3 records with this backup?')){db=x;save();theme();render()}}catch(err){alert(err.message)}})}});
 render();
-}
-function table(headers,rows){
-if(!rows.length)return '<p>No records yet.</p>';
-return '<table><thead><tr>'+headers.map(h=>'<th>'+h+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+r.map(c=>'<td>'+c+'</td>').join('')+'</tr>').join('')+'</tbody></table>';
-}
-function messages(items){
-return items.length?items.map(x=>'<p class="warning">⚠ '+esc(x)+'</p>').join(''):'<p class="green">✓ No issues detected in the available records.</p>';
-}
-function validation(){
-let issues=[],names=new Set();
-db.products.forEach(p=>{
-if(!p.name||!p.name.trim())issues.push('Product name missing.');
-let n=String(p.name||'').trim().toLowerCase();
-if(names.has(n))issues.push('Duplicate product: '+p.name);
-names.add(n);
-if(!Number.isFinite(Number(p.qty))||Number(p.qty)<0)issues.push('Invalid stock: '+p.name);
-if(Number(p.price)<0||Number(p.cost)<0||!Number.isFinite(Number(p.price))||!Number.isFinite(Number(p.cost)))issues.push('Invalid pricing: '+p.name);
-if(Number(p.price)<Number(p.cost))issues.push('Selling price below cost: '+p.name);
-});
-db.sales.forEach(s=>{
-if(!s.name||!Number.isFinite(Number(s.qty))||Number(s.qty)<=0||!Number.isFinite(Number(s.revenue))||Number(s.revenue)<0)issues.push('Invalid sale record.');
-});
-db.expenses.forEach(x=>{if(!x.name||!Number.isFinite(Number(x.amount))||Number(x.amount)<=0)issues.push('Invalid expense record.')});
-db.credit.forEach(x=>{if(!x.name||!Number.isFinite(Number(x.amount))||Number(x.amount)<=0)issues.push('Invalid credit record.')});
-return issues;
-}
-function latestAudits(){
-let m=new Map();
-db.audits.forEach(a=>m.set(a.name,a));
-return [...m.values()];
-}
-function render(){
-let revenue=sum(db.sales,'revenue'),gross=sum(db.sales,'profit'),expenses=sum(db.expenses,'amount'),credit=sum(db.credit,'amount'),net=gross-expenses;
-let low=db.products.filter(p=>Number(p.qty)<=10);
-let audits=latestAudits(),discrepancies=audits.filter(a=>a.diff!==0);
-let issues=validation();
-el('revenue').textContent=money(revenue);
-el('gross').textContent=money(gross);
-el('expensesTotal').textContent=money(expenses);
-el('creditTotal').textContent=money(credit);
-el('productsTotal').textContent=db.products.length;
-el('lowTotal').textContent=low.length;
-el('auditTotal').textContent=discrepancies.length;
-el('net').textContent=money(net);
-el('issueCount').textContent=issues.length;
-let alerts=low.map(p=>'Low stock: '+p.name+' ('+p.qty+' units)');
-discrepancies.forEach(a=>alerts.push('Stock discrepancy: '+a.name+' ('+a.diff+' units)'));
-el('alerts').innerHTML=messages(alerts);
-let options=db.products.map((p,i)=>'<option value="'+i+'">'+esc(p.name)+'</option>').join('');
-el('saleProduct').innerHTML=options;
-el('auditProduct').innerHTML=options;
-el('salesTable').innerHTML=table(['Product','Quantity','Revenue','Gross profit'],db.sales.map(s=>[esc(s.name),s.qty,money(s.revenue),money(s.profit)]));
-el('stockTable').innerHTML=table(['Product','Stock','Cost','Price','Status'],db.products.map(p=>[esc(p.name),p.qty,money(p.cost),money(p.price),p.qty<=10?'<span class="warning">Low</span>':'<span class="green">OK</span>']));
-el('expenseTable').innerHTML=table(['Description','Amount'],db.expenses.map(x=>[esc(x.name),money(x.amount)]));
-el('creditTable').innerHTML=table(['Customer','Outstanding'],db.credit.map(x=>[esc(x.name),money(x.amount)]));
-el('validationResults').innerHTML=messages(issues);
-el('auditTable').innerHTML=table(['Product','Expected','Actual','Difference','Date'],db.audits.map(a=>[esc(a.name),a.expected,a.actual,a.diff,esc(a.date)]));
-let ranking=[...db.products].map(p=>{
-let sold=db.sales.filter(s=>s.name===p.name);
-return {name:p.name,revenue:sum(sold,'revenue'),profit:sum(sold,'profit'),qty:sum(sold,'qty')};
-}).sort((a,b)=>b.profit-a.profit);
-el('profitTable').innerHTML=table(['Rank','Product','Units sold','Revenue','Gross profit'],ranking.map((p,i)=>[i+1,esc(p.name),p.qty,money(p.revenue),money(p.profit)]));
-let leakage=discrepancies.map(a=>{
-let p=db.products.find(x=>x.name===a.name);
-let value=p?Math.abs(a.diff)*Number(p.cost):0;
-return a.name+': '+(a.diff<0?'Stock shortage':'Stock surplus')+' of '+Math.abs(a.diff)+' units. Estimated cost impact: '+money(value)+'. Verify physical count and records.';
-});
-issues.filter(x=>x.includes('below cost')).forEach(x=>leakage.push(x));
-el('leakageResults').innerHTML=messages(leakage);
-el('reportRevenue').textContent=money(revenue);
-el('reportGross').textContent=money(gross);
-el('reportExpenses').textContent=money(expenses);
-el('reportNet').textContent=money(net);
-let insights=[];
-if(low.length)insights.push('Review and replenish '+low.length+' low-stock products.');
-if(discrepancies.length)insights.push('Investigate '+discrepancies.length+' current stock discrepancies.');
-if(credit>0)insights.push('Review outstanding customer credit of '+money(credit)+'.');
-if(net<0)insights.push('Operating result is negative. Review expenses and margins.');
-if(ranking[0]&&ranking[0].profit>0)insights.push('Leading product by recorded gross profit: '+ranking[0].name+'.');
-if(issues.length)insights.push('Correct '+issues.length+' data-quality issues.');
-el('insights').innerHTML=insights.length?insights.map(x=>'<p>• '+esc(x)+'</p>').join(''):'<p>No immediate recommendations based on available records.</p>';
-}
-function addProduct(){
-let name=el('productName').value.trim(),qty=Number(el('productQty').value),cost=Number(el('productCost').value),price=Number(el('productPrice').value);
-if(!name||el('productQty').value===''||el('productCost').value===''||el('productPrice').value===''||!Number.isInteger(qty)||qty<0||cost<0||price<0||!Number.isFinite(cost)||!Number.isFinite(price))return alert('Enter valid product details.');
-db.products.push({name,qty,cost,price});
-['productName','productQty','productCost','productPrice'].forEach(x=>el(x).value='');
-save();
-}
-function addSale(){
-let p=db.products[Number(el('saleProduct').value)],q=Number(el('saleQty').value);
-if(!p||!Number.isInteger(q)||q<=0||q>p.qty)return alert('Enter a valid quantity within available stock.');
-p.qty-=q;
-db.sales.push({name:p.name,qty:q,revenue:q*p.price,profit:q*(p.price-p.cost)});
-save();alert('Sale recorded successfully.');
-}
-function addExpense(){
-let name=el('expenseName').value.trim(),amount=Number(el('expenseAmount').value);
-if(!name||!Number.isFinite(amount)||amount<=0)return alert('Enter valid expense details.');
-db.expenses.push({name,amount});
-el('expenseName').value='';el('expenseAmount').value='';save();
-}
-function addCredit(){
-let name=el('customerName').value.trim(),amount=Number(el('creditAmount').value);
-if(!name||!Number.isFinite(amount)||amount<=0)return alert('Enter valid credit details.');
-db.credit.push({name,amount});
-el('customerName').value='';el('creditAmount').value='';save();
-}
-function addAudit(){
-let p=db.products[Number(el('auditProduct').value)],actual=Number(el('actualQty').value);
-if(!p||el('actualQty').value===''||!Number.isInteger(actual)||actual<0)return alert('Enter a valid physical quantity.');
-db.audits.push({name:p.name,expected:Number(p.qty),actual,diff:actual-Number(p.qty),date:new Date().toLocaleDateString('en-KE')});
-el('actualQty').value='';
-save();alert('Stock audit completed. Review the results below.');
-}
-function exportData(){
-let blob=new Blob([JSON.stringify(db,null,2)],{type:'application/json'});
-let url=URL.createObjectURL(blob),a=document.createElement('a');
-a.href=url;a.download='ledgera-backup.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
-}
-render();show('dashboard');
-</script>
-</body>
-</html>
+</script></body></html>
