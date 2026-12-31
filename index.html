@@ -333,4 +333,58 @@ nav.onclick=e=>{if(e.target.dataset.tab!==undefined){active=Number(e.target.data
 document.getElementById('hpOpen').onclick=()=>{document.getElementById('hpDesk').style.display='block';render()};
 document.getElementById('hpClose').onclick=()=>document.getElementById('hpDesk').style.display='none';
 })();
+</script>
+<style>
+#evidenceOpen{position:fixed;bottom:120px;left:12px;z-index:800;background:#681d38;color:white;border:0;border-radius:7px;padding:10px}
+#evidenceDesk{display:none;position:fixed;inset:0;z-index:11000;background:#f6f2ef;color:#30232a;overflow:auto;padding:16px;font:14px Arial}
+#evidenceDesk header{background:#681d38;color:white;padding:15px;display:flex;justify-content:space-between}
+#evidenceDesk nav{display:flex;overflow:auto;gap:5px;margin:12px 0}
+#evidenceDesk button,#evidenceDesk select{padding:9px;border:1px solid #a88995;background:white;color:#681d38}
+#evidenceDesk article{background:white;padding:14px;margin:8px 0;border:1px solid #dfd2d6;border-radius:5px}
+#evidenceDesk table{border-collapse:collapse;width:100%}#evidenceDesk td,#evidenceDesk th{padding:8px;border:1px solid #ddd;text-align:left}
+</style>
+<button id="evidenceOpen">Audit Evidence & Approval Centre</button>
+<section id="evidenceDesk"><header><div><small>LEDGERA / HARDWARE PROFIT & STOCK AUDIT</small><h2>Audit Evidence & Approval Centre</h2></div><button id="evidenceClose">Close</button></header><nav id="evidenceNav"></nav><div id="evidenceBody"></div></section>
+<script>
+function ledgeraAudit(p,s,c,e){
+ const issues=[],add=(type,id,amount,detail)=>issues.push({type,id,amount,detail,status:'Pending'});
+ const ids=new Set(),accepted=[];
+ for(const x of s){if(ids.has(x.id)){add('Duplicate sale ID',x.id,x.qty*x.price,'Verify duplicate against source');continue}ids.add(x.id);if(x.qty<=0){add('Unclassified quantity',x.id,Math.abs(x.qty*x.price),'Verify return or error');continue}accepted.push(x)}
+ const report=p.map(x=>{const lines=accepted.filter(a=>a.pid===x.id),sold=lines.reduce((a,b)=>a+b.qty,0),revenue=lines.reduce((a,b)=>a+b.qty*b.price,0),expected=x.opening+x.received-sold,variance=x.count-expected;
+ if(x.cost==null)add('Missing cost',x.id,null,'Profit and stock valuation incomplete');
+ const below=x.cost==null?null:lines.reduce((a,b)=>a+Math.max(0,x.cost-b.price)*b.qty,0);
+ if(below>0)add('Below-cost sale',x.id,below,'Actual transaction price below known cost');
+ if(variance<0)add('Missing stock',x.id,x.cost==null?null:-variance*x.cost,'Physical count below expected');
+ return {...x,sold,revenue,expected,variance,profit:x.cost==null?null:revenue-sold*x.cost}
+ });
+ for(const x of accepted.filter(x=>x.mode==='Credit')){const rec=c.find(a=>a.sale===x.id),value=x.qty*x.price;if(!rec)add('Missing credit ledger',x.id,value,'No matching ledger');else if(value>rec.recorded)add('Credit under-recorded',x.id,value-rec.recorded,'Compare sale and credit ledger')}
+ return {report,issues,acceptedRevenue:accepted.reduce((a,b)=>a+b.qty*b.price,0),knownProfit:report.reduce((a,b)=>a+(b.profit??0),0),unpaid:c.reduce((a,b)=>a+b.recorded-b.paid,0),expenses:e.reduce((a,b)=>a+b.amount,0)}
+}
+(()=>{
+ const products=[['HW-101','Cement',720,120,200,235],['HW-102','Steel rebar',1150,80,100,130],['HW-103','Paint',6800,25,20,30],['HW-104','Roofing nails',180,300,200,360],['HW-105','PVC pipe',null,50,50,70]].map(([id,name,cost,opening,received,count])=>({id,name,cost,opening,received,count}));
+ const sales=[['S-001','HW-101',80,850,'M-Pesa'],['S-001','HW-101',80,850,'M-Pesa'],['S-002','HW-102',50,1350,'Cash'],['S-003','HW-103',15,6500,'M-Pesa'],['S-004','HW-104',120,240,'Credit'],['S-005','HW-105',30,950,'M-Pesa'],['S-006','HW-104',-5,240,'Cash']].map(([id,pid,qty,price,mode])=>({id,pid,qty,price,mode}));
+ const credit=[{sale:'S-004',recorded:25000,paid:0},{sale:'PRIOR',recorded:42000,paid:10000}],expenses=[{amount:35000},{amount:48000},{amount:9500}];
+ const result=ledgeraAudit(products,sales,credit,expenses);
+ const desk=document.getElementById('evidenceDesk'),body=document.getElementById('evidenceBody'),nav=document.getElementById('evidenceNav');
+ const tabs=['Executive summary','Profit & stock','Exception queue','Credit','Evidence & assumptions','Approval log','Exports'];
+ let active=0;const decisions={};
+ const esc=v=>String(v??'Unknown').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ const money=v=>v==null?'Unknown':'KES '+v.toLocaleString('en-KE');
+ const table=(h,rows)=>'<div style="overflow:auto"><table><thead><tr>'+h.map(x=>'<th>'+esc(x)+'</th>').join('')+'</tr></thead><tbody>'+rows.map(row=>'<tr>'+row.map(x=>'<td>'+esc(x)+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>';
+ const csv=(rows,name)=>{const content=rows.map(row=>row.map(x=>'"'+String(x??'').replace(/"/g,'""')+'"').join(',')).join('\r\n');const url=URL.createObjectURL(new Blob([content],{type:'text/csv'}));const a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)};
+ function render(){
+ nav.innerHTML=tabs.map((t,i)=>'<button data-evidence-tab="'+i+'">'+esc(t)+'</button>').join('');
+ if(active===0)body.innerHTML='<h2>Kilimani Builders & Hardware — fictional demo</h2><article><p>Accepted sales: <b>'+money(result.acceptedRevenue)+'</b></p><p>Known-cost gross profit: <b>'+money(result.knownProfit)+'</b> (PVC excluded)</p><p>Recorded unpaid credit: <b>'+money(result.unpaid)+'</b></p><p>Recorded expenses: <b>'+money(result.expenses)+'</b></p><p>'+result.issues.length+' exceptions awaiting review. Flagged exposure is not confirmed loss. No overlapping findings are added together.</p></article>';
+ if(active===1)body.innerHTML='<h2>Profit & stock reconciliation</h2>'+table(['Product','Sales','Expected','Physical','Variance','Known gross profit'],result.report.map(x=>[x.name,money(x.revenue),x.expected,x.count,x.variance,money(x.profit)]));
+ if(active===2)body.innerHTML='<h2>Exception queue</h2><p>Local demo decisions only. No client delivery or actual authorization occurs.</p>'+table(['Finding','Reference','Flagged amount','Evidence required'],result.issues.map(x=>[x.type,x.id,money(x.amount),x.detail]))+result.issues.map((x,i)=>'<article><b>'+esc(x.id+' — '+x.type)+'</b><p>'+esc(x.detail)+'</p><select data-decision="'+i+'">'+['Pending','Request evidence','Approve finding','Reject finding','Mark resolved'].map(v=>'<option '+((decisions[i]||'Pending')===v?'selected':'')+'>'+v+'</option>').join('')+'</select></article>').join('');
+ if(active===3)body.innerHTML='<h2>Customer credit</h2>'+table(['Sale reference','Recorded','Paid','Balance'],credit.map(x=>[x.sale,money(x.recorded),money(x.paid),money(x.recorded-x.paid)]))+'<p>Includes prior-period balance. S-004 sale value is KES 28,800; ledger difference KES 3,800.</p>';
+ if(active===4)body.innerHTML='<h2>Evidence & assumptions</h2><article><p>Exact duplicate IDs excluded; nonpositive quantities quarantined. No return assumed. Stock = opening + receipts − accepted sales. No stock adjustments supplied.</p><p>Gross profit uses accepted transaction prices and known product cost; excludes expenses and tax. Missing cost is unknown, not zero.</p><p>No bank, cash or M-Pesa settlement evidence supplied. No payment settlement is confirmed. All findings require source verification. Demo records only.</p></article><h3>Original sample sales</h3>'+table(['Sale','Product','Quantity','Price','Mode'],sales.map(x=>[x.id,x.pid,x.qty,x.price,x.mode]));
+ if(active===5)body.innerHTML='<h2>Approval audit log</h2>'+table(['Finding','Local decision'],result.issues.map((x,i)=>[x.id+' / '+x.type,decisions[i]||'Pending']))+'<p>Session-only demo log. Not a secure or durable audit trail.</p>';
+ if(active===6)body.innerHTML='<h2>Report exports</h2><p>CSV exports for spreadsheet use. Excel multi-sheet generation is not implemented in this website.</p><button id="evExportProfit">Profit & stock CSV</button> <button id="evExportIssues">Exception queue CSV</button> <button id="evExportCredit">Credit CSV</button> <button id="evExportRaw">Original sales CSV</button>';
+ }
+ nav.onclick=e=>{if(e.target.dataset.evidenceTab!==undefined){active=Number(e.target.dataset.evidenceTab);render()}};
+ body.onchange=e=>{if(e.target.dataset.decision!==undefined)decisions[e.target.dataset.decision]=e.target.value};
+ body.onclick=e=>{const id=e.target.id;if(id==='evExportProfit')csv([['Product','Revenue','Expected','Physical','Variance','Gross profit'],...result.report.map(x=>[x.id,x.revenue,x.expected,x.count,x.variance,x.profit])],'ledgera-profit-stock.csv');if(id==='evExportIssues')csv([['Type','Reference','Flagged KES','Evidence','Decision'],...result.issues.map((x,i)=>[x.type,x.id,x.amount,x.detail,decisions[i]||'Pending'])],'ledgera-exceptions.csv');if(id==='evExportCredit')csv([['Sale','Recorded','Paid','Balance'],...credit.map(x=>[x.sale,x.recorded,x.paid,x.recorded-x.paid])],'ledgera-credit.csv');if(id==='evExportRaw')csv([['Sale','Product','Qty','Price','Mode'],...sales.map(x=>[x.id,x.pid,x.qty,x.price,x.mode])],'ledgera-original-sales.csv')};
+ document.getElementById('evidenceOpen').onclick=()=>{desk.style.display='block';render()};document.getElementById('evidenceClose').onclick=()=>desk.style.display='none';
+})();
 </script></body></html>
