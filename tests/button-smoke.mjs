@@ -1,0 +1,32 @@
+import {chromium} from 'playwright';
+import assert from 'node:assert/strict';
+const browser=await chromium.launch({headless:true});
+const page=await browser.newPage({viewport:{width:390,height:844}});
+const errors=[];page.on('pageerror',e=>errors.push(e.message));
+try{
+ await page.goto('http://127.0.0.1:4173/',{waitUntil:'load'});
+ await page.locator('header input').fill('Inventory');
+ await page.locator('#ledgeraSearchResults button').click();
+ await page.waitForFunction(()=>document.querySelector('#app')?.textContent.includes('Inventory'));
+ assert.equal(await page.locator('header input').inputValue(),'');
+ await page.locator('header input').fill('not a workspace');
+ assert.match(await page.locator('#ledgeraSearchResults').innerText(),/No matching workspace/);
+ await page.keyboard.press('Escape');
+ assert.equal(await page.locator('#ledgeraSearchResults').isVisible(),false);
+ await page.locator('header input').fill('Home');
+ await page.keyboard.press('Enter');
+ await page.locator('.home-hero').waitFor();
+ await page.getByRole('button',{name:/View History/}).click();
+ await page.locator('.history-head').waitFor();
+ await page.getByRole('button',{name:/Refresh/}).click();
+ await page.locator('.history-head').waitFor();
+ await page.locator('#nav button').filter({hasText:'Data Studio'}).click();
+ await page.getByRole('button',{name:'Sample data'}).click();
+ assert.match(await page.locator('#data').innerText(),/Hammer/);
+ await page.getByRole('button',{name:'Trim spaces'}).click();
+ assert.match(await page.locator('#message').innerText(),/completed/);
+ await page.getByRole('button',{name:'Undo'}).click();
+ assert.match(await page.locator('#message').innerText(),/Undo/);
+ assert.deepEqual(errors,[], 'Browser JavaScript errors');
+ console.log('Passed: search, keyboard navigation, history, data sample, cleaning and undo');
+}finally{await browser.close()}
