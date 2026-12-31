@@ -19,11 +19,11 @@ try{
  await page.getByRole('button',{name:'Show more workspaces'}).click();
  assert.equal(await page.locator('.home-workspaces').evaluate(e=>e.classList.contains('ldExpanded')),true);
  await page.getByRole('button',{name:'Show less workspaces'}).click();
- await page.locator('#ledgeraDirectory button').getByText('History',{exact:true}).click();
+ await page.locator('#ledgeraDirectory').getByRole('button',{name:'History',exact:true}).click();
  await page.locator('.history-head').waitFor();
  await page.getByRole('button',{name:/Refresh/}).click();
  await page.locator('.history-head').waitFor();
- await page.locator('#ledgeraDirectory button').getByText('Data Studio',{exact:true}).click();
+ await page.locator('#ledgeraDirectory').getByRole('button',{name:'Data Studio',exact:true}).click();
  await page.getByRole('button',{name:'Load sample'}).click();
  assert.match(await page.locator('#sheetView').innerText(),/Hammer/);
  await page.locator('.worknav').getByRole('button',{name:'Transform'}).click();
@@ -31,7 +31,7 @@ try{
  assert.match(await page.locator('#workMessage').innerText(),/Modified/);
  await page.getByRole('button',{name:'Undo'}).click();
  assert.match(await page.locator('#workMessage').innerText(),/Original/);
- await page.locator('#ledgeraDirectory button').getByText('Inventory',{exact:true}).click();
+ await page.locator('#ledgeraDirectory').getByRole('button',{name:'Inventory',exact:true}).click();
  await page.getByRole('button',{name:'New product'}).click();
  await page.locator('#opscontent form').waitFor();
  await page.getByRole('button',{name:'Cancel'}).click();
