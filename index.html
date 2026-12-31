@@ -1446,7 +1446,7 @@ header{position:relative}
 
 
 <style id="ledgeraDataIntegrationV1">
-#ldiOpen{margin:10px 0;padding:12px 18px;border:1px solid #b58c55;border-radius:9px;background:#651b35;color:white;font-weight:600}
+#ldiHomeLaunch{display:block;width:100%;text-align:left;padding:22px;margin:18px 0;border:1px solid #b58c55;border-radius:14px;background:linear-gradient(120deg,#50152b,#801f3f);color:#fff;cursor:pointer}#ldiHomeLaunch span,#ldiHomeLaunch small{display:block;font-size:12px;letter-spacing:.04em;color:#f3d5a3}#ldiHomeLaunch strong{display:block;font-size:clamp(20px,5vw,32px);margin:8px 0}#ldiOpen{margin:10px 0;padding:12px 18px;border:1px solid #b58c55;border-radius:9px;background:#651b35;color:white;font-weight:600}
 #ldiHub{display:none;position:fixed;inset:0;z-index:140000;overflow:auto;background:#f4efeb;color:#30242a;font:14px "Segoe UI",Arial}
 #ldiHub.open{display:block}
 #ldiHub *{box-sizing:border-box}
@@ -1514,7 +1514,13 @@ header{position:relative}
  function parseCSV(text){const out=[];let row=[],cell='',quoted=false;for(let i=0;i<text.length;i++){const c=text[i];if(c==='"'){if(quoted&&text[i+1]==='"'){cell+='"';i++}else quoted=!quoted}else if(c===','&&!quoted){row.push(cell);cell=''}else if((c==='\n'||c==='\r')&&!quoted){if(c==='\r'&&text[i+1]==='\n')i++;row.push(cell);out.push(row);row=[];cell=''}else cell+=c}if(quoted)throw Error('Unclosed quoted CSV field.');if(cell||row.length){row.push(cell);out.push(row)}if(out.length)out[0][0]=out[0][0].replace(/^\uFEFF/,'');return out}
  hub.addEventListener('click',e=>{const v=e.target.closest('[data-view]'),w=e.target.closest('[data-workspace]');if(v)render(v.dataset.view);if(w){hub.classList.remove('open');if(typeof window.openPage==='function')window.openPage(w.dataset.workspace)}});
  document.getElementById('ldiClose').onclick=()=>hub.classList.remove('open');
- function mount(){const app=document.getElementById('app');if(!app)return;const h=[...app.querySelectorAll('h1,h2')].find(x=>x.textContent.trim()==='Data Studio');if(!h||app.querySelector('#ldiOpen'))return;const b=document.createElement('button');b.id='ldiOpen';b.textContent='◈ Open Data Intelligence Studio';b.onclick=()=>{hub.classList.add('open');metrics();render(active);document.getElementById('ldiClose').focus()};h.insertAdjacentElement('afterend',b)}
+ function launch(){hub.classList.add('open');metrics();render(active);document.getElementById('ldiClose').focus()}
+ function mount(){const app=document.getElementById('app');if(!app)return;
+ const h=[...app.querySelectorAll('h1,h2')].find(x=>x.textContent.trim()==='Data Studio');
+ if(h&&!app.querySelector('#ldiOpen')){const b=document.createElement('button');b.id='ldiOpen';b.textContent='◈ OPEN DATA INTELLIGENCE STUDIO';b.onclick=launch;h.insertAdjacentElement('afterend',b)}
+ const hero=app.querySelector('.home-hero');
+ if(hero&&!app.querySelector('#ldiHomeLaunch')){const b=document.createElement('button');b.id='ldiHomeLaunch';b.type='button';b.innerHTML='<span>NEW / DATA INTELLIGENCE</span><strong>Open Intelligence Studio →</strong><small>CSV analytics · SQL roadmap · BI integrations</small>';b.onclick=launch;hero.insertAdjacentElement('afterend',b)}
+ }
  mount();new MutationObserver(mount).observe(document.getElementById('app')||document.body,{childList:true,subtree:true});
 })();
 </script>
