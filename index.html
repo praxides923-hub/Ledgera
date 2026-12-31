@@ -1363,7 +1363,7 @@ header{position:relative}
   $('gwReport').textContent='Cleaning complete for '+originalName+'\nRows retained: '+kept.length+'\nEmpty rows removed: '+blank+'\nExact duplicate rows removed: '+duplicates+'\nHeaders standardised: yes\nColumns: '+headers.length+'\nQuality check: '+kept.reduce((n,r)=>n+r.filter(v=>v==='').length,0)+' missing cells remain in retained rows.\n\nReview the preview, then download the cleaned CSV.';
   $('gwPreview').innerHTML='<table><tbody>'+all.slice(0,8).map((r,i)=>'<tr>'+r.slice(0,8).map(c=>i===0?'<th>'+esc(c)+'</th>':'<td>'+esc(c)+'</td>').join('')+'</tr>').join('')+'</tbody></table>';
  };
- $('gwDownload').onclick=()=>{if(!cleanedText)return;const blob=new Blob([cleanedText],{type:'text/csv;charset=utf-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=(originalName.replace(/\.csv$/i,'')||'spreadsheet')+'-cleaned.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),2000)};
+ $('gwDownload').onclick=()=>{if(!cleanedText)return;const blob=new Blob([cleanedText],{type:'text/csv;charset=utf-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=(originalName.replace(/\.csv$/i,'')||'spreadsheet')+'-cleaned.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),2000);window.LedgeraHistory?.log('Downloaded cleaned CSV',originalName+'-cleaned.csv')};
  $('gwUndo').onclick=()=>{if(!originalRows)return;window.__ledgeraGwRawRows=originalRows.map(r=>r.slice());cleanedText='';$('gwDownload').disabled=true;$('gwUndo').disabled=true;$('gwClean').disabled=false;$('gwReport').textContent='Original uploaded data restored. Clean again when ready.';const p=originalRows.slice(0,6);$('gwPreview').innerHTML='<table><tbody>'+p.map((r,i)=>'<tr>'+r.slice(0,8).map(v=>i===0?'<th>'+esc(v)+'</th>':'<td>'+esc(v)+'</td>').join('')+'</tr>').join('')+'</tbody></table>';};
  $('gwReset').onclick=()=>{reset();originalRows=null;window.__ledgeraGwRawRows=null;$('gwUndo').disabled=true;};
  $('gwRunCommand').onclick=()=>{
@@ -1376,7 +1376,7 @@ header{position:relative}
   let result=original;
   if(/trim|space|clean|tidy|format/.test(command))result=result.split(/\r?\n/).map(line=>line.replace(/[\t ]+/g,' ').trim()).filter(line=>line.length>0).join('\n');
   if(/remove duplicate|duplicates/.test(command)){const seen=new Set();result=result.split(/\r?\n/).filter(line=>{const k=line.toLowerCase();if(seen.has(k))return false;seen.add(k);return true}).join('\n')}
-  field.value=result;$('gwCommandResult').textContent='Text cleaned. Review it before copying or using it.';
+  field.value=result;$('gwCommandResult').textContent='Text cleaned. Review it before copying or using it.';window.LedgeraHistory?.log('Cleaned text',command||'Text tidy command');
  };
  $('gwCopyText').onclick=async()=>{
   try{await navigator.clipboard.writeText($('gwTextInput').value);$('gwCommandResult').textContent='Cleaned text copied.'}
@@ -1386,7 +1386,7 @@ header{position:relative}
   const number=$('gwSmsNumber').value.trim(),body=$('gwSmsBody').value.trim();
   if(!number||!body){$('gwSmsResult').textContent='Enter a client phone number and message first.';return}
   location.href='sms:'+encodeURIComponent(number)+'?body='+encodeURIComponent(body);
-  $('gwSmsResult').textContent='Your messaging app should open. Review the message and press Send.';
+  $('gwSmsResult').textContent='Your messaging app should open. Review the message and press Send.';window.LedgeraHistory?.log('Prepared client SMS','Message draft for '+number);
  };
  const open=()=>{const app=document.getElementById('app');if(app&&panel.parentElement!==app){app.innerHTML='';app.appendChild(panel)}panel.style.position='relative';panel.style.inset='auto';panel.style.zIndex='auto';panel.style.minHeight='calc(100vh - 80px)';panel.style.overflow='visible';panel.classList.add('open');window.scrollTo({top:0,behavior:'instant'});},close=()=>{panel.classList.remove('open');panel.style.cssText='';document.body.appendChild(panel);if(typeof window.home==='function')window.home();};
  $('gwClose').onclick=close;document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
