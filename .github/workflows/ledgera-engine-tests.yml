@@ -12,3 +12,11 @@ jobs:
         run: |
           node --check blueprint/intelligence.mjs
           node --input-type=module -e "import('./blueprint/intelligence.mjs').then(m=>console.log(m.selfTest()))"
+      - name: Install browser
+        run: |
+          npm install --no-save playwright
+          npx playwright install --with-deps chromium
+      - name: Browser button smoke test
+        run: |
+          python3 -m http.server 4173 > /tmp/ledgera-http.log 2>&1 &
+          node tests/button-smoke.mjs
