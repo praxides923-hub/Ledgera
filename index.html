@@ -1094,4 +1094,140 @@ header{position:relative}
  document.addEventListener('click',e=>{if(!tools.contains(e.target)&&e.target!==search)status.style.display='none'});
 })();
 </script>
-\n</body></html>
+\n
+<!-- Ledgera Communication & Capture Studio V1 -->
+<style id="ledgeraCommsV1Styles">
+#ledgeraCommsLaunch{min-width:40px;height:38px;padding:5px 10px;border:1px solid #aa7945;border-radius:6px;background:#651b35;color:#fff;font-size:16px;cursor:pointer}
+#ledgeraCommsOverlay{position:fixed;inset:0;z-index:120000;background:rgba(20,10,15,.72);display:none;align-items:center;justify-content:center;padding:14px}
+#ledgeraCommsOverlay.open{display:flex}
+#ledgeraCommsPanel{width:min(760px,100%);max-height:92vh;overflow:auto;background:#fff;border:1px solid #aa7945;border-radius:10px;box-shadow:0 20px 60px #0006;color:#291923}
+#ledgeraCommsPanel header{position:sticky;top:0;background:#651b35;color:#fff;padding:15px 18px;display:flex;justify-content:space-between;align-items:center;z-index:2}
+#ledgeraCommsPanel header button{background:transparent;color:#fff;border:0;font-size:22px}
+#ledgeraCommsPanel .lc-body{padding:16px;display:grid;gap:14px}
+#ledgeraCommsPanel .lc-card{border:1px solid #e3d8dc;border-radius:8px;padding:13px;display:grid;gap:9px}
+#ledgeraCommsPanel h3{margin:0;color:#651b35;font-size:15px}
+#ledgeraCommsPanel p{margin:0;color:#6c5b63;font-size:12px;line-height:1.5}
+#ledgeraCommsPanel input,#ledgeraCommsPanel textarea{width:100%;box-sizing:border-box;border:1px solid #cbbbc1;border-radius:6px;padding:10px;font:14px Arial;color:#291923;background:#fff}
+#ledgeraCommsPanel textarea{min-height:95px;resize:vertical}
+#ledgeraCommsPanel .lc-actions{display:flex;gap:8px;flex-wrap:wrap}
+#ledgeraCommsPanel .lc-btn{border:1px solid #aa7945;border-radius:6px;background:#651b35;color:#fff;padding:9px 12px;font-weight:600;cursor:pointer}
+#ledgeraCommsPanel .lc-btn.secondary{background:#fff;color:#651b35}
+#ledgeraCommsPanel .lc-btn:disabled{opacity:.5;cursor:not-allowed}
+#ledgeraCommsPreview{width:100%;max-height:250px;object-fit:contain;background:#201820;border-radius:6px}
+#ledgeraCommsStatus{font-size:12px;color:#651b35;min-height:16px}
+@media(min-width:650px){#ledgeraCommsPanel .lc-body{grid-template-columns:1fr 1fr}#ledgeraCommsPanel .lc-email{grid-column:1/-1}}
+</style>
+<div id="ledgeraCommsOverlay" aria-hidden="true">
+ <section id="ledgeraCommsPanel" role="dialog" aria-modal="true" aria-labelledby="ledgeraCommsTitle">
+  <header><div><strong id="ledgeraCommsTitle">Ledgera Capture &amp; Client Communication</strong><div style="font-size:11px;opacity:.8;margin-top:3px">Record • Photograph • Share • Email</div></div><button type="button" id="ledgeraCommsClose" aria-label="Close">×</button></header>
+  <div class="lc-body">
+   <section class="lc-card">
+    <h3>🎙 Voice recording</h3><p>Record a meeting note, client instruction or job update using your microphone.</p>
+    <div class="lc-actions"><button class="lc-btn" id="ledgeraRecordStart" type="button">Start recording</button><button class="lc-btn secondary" id="ledgeraRecordStop" type="button" disabled>Stop &amp; save</button></div>
+    <audio id="ledgeraAudioPreview" controls style="width:100%;display:none"></audio>
+    <div class="lc-actions"><button class="lc-btn secondary" id="ledgeraShareAudio" type="button" disabled>Share recording</button></div>
+   </section>
+   <section class="lc-card">
+    <h3>📷 Take a picture</h3><p>Use your phone camera to capture receipts, stock, products or completed work.</p>
+    <video id="ledgeraCameraPreview" autoplay playsinline muted style="display:none;width:100%;max-height:220px;background:#201820;border-radius:6px"></video>
+    <img id="ledgeraPhotoPreview" alt="Captured photo preview" style="display:none;width:100%;max-height:220px;object-fit:contain;background:#201820;border-radius:6px"/>
+    <div class="lc-actions"><button class="lc-btn" id="ledgeraCameraStart" type="button">Open camera</button><button class="lc-btn secondary" id="ledgeraTakePhoto" type="button" disabled>Take picture</button><button class="lc-btn secondary" id="ledgeraCameraStop" type="button" disabled>Close camera</button></div>
+    <div class="lc-actions"><button class="lc-btn secondary" id="ledgeraSharePhoto" type="button" disabled>Share picture</button></div>
+   </section>
+   <section class="lc-card lc-email">
+    <h3>✉️ Email a client</h3><p>Prepare a client email. Your email app opens with the details filled in; review and press Send there. Automatic sending requires a connected business email service.</p>
+    <input id="ledgeraEmailTo" type="email" placeholder="Client email address"/>
+    <input id="ledgeraEmailSubject" type="text" placeholder="Subject (e.g. Your Ledgera service update)"/>
+    <textarea id="ledgeraEmailBody" placeholder="Write the quotation, progress update, delivery notice or message..."></textarea>
+    <div class="lc-actions"><button class="lc-btn" id="ledgeraEmailOpen" type="button">Open email app</button><button class="lc-btn secondary" id="ledgeraEmailClear" type="button">Clear</button></div>
+   </section>
+   <section class="lc-card lc-email">
+    <h3>↗️ Share files with people</h3><p>Share the latest recording or photo using your phone's supported share menu (for example, a messaging app or nearby sharing).</p>
+    <div class="lc-actions"><button class="lc-btn secondary" id="ledgeraShareLatest" type="button" disabled>Share latest capture</button></div>
+   </section>
+   <div id="ledgeraCommsStatus" role="status" aria-live="polite"></div>
+  </div>
+ </section>
+</div>
+<script id="ledgeraCommsV1Script">
+(()=> {
+ const $=id=>document.getElementById(id);
+ const overlay=$('ledgeraCommsOverlay');if(!overlay||$('ledgeraCommsLaunch'))return;
+ let audioStream=null,recorder=null,audioBlob=null,audioUrl=null,cameraStream=null,photoBlob=null,photoUrl=null,latestFile=null;
+ const status=m=>{$('ledgeraCommsStatus').textContent=m};
+ const open=()=>{overlay.classList.add('open');overlay.setAttribute('aria-hidden','false')};
+ const close=()=>{overlay.classList.remove('open');overlay.setAttribute('aria-hidden','true');stopCamera();if(recorder&&recorder.state==='recording')recorder.stop();if(audioStream){audioStream.getTracks().forEach(t=>t.stop());audioStream=null}};
+ function addLaunch(){
+  const tools=$('ledgeraHeaderTools');
+  if(!tools||$('ledgeraCommsLaunch'))return false;
+  const b=document.createElement('button');b.id='ledgeraCommsLaunch';b.type='button';b.textContent='＋';b.title='Record, take pictures, share and email clients';b.setAttribute('aria-label','Open capture and client communication tools');b.addEventListener('click',open);tools.appendChild(b);return true;
+ }
+ if(!addLaunch()){const mo=new MutationObserver(()=>{if(addLaunch())mo.disconnect()});mo.observe(document.body,{childList:true,subtree:true})}
+ $('ledgeraCommsClose').onclick=close;
+ overlay.addEventListener('click',e=>{if(e.target===overlay)close()});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&overlay.classList.contains('open'))close()});
+ $('ledgeraRecordStart').onclick=async()=>{
+  try{
+   if(!navigator.mediaDevices?.getUserMedia||!window.MediaRecorder){status('Audio recording is not supported by this browser. Try an updated Chrome browser.');return}
+   audioStream=await navigator.mediaDevices.getUserMedia({audio:true});
+   const types=['audio/webm;codecs=opus','audio/webm','audio/mp4'];const mime=types.find(t=>MediaRecorder.isTypeSupported?.(t));
+   recorder=new MediaRecorder(audioStream,mime?{mimeType:mime}:undefined);const chunks=[];
+   recorder.ondataavailable=e=>{if(e.data?.size)chunks.push(e.data)};
+   recorder.onstop=()=>{
+    audioBlob=new Blob(chunks,{type:recorder.mimeType||'audio/webm'});
+    if(audioUrl)URL.revokeObjectURL(audioUrl);audioUrl=URL.createObjectURL(audioBlob);
+    $('ledgeraAudioPreview').src=audioUrl;$('ledgeraAudioPreview').style.display='block';
+    latestFile=new File([audioBlob],'ledgera-voice-note.'+(audioBlob.type.includes('mp4')?'m4a':'webm'),{type:audioBlob.type});
+    $('ledgeraShareAudio').disabled=false;$('ledgeraShareLatest').disabled=false;
+    $('ledgeraRecordStart').disabled=false;$('ledgeraRecordStop').disabled=true;
+    if(audioStream){audioStream.getTracks().forEach(t=>t.stop());audioStream=null}
+    status('Recording saved in this page session. Use Share recording to send it.');
+   };
+   recorder.start();$('ledgeraRecordStart').disabled=true;$('ledgeraRecordStop').disabled=false;status('Recording… tap Stop & save when finished.');
+  }catch(e){status(e.name==='NotAllowedError'?'Microphone permission was denied. Allow microphone access in browser settings.':'Could not start recording: '+e.message)}
+ };
+ $('ledgeraRecordStop').onclick=()=>{if(recorder&&recorder.state==='recording')recorder.stop()};
+ async function shareFile(file){
+  if(!file){status('Nothing to share yet. Record audio or take a picture first.');return}
+  try{
+   if(navigator.share&&(!navigator.canShare||navigator.canShare({files:[file]}))){await navigator.share({files:[file],title:'Shared from Ledgera'});status('Share menu opened. Choose the person or app.')}
+   else{const url=URL.createObjectURL(file);const a=document.createElement('a');a.href=url;a.download=file.name;a.click();setTimeout(()=>URL.revokeObjectURL(url),30000);status('This browser cannot share files directly. The file was downloaded; attach it in your messaging app.')}
+  }catch(e){if(e.name!=='AbortError')status('Sharing was not completed: '+e.message)}
+ }
+ $('ledgeraShareAudio').onclick=()=>shareFile(latestFile);
+ $('ledgeraCameraStart').onclick=async()=>{
+  try{
+   if(!navigator.mediaDevices?.getUserMedia){status('Camera access is not supported in this browser.');return}
+   cameraStream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'}},audio:false});
+   $('ledgeraCameraPreview').srcObject=cameraStream;$('ledgeraCameraPreview').style.display='block';$('ledgeraCameraPreview').play();
+   $('ledgeraTakePhoto').disabled=false;$('ledgeraCameraStop').disabled=false;$('ledgeraCameraStart').disabled=true;status('Camera ready. Point it at the item and tap Take picture.');
+  }catch(e){status(e.name==='NotAllowedError'?'Camera permission was denied. Allow camera access in browser settings.':'Could not open camera: '+e.message)}
+ };
+ function stopCamera(){if(cameraStream){cameraStream.getTracks().forEach(t=>t.stop());cameraStream=null}$('ledgeraCameraPreview').srcObject=null;$('ledgeraCameraPreview').style.display='none';$('ledgeraTakePhoto').disabled=true;$('ledgeraCameraStop').disabled=true;$('ledgeraCameraStart').disabled=false}
+ $('ledgeraCameraStop').onclick=stopCamera;
+ $('ledgeraTakePhoto').onclick=()=>{
+  const v=$('ledgeraCameraPreview');if(!v.videoWidth){status('Camera is not ready yet.');return}
+  const c=document.createElement('canvas');c.width=v.videoWidth;c.height=v.videoHeight;c.getContext('2d').drawImage(v,0,0);
+  c.toBlob(blob=>{
+   if(!blob){status('Could not capture the picture.');return}
+   photoBlob=blob;if(photoUrl)URL.revokeObjectURL(photoUrl);photoUrl=URL.createObjectURL(blob);
+   $('ledgeraPhotoPreview').src=photoUrl;$('ledgeraPhotoPreview').style.display='block';
+   latestFile=new File([blob],'ledgera-photo.jpg',{type:'image/jpeg'});
+   $('ledgeraSharePhoto').disabled=false;$('ledgeraShareLatest').disabled=false;status('Picture captured. Share it with a client or colleague.');
+  },'image/jpeg',.9);
+ };
+ $('ledgeraSharePhoto').onclick=()=>shareFile(photoBlob?new File([photoBlob],'ledgera-photo.jpg',{type:'image/jpeg'}):null);
+ $('ledgeraShareLatest').onclick=()=>shareFile(latestFile);
+ $('ledgeraEmailOpen').onclick=()=>{
+  const to=$('ledgeraEmailTo').value.trim(),subject=$('ledgeraEmailSubject').value.trim(),body=$('ledgeraEmailBody').value.trim();
+  if(!to||!to.includes('@')){status('Enter a valid client email address first.');$('ledgeraEmailTo').focus();return}
+  if(!subject||!body){status('Add an email subject and message before opening your email app.');return}
+  const url='mailto:'+encodeURIComponent(to)+'?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);
+  window.location.href=url;status('Your email app should open with the message ready. Review it and press Send.');
+ };
+ $('ledgeraEmailClear').onclick=()=>{$('ledgeraEmailTo').value='';$('ledgeraEmailSubject').value='';$('ledgeraEmailBody').value='';status('Email fields cleared.')};
+ window.LedgeraComms={open,close,shareFile};
+})();
+</script>
+
+</body></html>
