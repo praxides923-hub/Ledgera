@@ -984,4 +984,67 @@ window.LedgeraProductScanner={open,close,start,stop,find};
   if(palette)palette.setAttribute('aria-hidden','true');
 })();
 </script>
+\n
+<style id="ledgeraLayoutCorrectionV2">
+/* Voice belongs beside the AI command field, never in a floating bottom dock. */
+#ledgeraVoiceDock{display:none!important}
+#aiVoiceInline{display:inline-flex!important;align-items:center;gap:7px}
+#aiVoiceInline button{min-width:42px;min-height:40px;border-radius:7px!important;background:#651b35!important;color:#fff!important;border:1px solid #aa7945!important;font-size:18px!important}
+#aiVoiceInline button[aria-pressed="true"]{background:#aa7945!important;color:#211018!important}
+#aiVoiceInline .voice-inline-status{font-size:12px;color:#75666d;max-width:150px}
+#evidenceOpen{position:static!important;display:inline-flex!important;margin:0!important}
+#homeAuditEvidenceAction{display:flex!important}
+#nav .businessGroup [data-work="evidenceOpen"]{display:none!important}
+#ledgeraPaletteLaunch,#ledgeraPalette{display:none!important}
+</style>
+<script id="ledgeraLayoutCorrectionV2Script">
+(()=>{
+ const $=id=>document.getElementById(id);
+ function removeGoTo(){
+   $('ledgeraPaletteLaunch')?.remove();
+   $('ledgeraPalette')?.remove();
+ }
+ function mountEvidence(){
+   const app=$('app'),btn=$('evidenceOpen');
+   if(!app||!btn)return;
+   const homeHeading=[...app.querySelectorAll('h1')].find(h=>/Welcome to Ledgera Business OS/i.test(h.textContent));
+   if(!homeHeading){$('homeAuditEvidenceAction')?.remove();return}
+   let section=$('homeAuditEvidenceAction');
+   if(!section){
+     section=document.createElement('section');section.id='homeAuditEvidenceAction';
+     section.style.cssText='margin:14px 0 18px;padding:14px 16px;background:#fff;border:1px solid #dfd1d4;border-left:4px solid #aa7945;border-radius:7px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap';
+     section.innerHTML='<div><strong style="color:#651b35">Audit Evidence &amp; Approval Centre</strong><div style="font-size:12px;color:#75666d;margin-top:4px">Review findings, supporting evidence and approval decisions.</div></div>';
+     homeHeading.insertAdjacentElement('afterend',section);
+   }
+   if(btn.parentElement!==section)section.appendChild(btn);
+ }
+ function mountMic(){
+   const field=$('aiTask'),controls=field?.closest('.wsComposer')?.querySelector('.wsControls');
+   if(!field||!controls||$('aiInlineMic'))return;
+   const wrap=document.createElement('span');wrap.id='aiVoiceInline';
+   wrap.innerHTML='<button type="button" id="aiInlineMic" aria-label="Speak your instruction" title="Speak your instruction">🎙</button><span id="aiInlineVoiceStatus" class="voice-inline-status">Tap to speak</span>';
+   const attach=controls.querySelector('.wsAttach');
+   if(attach)attach.insertAdjacentElement('afterend',wrap);else controls.prepend(wrap);
+   const mic=$('aiInlineMic'),status=$('aiInlineVoiceStatus');
+   mic.addEventListener('click',()=>{
+     field.focus();
+     try{field.setSelectionRange(field.value.length,field.value.length)}catch(e){}
+     if(window.LedgeraVoice?.start){
+       status.textContent='Listening…';
+       mic.setAttribute('aria-pressed','true');
+       window.LedgeraVoice.start();
+     }else status.textContent='Voice unavailable in this browser';
+   });
+   const observer=new MutationObserver(()=>{
+     const st=$('ledgeraVoiceStatus');
+     if(st&&status)status.textContent=st.textContent;
+     if(mic&&st&&!/Listening/.test(st.textContent))mic.setAttribute('aria-pressed','false');
+   });
+   const st=$('ledgeraVoiceStatus');if(st)observer.observe(st,{childList:true,subtree:true,characterData:true});
+ }
+ function refresh(){removeGoTo();mountEvidence();mountMic()}
+ refresh();
+ new MutationObserver(refresh).observe(document.body,{childList:true,subtree:true});
+})();
+</script>
 \n</body></html>
