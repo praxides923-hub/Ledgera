@@ -863,4 +863,67 @@ window.LedgeraVoice={start,stop,speak,supported:!!SpeechRecognition};
 })();
 </script>
 
+
+<style id="ledgeraProductScannerStyle">
+#ledgeraScanLaunch{position:fixed;right:14px;bottom:76px;z-index:100850;background:#651b35;color:#fff;border:2px solid #aa7945;border-radius:24px;padding:11px 15px;font:600 13px "Segoe UI",Arial;box-shadow:0 4px 16px #32101f44}
+#ledgeraScanModal{display:none;position:fixed;inset:0;z-index:101000;background:#1b1017b8;padding:14px;overflow:auto}
+#ledgeraScanModal.open{display:block}
+#ledgeraScanModal .scanCard{max-width:650px;margin:4vh auto;background:#fbf7f3;color:#30242a;border:1px solid #aa7945;border-radius:12px;padding:17px;box-shadow:0 14px 44px #0005}
+#ledgeraScanModal .scanHead{display:flex;align-items:center;gap:10px;justify-content:space-between}
+#ledgeraScanModal h2{margin:0;color:#651b35}
+#ledgeraScanModal video,#ledgeraScanModal .photoPreview{width:100%;max-height:300px;object-fit:contain;background:#241923;border-radius:8px;margin:10px 0}
+#ledgeraScanModal label{display:block;margin:9px 0;color:#651b35;font-weight:600}
+#ledgeraScanModal input{display:block;width:100%;box-sizing:border-box;padding:10px;margin-top:4px;border:1px solid #cdbdc4;border-radius:6px;background:white;color:#30242a}
+#ledgeraScanModal .scanActions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+#ledgeraScanModal button{padding:9px 12px;border:1px solid #cdbdc4;border-radius:6px;background:white;color:#651b35}
+#ledgeraScanModal button.primary{background:#651b35;color:white}
+#ledgeraScanModal .scanNote{background:#f1e3e7;border-left:4px solid #aa7945;padding:10px;margin:10px 0;font-size:13px}
+</style>
+<button id="ledgeraScanLaunch" type="button">▦ Scan product</button>
+<section id="ledgeraScanModal" aria-label="Ledgera product scanner" role="dialog" aria-modal="true">
+ <div class="scanCard">
+  <div class="scanHead"><h2>Product Scanner</h2><button type="button" id="ledgeraScanClose">✕ Close</button></div>
+  <p>Scan a barcode to find a matching product or register a new item in Inventory.</p>
+  <video id="ledgeraScanVideo" playsinline muted></video>
+  <div class="scanActions"><button class="primary" id="ledgeraStartScan" type="button">Start camera scanner</button><button id="ledgeraStopScan" type="button">Stop camera</button></div>
+  <div class="scanNote" id="ledgeraScanStatus" role="status">Camera access requires your permission. Barcode scanning depends on browser support.</div>
+  <label>Barcode number <input id="ledgeraBarcode" inputmode="numeric" autocomplete="off" placeholder="Scan or enter barcode"></label>
+  <div class="scanActions"><button id="ledgeraLookupBarcode" type="button">Find in inventory</button></div>
+  <div id="ledgeraScanMatch"></div>
+  <div id="ledgeraNewProduct" hidden>
+   <h3>Register scanned product</h3>
+   <label>Product name <input id="ledgeraProductName" maxlength="120" placeholder="Product name"></label>
+   <label>Opening quantity <input id="ledgeraProductQty" type="number" min="0" step="any" value="0"></label>
+   <label>Selling price (KES) <input id="ledgeraProductPrice" type="number" min="0" step="any" value="0"></label>
+   <label>Unit cost (KES) <input id="ledgeraProductCost" type="number" min="0" step="any" value="0"></label>
+   <label>Reorder level <input id="ledgeraProductReorder" type="number" min="0" step="any" value="0"></label>
+   <label>Optional product photo <input id="ledgeraProductPhoto" type="file" accept="image/*" capture="environment"></label>
+   <img class="photoPreview" id="ledgeraPhotoPreview" hidden alt="Selected product preview">
+   <p class="scanNote">The photo is only previewed in this version; AI image identification and barcode catalogue lookup need a connected recognition service.</p>
+   <div class="scanActions"><button class="primary" id="ledgeraSaveProduct" type="button">Save product to inventory</button></div>
+  </div>
+ </div>
+</section>
+<script id="ledgeraProductScanner">
+(()=>{'use strict';
+const modal=document.getElementById('ledgeraScanModal'),video=document.getElementById('ledgeraScanVideo'),status=document.getElementById('ledgeraScanStatus'),barcode=document.getElementById('ledgeraBarcode'),match=document.getElementById('ledgeraScanMatch'),form=document.getElementById('ledgeraNewProduct');
+let stream=null,detector=null,loop=false,lastCode='',photoUrl='';
+const $=id=>document.getElementById(id);
+function say(t){status.textContent=t}
+function stop(){loop=false;if(stream){stream.getTracks().forEach(t=>t.stop());stream=null}video.srcObject=null;say('Camera stopped. You can enter a barcode manually.')}
+function open(){modal.classList.add('open');barcode.focus()}
+function close(){stop();modal.classList.remove('open')}
+function getProducts(){try{return JSON.parse(localStorage.getItem('ledgera.operations.v3')||'{}').products||[]}catch{return []}}
+function find(){const code=barcode.value.trim();if(!code){say('Enter or scan a barcode first.');return}const p=getProducts().find(x=>String(x.barcode||'')===code);if(p){match.innerHTML='<div class="scanNote"><strong>Product found:</strong> '+esc(p.name)+' · SKU '+esc(p.id)+' · Barcode '+esc(code)+'</div>';form.hidden=true;say('Existing inventory record found.')}else{match.innerHTML='<div class="scanNote">No product with this barcode is registered yet. You can add it below.</div>';form.hidden=false;say('New barcode detected. Complete the product details.');$('ledgeraProductName').focus()}}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+async function start(){if(!navigator.mediaDevices?.getUserMedia){say('Camera access is unavailable. Enter the barcode manually.');return}if(!('BarcodeDetector'in window)){say('This browser does not expose native barcode detection. Enter the barcode manually; photo recognition is not connected yet.');return}try{const supported=await BarcodeDetector.getSupportedFormats();const formats=['ean_13','ean_8','upc_a','upc_e','code_128','code_39','itf','qr_code'].filter(x=>supported.includes(x));if(!formats.length){say('No supported barcode formats found. Enter the barcode manually.');return}detector=new BarcodeDetector({formats});stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'}},audio:false});video.srcObject=stream;await video.play();loop=true;say('Camera active. Hold the barcode inside the camera view.');scanFrame()}catch(e){stop();say('Could not start camera: '+(e.name||'permission or device error'))}}
+async function scanFrame(){if(!loop||!detector||video.readyState<2)return requestAnimationFrame(scanFrame);try{const codes=await detector.detect(video);if(codes.length&&codes[0].rawValue){barcode.value=codes[0].rawValue;lastCode=codes[0].rawValue;stop();find();return}}catch(e){}if(loop)requestAnimationFrame(scanFrame)}
+function saveProduct(){const code=barcode.value.trim(),name=$('ledgeraProductName').value.trim(),qty=Number($('ledgeraProductQty').value),price=Number($('ledgeraProductPrice').value),cost=Number($('ledgeraProductCost').value),reorder=Number($('ledgeraProductReorder').value);if(!code||!name){say('Barcode and product name are required.');return}if([qty,price,cost,reorder].some(x=>!Number.isFinite(x)||x<0)){say('Enter valid non-negative quantities and prices.');return}let d;try{d=JSON.parse(localStorage.getItem('ledgera.operations.v3')||'{}')}catch{d=null}if(!d||!Array.isArray(d.products)||!Array.isArray(d.audit)){say('Inventory storage is unavailable. Open Ledgera Inventory first and try again.');return}if(d.products.some(p=>String(p.barcode||'')===code)){say('This barcode is already registered.');find();return}d.seq=(Number(d.seq)||0)+1;const id='SKU-'+String(d.seq).padStart(4,'0');d.products.push({id,name,barcode:code,opening:qty,price,cost,reorder});d.audit.push({date:new Date().toISOString(),action:'Created product '+id+' from barcode scanner'});try{localStorage.setItem('ledgera.operations.v3',JSON.stringify(d))}catch(e){say('Could not save product: browser storage may be full.');return}match.innerHTML='<div class="scanNote"><strong>Saved:</strong> '+esc(name)+' · SKU '+esc(id)+' · Barcode '+esc(code)+'</div>';form.hidden=true;say('Product saved to this browser inventory.');window.Ops?.open?.('Inventory','Products')}
+$('ledgeraScanLaunch').onclick=open;$('ledgeraScanClose').onclick=close;$('ledgeraStartScan').onclick=start;$('ledgeraStopScan').onclick=stop;$('ledgeraLookupBarcode').onclick=find;$('ledgeraSaveProduct').onclick=saveProduct;
+$('ledgeraProductPhoto').onchange=e=>{if(photoUrl)URL.revokeObjectURL(photoUrl);const file=e.target.files?.[0];if(!file){$('ledgeraPhotoPreview').hidden=true;return}photoUrl=URL.createObjectURL(file);$('ledgeraPhotoPreview').src=photoUrl;$('ledgeraPhotoPreview').hidden=false};
+modal.addEventListener('click',e=>{if(e.target===modal)close()});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&modal.classList.contains('open'))close()});
+window.LedgeraProductScanner={open,close,start,stop,find};
+})();
+</script>
+
 </body></html>
