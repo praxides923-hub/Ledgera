@@ -1444,44 +1444,77 @@ header{position:relative}
 </style>
 
 
+
 <style id="ledgeraDataIntegrationV1">
-#ldiOpen{margin:10px 0;padding:10px 15px;border:1px solid #aa7945;border-radius:8px;background:#651b35;color:white;font-weight:600}
-#ldiHub{display:none;position:fixed;inset:0;z-index:140000;overflow:auto;background:#f6f0e9;color:#30242a;padding:16px;font:14px Arial}
+#ldiOpen{margin:10px 0;padding:12px 18px;border:1px solid #b58c55;border-radius:9px;background:#651b35;color:white;font-weight:600}
+#ldiHub{display:none;position:fixed;inset:0;z-index:140000;overflow:auto;background:#f4efeb;color:#30242a;font:14px "Segoe UI",Arial}
 #ldiHub.open{display:block}
-#ldiHub .ldi-shell{max-width:1050px;margin:auto}
-#ldiHub .ldi-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
-#ldiHub .ldi-hero{background:linear-gradient(125deg,#2d1322,#70263f);color:white;border-radius:16px;padding:24px;margin:15px 0;border:1px solid #aa7945}
-#ldiHub .ldi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
-#ldiHub article{background:white;border:1px solid #dfd1d4;border-radius:10px;padding:16px}
-#ldiHub h3{color:#651b35;margin-top:0}
-#ldiHub button{padding:9px 12px;border:1px solid #aa7945;background:white;color:#651b35;border-radius:7px;cursor:pointer}
-#ldiHub .ldi-state{font-size:12px;color:#75666d}
-#ldiHub .ldi-flow{padding:15px;border-left:3px solid #aa7945;background:white;margin:15px 0;line-height:1.8}
+#ldiHub *{box-sizing:border-box}
+#ldiHub .ldi-top{background:#29131f;color:#fff;padding:16px 22px;display:flex;justify-content:space-between;align-items:center;gap:10px;border-bottom:1px solid #aa7945;flex-wrap:wrap}
+#ldiHub .ldi-top h2{color:white;margin:3px 0;font-size:21px}
+#ldiHub .ldi-shell{max-width:1200px;margin:auto;padding:18px}
+#ldiHub .ldi-hero{position:relative;overflow:hidden;background:radial-gradient(circle at 88% 50%,#8a3c56,#421329 44%,#26121e 90%);color:white;border-radius:18px;padding:28px;margin-bottom:16px;border:1px solid #aa7945}
+#ldiHub .ldi-hero h1{color:white;font-size:clamp(26px,5vw,42px);margin:10px 0;max-width:600px}
+#ldiHub .ldi-hero p{max-width:570px;color:#eadce1;line-height:1.6}
+#ldiHub .ldi-hero:after{content:"◈";position:absolute;right:4%;top:0;font-size:170px;line-height:1;color:#e4bd7624;pointer-events:none}
+#ldiHub .ldi-tabs{display:flex;gap:7px;overflow:auto;margin:12px 0;padding-bottom:5px}
+#ldiHub button{padding:10px 13px;border:1px solid #d8c7cc;background:white;color:#651b35;border-radius:8px;cursor:pointer;white-space:nowrap}
+#ldiHub button:hover,#ldiHub button[aria-selected="true"],#ldiHub .ldi-primary{background:#651b35;color:white;border-color:#aa7945}
+#ldiHub .ldi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(205px,1fr));gap:12px}
+#ldiHub article{background:white;border:1px solid #dfd1d4;border-radius:13px;padding:17px;min-width:0}
+#ldiHub article h3{color:#651b35;margin:8px 0;font-size:16px}
+#ldiHub article p{line-height:1.5;color:#65545d}
+#ldiHub .ldi-icon{font-size:23px;color:#aa7945}
+#ldiHub .ldi-state{font-size:12px;margin:12px 0;color:#75666d}
+#ldiHub .ldi-ready{color:#286b53}
+#ldiHub .ldi-planned{color:#92612f}
+#ldiHub .ldi-flow{padding:15px;border-left:3px solid #aa7945;background:white;margin:15px 0;line-height:1.8;border-radius:6px}
+#ldiHub .ldi-metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:10px;margin:12px 0}
+#ldiHub .ldi-metrics article{padding:13px}
+#ldiHub .ldi-metrics strong{display:block;font-size:26px;color:#651b35;margin-top:6px}
+#ldiHub input[type=file]{max-width:100%;margin:12px 0}
+#ldiHub table{border-collapse:collapse;width:100%;font-size:12px}
+#ldiHub th,#ldiHub td{padding:8px;border:1px solid #dfd1d4;text-align:left;white-space:nowrap}
+#ldiHub .ldi-table{overflow:auto;max-height:320px}
+#ldiHub .ldi-panel{background:white;border:1px solid #dfd1d4;padding:18px;border-radius:12px;margin-top:14px}
+#ldiHub .ldi-note{color:#75666d;font-size:12px}
 </style>
 <section id="ldiHub" aria-label="Ledgera Data Intelligence Studio">
+<header class="ldi-top"><div><small>LEDGERA / DATA INTELLIGENCE</small><h2>◈ Intelligence Studio</h2></div><button id="ldiClose">✕ Close workspace</button></header>
 <div class="ldi-shell">
-<div class="ldi-head"><div><small>LEDGERA BUSINESS OS / INTEGRATIONS</small><h1>Data Intelligence Studio</h1></div><button id="ldiClose">✕ Close</button></div>
-<div class="ldi-hero"><small>DATA INTELLIGENCE ENGINE / V0.1</small><h2>Connect. Transform. Analyse. Deliver.</h2><p>One workspace for spreadsheet, database, programming and business intelligence workflows.</p></div>
-<div class="ldi-flow"><b>Workflow</b><br>1. Import data → 2. Clean & validate → 3. Analyse → 4. Build reports → 5. Deliver to client</div>
-<div class="ldi-grid">
-<article><h3>▦ Excel & CSV</h3><p>Use spreadsheet exports with Ledgera's existing data transformation tools.</p><p class="ldi-state">Available now: CSV workflow</p><button data-ldi="Data Studio">Open CSV Studio</button></article>
-<article><h3>▤ Google Sheets</h3><p>Clean exported spreadsheet data using the existing Google Cleaning workspace.</p><p class="ldi-state">Available now: exported data workflow</p><button data-ldi="Google Cleaning">Open Google Cleaning</button></article>
-<article><h3>◈ SQL & MySQL</h3><p>Future database connector, schema explorer, query workspace and business analysis.</p><p class="ldi-state">Planned · Not connected</p></article>
-<article><h3>⌘ Python Analytics</h3><p>Future secure processing for advanced transformations, statistics and automation.</p><p class="ldi-state">Planned · No Python runtime connected</p></article>
-<article><h3>▥ Power BI</h3><p>Prepare compatible data for external business intelligence reports and dashboards.</p><p class="ldi-state">Export-based workflow · No direct connection</p></article>
-<article><h3>◫ Tableau</h3><p>Prepare structured datasets for external visual analysis and dashboards.</p><p class="ldi-state">Export-based workflow · No direct connection</p></article>
-<article><h3>◎ Business Intelligence</h3><p>Use Ledgera's existing reports and analytics workspaces to review business performance.</p><p class="ldi-state">Existing workspace</p><button data-ldi="Analytics">Open Analytics</button></article>
-<article><h3>✓ Quality & Delivery</h3><p>Validate datasets, review discrepancies and prepare client-ready deliverables.</p><p class="ldi-state">Existing workspace</p><button data-ldi="Reports">Open Reports</button></article>
-<article><h3>↗ Integration Manager</h3><p>Future connector management for authorized business accounts, credentials and connection status.</p><p class="ldi-state">Planned · No external accounts connected</p></article>
-</div></div></section>
+<div class="ldi-hero"><small>INTELLIGENCE ENGINE / 01</small><h1>Connect. Transform. Analyse. Deliver.</h1><p>A unified workspace for spreadsheets, databases, analytics programming and business intelligence. Start with local CSV analysis or explore the integration roadmap.</p><button class="ldi-primary" data-view="import">↑ Import dataset</button> <button data-view="connectors">Explore integrations</button></div>
+<div class="ldi-metrics"><article>Dataset rows<strong id="ldiRows">—</strong></article><article>Columns<strong id="ldiCols">—</strong></article><article>Missing cells<strong id="ldiMissing">—</strong></article><article>Duplicate rows<strong id="ldiDupes">—</strong></article></div>
+<nav class="ldi-tabs" aria-label="Intelligence sections"><button data-view="overview" aria-selected="true">◈ Overview</button><button data-view="import">↑ Data Connect</button><button data-view="quality">✓ Quality Lab</button><button data-view="connectors">⌘ Integration Hub</button><button data-view="reports">▥ Reports</button></nav>
+<div id="ldiContent"></div>
+</div></section>
 <script id="ledgeraDataIntegrationV1Script">
 (()=>{
- const hub=document.getElementById('ldiHub');
- const open=()=>{hub.classList.add('open');document.getElementById('ldiClose').focus()};
- const close=()=>hub.classList.remove('open');
- document.getElementById('ldiClose').addEventListener('click',close);
- hub.addEventListener('click',e=>{const b=e.target.closest('[data-ldi]');if(!b)return;close();if(typeof window.openPage==='function')window.openPage(b.dataset.ldi)});
- function mount(){const app=document.getElementById('app');if(!app)return;const h=[...app.querySelectorAll('h1,h2')].find(x=>x.textContent.trim()==='Data Studio');if(!h||app.querySelector('#ldiOpen'))return;const b=document.createElement('button');b.id='ldiOpen';b.textContent='◈ Open Data Intelligence Studio';b.onclick=open;h.insertAdjacentElement('afterend',b)}
+ const hub=document.getElementById('ldiHub'),content=document.getElementById('ldiContent');
+ let rows=[],headers=[],filename='',active='overview';
+ const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ const cards=[
+ ['▦','Excel & CSV','Import spreadsheet exports and work with the existing CSV transformation engine.','Available now: CSV','Data Studio'],
+ ['▤','Google Sheets','Process exported spreadsheet data in the Google Cleaning workspace.','Available now: export workflow','Google Cleaning'],
+ ['◈','SQL & MySQL','Database connections, schema explorer and SQL analysis workspace.','Planned · Not connected'],
+ ['⌘','Python Analytics','Advanced transformations, statistics and automated processing.','Planned · No runtime'],
+ ['▥','Power BI','Prepare compatible datasets for external dashboards.','Export workflow · No direct connection'],
+ ['◫','Tableau','Prepare structured datasets for external visual analysis.','Export workflow · No direct connection'],
+ ['◎','Business Intelligence','Review business performance in the existing analytics workspace.','Existing workspace','Analytics'],
+ ['✓','Quality & Delivery','Review discrepancies and prepare client-ready reports.','Existing workspace','Reports'],
+ ['↗','Integration Manager','Manage authorized connections and connector status in a future backend.','Planned · No accounts connected']];
+ function metrics(){const missing=rows.reduce((n,r)=>n+r.filter(x=>!String(x).trim()).length,0);const dupes=rows.length-new Set(rows.map(r=>JSON.stringify(r))).size;for(const [id,val] of Object.entries({ldiRows:rows.length||'—',ldiCols:headers.length||'—',ldiMissing:rows.length?missing:'—',ldiDupes:rows.length?dupes:'—'}))document.getElementById(id).textContent=val}
+ function table(){return '<div class="ldi-table"><table><thead><tr>'+headers.map(h=>'<th>'+esc(h)+'</th>').join('')+'</tr></thead><tbody>'+rows.slice(0,30).map(r=>'<tr>'+r.map(c=>'<td>'+esc(c)+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>'}
+ function render(view){active=view;hub.querySelectorAll('.ldi-tabs button').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.view===view)));
+ if(view==='overview'){content.innerHTML='<div class="ldi-flow"><b>WORKFLOW</b><br>01 Import → 02 Clean & validate → 03 Analyse → 04 Build reports → 05 Deliver</div><div class="ldi-grid">'+cards.map(c=>'<article><div class="ldi-icon">'+c[0]+'</div><h3>'+c[1]+'</h3><p>'+c[2]+'</p><div class="ldi-state '+(c[4]?'ldi-ready':'ldi-planned')+'">'+c[3]+'</div>'+(c[4]?'<button data-workspace="'+c[4]+'">Open workspace →</button>':'<button data-view="connectors">View integration plan</button>')+'</article>').join('')+'</div>'}
+ if(view==='connectors'){content.innerHTML='<div class="ldi-panel"><h2>Integration Hub</h2><p>Connector readiness and current access methods. No external account is connected by this interface.</p><div class="ldi-grid">'+cards.slice(0,6).map(c=>'<article><div class="ldi-icon">'+c[0]+'</div><h3>'+c[1]+'</h3><p>'+c[2]+'</p><div class="ldi-state '+(c[4]?'ldi-ready':'ldi-planned')+'">'+c[3]+'</div></article>').join('')+'</div><div class="ldi-flow">Future connector architecture: authorized account → secure backend → permitted data source → Ledgera analysis → approved delivery.</div></div>'}
+ if(view==='import'){content.innerHTML='<div class="ldi-panel"><h2>Data Connect / CSV Import</h2><p>Choose a CSV file from your device. Analysis stays in this browser session. For Excel or Google Sheets, export as CSV first.</p><input id="ldiFile" type="file" accept=".csv,text/csv"><div id="ldiPreview">'+(rows.length?'<p><b>'+esc(filename)+'</b> · Showing up to 30 rows</p>'+table():'No dataset loaded.')+'</div></div>';document.getElementById('ldiFile').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const parsed=parseCSV(await f.text());if(parsed.length<2)throw Error('CSV needs a header and at least one data row.');headers=parsed[0];rows=parsed.slice(1).filter(r=>r.some(x=>x.trim())).map(r=>headers.map((_,i)=>r[i]||''));filename=f.name;metrics();render('import')}catch(err){document.getElementById('ldiPreview').textContent=err.message}}}
+ if(view==='quality'){const missing=rows.reduce((n,r)=>n+r.filter(x=>!String(x).trim()).length,0);const duplicates=rows.length-new Set(rows.map(r=>JSON.stringify(r))).size;content.innerHTML='<div class="ldi-panel"><h2>Quality Lab</h2>'+(rows.length?'<p><b>'+esc(filename)+'</b></p><div class="ldi-grid"><article><h3>Missing values</h3><strong>'+missing+'</strong></article><article><h3>Duplicate rows</h3><strong>'+duplicates+'</strong></article><article><h3>Dataset size</h3><strong>'+rows.length+' × '+headers.length+'</strong></article></div><p>Review missing values and duplicate records before transforming or delivering data. Duplicate counts exclude the first occurrence.</p>':'<p>No dataset loaded.</p><button data-view="import">Import CSV to begin</button>')+'</div>'}
+ if(view==='reports'){content.innerHTML='<div class="ldi-panel"><h2>Report Production</h2><p>Use the existing Ledgera reporting workspace for business deliverables. Power BI and Tableau remain external tools.</p><button data-workspace="Reports">Open Ledgera Reports</button> <button data-workspace="Analytics">Open Business Analytics</button></div>'}
+ }
+ function parseCSV(text){const out=[];let row=[],cell='',quoted=false;for(let i=0;i<text.length;i++){const c=text[i];if(c==='"'){if(quoted&&text[i+1]==='"'){cell+='"';i++}else quoted=!quoted}else if(c===','&&!quoted){row.push(cell);cell=''}else if((c==='\n'||c==='\r')&&!quoted){if(c==='\r'&&text[i+1]==='\n')i++;row.push(cell);out.push(row);row=[];cell=''}else cell+=c}if(quoted)throw Error('Unclosed quoted CSV field.');if(cell||row.length){row.push(cell);out.push(row)}if(out.length)out[0][0]=out[0][0].replace(/^\uFEFF/,'');return out}
+ hub.addEventListener('click',e=>{const v=e.target.closest('[data-view]'),w=e.target.closest('[data-workspace]');if(v)render(v.dataset.view);if(w){hub.classList.remove('open');if(typeof window.openPage==='function')window.openPage(w.dataset.workspace)}});
+ document.getElementById('ldiClose').onclick=()=>hub.classList.remove('open');
+ function mount(){const app=document.getElementById('app');if(!app)return;const h=[...app.querySelectorAll('h1,h2')].find(x=>x.textContent.trim()==='Data Studio');if(!h||app.querySelector('#ldiOpen'))return;const b=document.createElement('button');b.id='ldiOpen';b.textContent='◈ Open Data Intelligence Studio';b.onclick=()=>{hub.classList.add('open');metrics();render(active);document.getElementById('ldiClose').focus()};h.insertAdjacentElement('afterend',b)}
  mount();new MutationObserver(mount).observe(document.getElementById('app')||document.body,{childList:true,subtree:true});
 })();
 </script>
