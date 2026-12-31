@@ -595,4 +595,4 @@ function sample(){load([['SKU','Product','Opening Stock','Received','Sold','Clos
 root.querySelectorAll('[data-pw]').forEach(b=>b.onclick=()=>{view=b.dataset.pw;render()});$('pwClose').onclick=()=>root.classList.remove('open');window.LedgeraProWorkbench={open:()=>{root.classList.add('open');render()}};
 })();
 </script>
-</body></html>
+<script id="ledgera-workbench-launcher">(()=>{const add=()=>{const bar=document.getElementById('lcTop');if(!bar||document.getElementById('topDataWorkbench'))return;const b=document.createElement('button');b.id='topDataWorkbench';b.type='button';b.textContent='Data & Analytics';b.title='Open Data Workbench, Data Analytics and Audit';b.onclick=()=>window.LedgeraProWorkbench?.open();b.style.cssText='background:#fff;color:#651b35;border:1px solid #aa7945;padding:8px 10px;border-radius:4px;font-weight:600;white-space:nowrap';const h=document.getElementById('topHardware');if(h)h.insertAdjacentElement('afterend',b);else bar.append(b)};add();new MutationObserver(add).observe(document.body,{childList:true,subtree:true})})();</script></body></html>
