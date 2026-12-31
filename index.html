@@ -1047,4 +1047,51 @@ window.LedgeraProductScanner={open,close,start,stop,find};
  new MutationObserver(refresh).observe(document.body,{childList:true,subtree:true});
 })();
 </script>
+\n
+<style id="ledgeraHeaderToolsV3">
+#ledgeraScanLaunch{display:none!important}
+#ledgeraHeaderTools{display:inline-flex;align-items:center;gap:6px;vertical-align:middle;margin-left:8px}
+#ledgeraHeaderTools button{min-width:40px;height:38px;padding:5px 10px;border:1px solid #aa7945;border-radius:6px;background:#651b35;color:#fff;font-size:17px;cursor:pointer}
+#ledgeraHeaderTools button[aria-pressed="true"]{background:#aa7945;color:#211018}
+#ledgeraHeaderVoiceStatus{display:none;position:absolute;top:100%;right:8px;z-index:110000;background:#fff;color:#651b35;border:1px solid #aa7945;border-radius:5px;padding:6px 9px;font-size:12px;max-width:230px}
+header{position:relative}
+@media(max-width:650px){#ledgeraHeaderTools{gap:4px;margin-left:4px}#ledgeraHeaderTools button{min-width:36px;height:36px;padding:4px 7px}}
+</style>
+<script id="ledgeraHeaderToolsV3Script">
+(()=>{
+ const $=id=>document.getElementById(id);
+ const search=document.querySelector('header input[placeholder="Search for anything in Ledgera..."]');
+ if(!search)return;
+ let recognition=null,listening=false;
+ const tools=document.createElement('span');tools.id='ledgeraHeaderTools';
+ tools.innerHTML='<button type="button" id="ledgeraSearchMic" title="Speak; your words will appear in the search bar" aria-label="Voice search" aria-pressed="false">🎙</button><button type="button" id="ledgeraSearchScanner" title="Open product barcode scanner" aria-label="Scan product barcode">▦</button>';
+ search.insertAdjacentElement('afterend',tools);
+ const status=document.createElement('span');status.id='ledgeraHeaderVoiceStatus';tools.appendChild(status);
+ function say(message){status.textContent=message;status.style.display='block'}
+ function stop(){if(recognition){try{recognition.stop()}catch(e){}}}
+ $('ledgeraSearchMic').addEventListener('click',()=>{
+   const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+   if(!SR){say('Voice typing is not supported in this browser. Try Chrome on Android or use your keyboard microphone.');return}
+   if(listening){stop();return}
+   if(!window.isSecureContext){say('Voice input requires a secure HTTPS page.');return}
+   try{
+     recognition=new SR();recognition.lang='en-KE';recognition.interimResults=true;recognition.continuous=false;
+     recognition.onstart=()=>{listening=true;$('ledgeraSearchMic').setAttribute('aria-pressed','true');say('Listening… speak now. Your words will appear here.');search.focus()};
+     recognition.onresult=e=>{
+       let text='';
+       for(let i=0;i<e.results.length;i++)text+=e.results[i][0].transcript;
+       search.value=text;search.dispatchEvent(new Event('input',{bubbles:true}));
+     };
+     recognition.onerror=e=>{say(e.error==='not-allowed'?'Microphone permission denied. Allow microphone access in your browser.':'Voice input error: '+e.error);};
+     recognition.onend=()=>{listening=false;$('ledgeraSearchMic').setAttribute('aria-pressed','false');if(search.value.trim())say('Speech added to search. Press Enter or continue editing.');else say('Voice input stopped. Tap the microphone to try again.')};
+     recognition.start();
+   }catch(e){listening=false;$('ledgeraSearchMic').setAttribute('aria-pressed','false');say('Could not start microphone. Check browser permission and try again.')}
+ });
+ $('ledgeraSearchScanner').addEventListener('click',()=>{
+   if(window.LedgeraProductScanner){window.LedgeraProductScanner.open();return}
+   say('Product scanner is still loading. Try again in a moment.');
+ });
+ document.addEventListener('click',e=>{if(!tools.contains(e.target)&&e.target!==search)status.style.display='none'});
+})();
+</script>
 \n</body></html>
