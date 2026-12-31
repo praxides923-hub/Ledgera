@@ -944,6 +944,7 @@ window.LedgeraProductScanner={open,close,start,stop,find};
 <script id="ledgeraProfessionalRefinementV1Script">
 (()=>{
   const $=id=>document.getElementById(id);
+  const evidenceButton=$('evidenceOpen');
   function placeVoice(){
     const controls=$('aiTask')?.closest('.wsComposer')?.querySelector('.wsControls');
     if(!controls||$('aiVoiceInline'))return;
@@ -960,18 +961,19 @@ window.LedgeraProductScanner={open,close,start,stop,find};
     });
   }
   function placeEvidence(){
-    const app=$('app'),button=$('evidenceOpen');
+    const app=$('app'),button=evidenceButton;
     if(!app||!button)return;
     const heading=[...app.querySelectorAll('h1')].find(x=>/Welcome to Ledgera Business OS/i.test(x.textContent));
-    if(!heading){return}
-    if(button.parentElement!==app){
-      const area=document.createElement('section');
+    if(!heading)return;
+    let area=app.querySelector('#homeAuditEvidenceAction');
+    if(!area){
+      area=document.createElement('section');
       area.id='homeAuditEvidenceAction';
       area.style.cssText='margin:12px 0 18px;padding:14px 16px;background:#fff;border:1px solid #dfd1d4;border-left:4px solid #aa7945;border-radius:6px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap';
       area.innerHTML='<div><strong style="color:#651b35">Audit Evidence &amp; Approval Centre</strong><div style="font-size:12px;color:#75666d;margin-top:4px">Review audit findings, supporting evidence and approval decisions.</div></div>';
       heading.insertAdjacentElement('afterend',area);
-      area.appendChild(button);
     }
+    if(button.parentElement!==area)area.appendChild(button);
   }
   function refresh(){placeVoice();placeEvidence()}
   refresh();
