@@ -413,4 +413,34 @@ if(sidebar)new MutationObserver(mountBusiness).observe(sidebar,{childList:true})
 function mountAssistant(){const bar=document.getElementById('lcTop'),assistant=document.getElementById('assistLauncher');if(bar&&assistant&&assistant.parentElement!==bar){assistant.textContent='Assistant';bar.prepend(assistant);return true}return false}
 if(!mountAssistant()){const observer=new MutationObserver(()=>{if(mountAssistant())observer.disconnect()});observer.observe(document.body,{childList:true,subtree:true})}
 })();
+</script>
+<style id="enterprise-placement-v2">
+#nav .businessGroup [data-work="hpOpen"]{display:none!important}
+#hpOpen{display:none!important}
+#lcTop #topHardware{order:-2;background:#7b2846;color:#fff;font-weight:700;border-color:#c49a65;white-space:nowrap}
+#lcTop #lcSearch{order:0}#lcTop #lcSettings{order:1}#lcTop #lcAccount{order:2}
+#assistLauncher{display:none!important}
+#lcAssistantEntry{display:block;width:100%;text-align:left;padding:14px;margin:8px 0;border:1px solid #aa7945;border-radius:6px;background:#651b35;color:#fff;cursor:pointer;font-weight:600}
+#lcAssistantEntry small{display:block;font-weight:400;margin-top:4px}
+@media(max-width:650px){#lcTop #topHardware{max-width:110px;white-space:normal;line-height:1.2}#lcTop{max-width:95vw;align-items:center}}
+</style>
+<script id="enterprise-placement-script">
+(()=>{
+const bar=document.getElementById('lcTop');
+const settings=document.getElementById('lcSettings');
+const panel=document.getElementById('lcPanel');
+if(!bar||!settings||!panel)return;
+const assistant=document.getElementById('assistLauncher');
+if(assistant&&assistant.parentElement===bar)document.body.append(assistant);
+if(!document.getElementById('topHardware')){
+const b=document.createElement('button');b.id='topHardware';b.type='button';b.textContent='Hardware Audit & Services';b.title='Open Hardware Audit & Service Operations';b.onclick=()=>document.getElementById('hpOpen')?.click();bar.prepend(b);
+}
+function addAssistant(){
+if(!panel.classList.contains('open')||!panel.querySelector('#lcSize')||panel.querySelector('#lcAssistantEntry'))return;
+const b=document.createElement('button');b.id='lcAssistantEntry';b.type='button';b.innerHTML='🤖 Ledgera AI Assistant<small>Navigation, voice, screen preview and preferences</small>';
+b.onclick=()=>{const a=document.getElementById('assistLauncher');if(!a)return;panel.classList.remove('open');a.click();};
+const sections=panel.querySelectorAll('section');const anchor=sections[1]||sections[0];if(anchor)anchor.insertAdjacentElement('afterend',b);else panel.append(b);
+}
+settings.addEventListener('click',addAssistant);
+})();
 </script></body></html>
