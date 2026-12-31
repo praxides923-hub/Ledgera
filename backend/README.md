@@ -53,3 +53,21 @@ The endpoint returns a task ID, structured plan, status and any missing connecti
 5. Add task status/history, retries, rollback where the underlying service supports it, and quality checks.
 
 Never put provider keys or service-role keys in frontend JavaScript or GitHub Pages.
+
+## Automated tests
+Run the backend tests locally with Node.js 20 or newer:
+
+```sh
+npm test
+```
+
+GitHub Actions runs these tests automatically when backend files change. The tests use mocked authentication and AI-provider responses; they do not contact real customer accounts or prove a live deployment.
+
+## Deploy the Worker (owner action still required)
+1. Create or sign in to a Cloudflare account and install Wrangler locally.
+2. From this `backend/` directory, run `npx wrangler login` and then `npx wrangler deploy`.
+3. Add the required Worker secrets using `npx wrangler secret put SUPABASE_URL`, `SUPABASE_ANON_KEY`, and `OPENAI_API_KEY`. Enter each value only in the secure Wrangler prompt, never in GitHub files or chat.
+4. Set the Worker variable `ALLOWED_ORIGIN` to `https://praxides923-hub.github.io` in the Cloudflare dashboard (or Wrangler configuration).
+5. Visit the deployed `/health` URL. A successful health response confirms the gateway is reachable, not that sign-in or AI planning is fully configured.
+
+Do not deploy until a Supabase project exists and its authentication settings are configured. The current gateway remains planning-only; it does not execute external actions.
