@@ -1230,4 +1230,126 @@ header{position:relative}
 })();
 </script>
 
+
+<!-- Ledgera Google Workspace & Data Operations Workbench V1 -->
+<style id="ledgeraGoogleWorkbenchV1Style">
+#ledgeraGoogleWorkbench{position:fixed;inset:0;z-index:130000;background:#f7f2ee;color:#30242a;display:none;overflow:auto;font:14px "Segoe UI",Arial}
+#ledgeraGoogleWorkbench.open{display:block}#ledgeraGoogleWorkbench *{box-sizing:border-box}
+#ledgeraGoogleWorkbench .gw-top{position:sticky;top:0;background:#421329;color:#fff;padding:14px 18px;border-bottom:3px solid #aa7945;display:flex;align-items:center;gap:12px;z-index:2}
+#ledgeraGoogleWorkbench .gw-top strong{font-size:16px}#ledgeraGoogleWorkbench .gw-top span{flex:1;font-size:12px;color:#eadde2}
+#ledgeraGoogleWorkbench .gw-top button,#ledgeraGoogleWorkbench button{border:1px solid #aa7945;border-radius:5px;padding:9px 12px;background:#651b35;color:#fff;cursor:pointer}
+#ledgeraGoogleWorkbench .gw-wrap{max-width:1150px;margin:auto;padding:20px}
+#ledgeraGoogleWorkbench h1,#ledgeraGoogleWorkbench h2,#ledgeraGoogleWorkbench h3{color:#651b35}
+#ledgeraGoogleWorkbench .gw-note{background:#fff;border:1px solid #e2d5d9;border-left:4px solid #aa7945;padding:13px;border-radius:6px;line-height:1.5}
+#ledgeraGoogleWorkbench .gw-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;margin:14px 0}
+#ledgeraGoogleWorkbench .gw-card{background:#fff;border:1px solid #e0d4d8;border-radius:7px;padding:13px;display:flex;flex-direction:column;gap:7px}
+#ledgeraGoogleWorkbench .gw-card b{color:#651b35}#ledgeraGoogleWorkbench .gw-card small{color:#786971;line-height:1.4}
+#ledgeraGoogleWorkbench .gw-status{font-size:11px;color:#8a5a22;font-weight:700}
+#ledgeraGoogleWorkbench .gw-work{background:#fff;border:1px solid #ded0d5;border-radius:8px;padding:16px;margin-top:18px}
+#ledgeraGoogleWorkbench input[type=file]{max-width:100%;padding:10px;border:1px dashed #aa7945;border-radius:6px;background:#fff}
+#ledgeraGoogleWorkbench .gw-actions{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+#ledgeraGoogleWorkbench button.secondary{background:#fff;color:#651b35}
+#ledgeraGoogleWorkbench button:disabled{opacity:.45;cursor:not-allowed}
+#ledgeraGoogleWorkbench .gw-result{font-size:13px;color:#651b35;line-height:1.6;white-space:pre-wrap}
+#ledgeraGoogleWorkbench table{width:100%;border-collapse:collapse;font-size:12px;background:#fff}
+#ledgeraGoogleWorkbench th,#ledgeraGoogleWorkbench td{border:1px solid #e1d5d9;padding:7px;text-align:left;max-width:220px;overflow:hidden;text-overflow:ellipsis}
+#ledgeraGoogleWorkbench th{background:#f1e3e7;color:#651b35}
+</style>
+<section id="ledgeraGoogleWorkbench" aria-label="Google Workspace and data operations">
+ <div class="gw-top"><strong>LEDGERA / GOOGLE WORKSPACE &amp; DATA OPERATIONS</strong><span>File intake • Data cleaning • Connected services</span><button type="button" id="gwClose">Close ×</button></div>
+ <div class="gw-wrap">
+  <h1>AI Data Operations Workbench</h1>
+  <p>One workspace for client files, Google tools and data-processing jobs.</p>
+  <div class="gw-note"><b>Connection status:</b> Google services below are listed as integration targets, not connected accounts. Secure Google OAuth and a backend must be configured before Ledgera can read or write a client's Google Drive, Sheets, Docs or BigQuery.</div>
+  <h2>Google services to connect</h2>
+  <div class="gw-grid" id="gwServices"></div>
+  <section class="gw-work">
+   <h2>Clean a spreadsheet file</h2>
+   <p>Upload a CSV file to remove empty rows, trim extra spaces, standardise column headings and remove exact duplicate rows. Your file is processed in this browser; it is not uploaded to a server.</p>
+   <input id="gwCsvFile" type="file" accept=".csv,text/csv"/>
+   <div class="gw-actions"><button id="gwClean" type="button" disabled>Clean spreadsheet</button><button id="gwDownload" type="button" class="secondary" disabled>Download cleaned CSV</button><button id="gwReset" type="button" class="secondary">Reset</button></div>
+   <div class="gw-result" id="gwReport" role="status" aria-live="polite">No file selected.</div>
+   <div style="overflow:auto;margin-top:12px" id="gwPreview"></div>
+  </section>
+  <section class="gw-work">
+   <h2>AI job assignment workflow</h2>
+   <p>Target workflow: client request → file intake → assign Data Cleaner / Document Worker / Reporting Worker → quality inspection → owner approval where needed → deliver finished files.</p>
+   <div class="gw-grid">
+    <div class="gw-card"><b>AI Data Cleaner</b><small>Sheets, Apps Script, BigQuery and Dataform</small></div>
+    <div class="gw-card"><b>AI Document Worker</b><small>Drive, Docs, Slides and Document AI</small></div>
+    <div class="gw-card"><b>AI Reporting Worker</b><small>BigQuery and Looker Studio</small></div>
+    <div class="gw-card"><b>Quality Inspector</b><small>Checks totals, missing values, duplicates and output files before delivery</small></div>
+   </div>
+   <div class="gw-note">Automated AI assignment and Google-account actions are not activated yet. This panel is the starting workspace; it does not pretend that an account has been connected.</div>
+  </section>
+ </div>
+</section>
+<script id="ledgeraGoogleWorkbenchV1Script">
+(()=> {
+ const $=id=>document.getElementById(id),panel=$('ledgeraGoogleWorkbench');if(!panel||panel.dataset.ready)return;panel.dataset.ready='1';
+ const services=[
+ ['Google Drive','Store client uploads, organised folders and finished deliverables.'],
+ ['Google Sheets','Clean, structure and validate spreadsheet data.'],
+ ['Google Apps Script','Automate repetitive spreadsheet and document tasks.'],
+ ['Looker Studio','Create interactive business reports and dashboards.'],
+ ['Google BigQuery','Query and process large datasets with SQL.'],
+ ['BigQuery Data Preparation','Prepare and transform data for analysis.'],
+ ['Dataform','Build repeatable SQL transformations and data pipelines.'],
+ ['Cloud Data Fusion','Connect data sources and build data integration pipelines.'],
+ ['Dataflow','Run large-scale batch and streaming data processing.'],
+ ['Document AI','Extract structured information from PDFs and scanned documents.'],
+ ['Google Docs','Create and format client documents and reports.'],
+ ['Google Slides','Generate client presentations.'],
+ ['Google Forms','Collect structured client information and submissions.'],
+ ['Gmail','Send client quotations, progress notices and delivery emails.'],
+ ['Google Cloud Storage','Store files in secure cloud buckets.'],
+ ['Cloud Run + Workflows','Run Ledgera's secure backend and coordinate job steps.'],
+ ['Secret Manager + OAuth','Protect credentials and obtain client-authorised access.']
+ ];
+ $('gwServices').innerHTML=services.map(x=>'<div class="gw-card"><b>'+x[0]+'</b><small>'+x[1]+'</small><span class="gw-status">● SETUP REQUIRED</span></div>').join('');
+ let originalName='',cleanedText='';
+ function parseCSV(text){
+  const rows=[];let row=[],cell='',quoted=false;
+  for(let i=0;i<text.length;i++){const ch=text[i];if(quoted){if(ch==='"'&&text[i+1]==='"'){cell+='"';i++}else if(ch==='"')quoted=false;else cell+=ch}
+   else if(ch==='"')quoted=true;else if(ch===','){row.push(cell);cell=''}else if(ch==='\n'){row.push(cell.replace(/\r$/,''));rows.push(row);row=[];cell=''}else cell+=ch}
+  row.push(cell.replace(/\r$/,''));if(row.some(v=>v!==''))rows.push(row);return rows;
+ }
+ function quote(v){const s=String(v??'');return /[",\n\r]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s}
+ function reset(){cleanedText='';$('gwReport').textContent='No file selected.';$('gwPreview').innerHTML='';$('gwDownload').disabled=true;$('gwClean').disabled=true;$('gwCsvFile').value=''}
+ $('gwCsvFile').addEventListener('change',async e=>{
+  const f=e.target.files?.[0];reset();if(!f)return;
+  if(f.size>12*1024*1024){$('gwReport').textContent='File is larger than 12 MB. Please use a smaller CSV file.';return}
+  originalName=f.name;
+  try{const txt=await f.text();if(!txt.trim())throw Error('The file is empty.');const rows=parseCSV(txt);if(rows.length<1)throw Error('No rows found.');
+   window.__ledgeraGwRawRows=rows;$('gwClean').disabled=false;$('gwReport').textContent='Loaded '+f.name+' • '+Math.max(0,rows.length-1)+' data rows • '+(rows[0]?.length||0)+' columns. Select Clean spreadsheet to process it.';
+   const preview=rows.slice(0,6);$('gwPreview').innerHTML='<table><tbody>'+preview.map((r,i)=>'<tr>'+r.slice(0,8).map(c=>i===0?'<th>'+esc(c)+'</th>':'<td>'+esc(c)+'</td>').join('')+'</tr>').join('')+'</tbody></table>';
+  }catch(err){$('gwReport').textContent='Could not read CSV: '+err.message}
+ });
+ function esc(v){return String(v??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+ $('gwClean').onclick=()=>{
+  const raw=window.__ledgeraGwRawRows;if(!raw?.length)return;
+  const width=Math.max(...raw.map(r=>r.length));let headers=raw[0].map((h,i)=>String(h??'').trim().replace(/\s+/g,' ').replace(/[^\w -]/g,'').replace(/\s/g,'_')||'column_'+(i+1));
+  while(headers.length<width)headers.push('column_'+(headers.length+1));
+  const seenHeaders={};headers=headers.map(h=>{const k=h.toLowerCase();seenHeaders[k]=(seenHeaders[k]||0)+1;return seenHeaders[k]>1?h+'_'+seenHeaders[k]:h});
+  let blank=0,duplicates=0,kept=[],seen=new Set();
+  for(const source of raw.slice(1)){
+   const row=Array.from({length:width},(_,i)=>String(source[i]??'').trim().replace(/\s+/g,' '));
+   if(row.every(v=>v==='')){blank++;continue}
+   const key=JSON.stringify(row);if(seen.has(key)){duplicates++;continue}seen.add(key);kept.push(row);
+  }
+  const all=[headers,...kept];cleanedText=all.map(r=>r.map(quote).join(',')).join('\r\n');
+  $('gwDownload').disabled=false;
+  $('gwReport').textContent='Cleaning complete for '+originalName+'\nRows retained: '+kept.length+'\nEmpty rows removed: '+blank+'\nExact duplicate rows removed: '+duplicates+'\nHeaders standardised: yes\nColumns: '+headers.length+'\n\nReview the preview, then download the cleaned CSV.';
+  $('gwPreview').innerHTML='<table><tbody>'+all.slice(0,8).map((r,i)=>'<tr>'+r.slice(0,8).map(c=>i===0?'<th>'+esc(c)+'</th>':'<td>'+esc(c)+'</td>').join('')+'</tr>').join('')+'</tbody></table>';
+ };
+ $('gwDownload').onclick=()=>{if(!cleanedText)return;const blob=new Blob([cleanedText],{type:'text/csv;charset=utf-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=(originalName.replace(/\.csv$/i,'')||'spreadsheet')+'-cleaned.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),2000)};
+ $('gwReset').onclick=reset;
+ const open=()=>panel.classList.add('open'),close=()=>panel.classList.remove('open');
+ $('gwClose').onclick=close;document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
+ function addButton(){const bar=$('ledgeraHeaderTools')||$('lcTop');if(!bar||$('ledgeraGoogleWorkbenchLaunch'))return false;const b=document.createElement('button');b.id='ledgeraGoogleWorkbenchLaunch';b.type='button';b.textContent='Google & Data';b.title='Open Google integrations and data-cleaning workbench';b.style.cssText='height:38px;padding:5px 10px;border:1px solid #aa7945;border-radius:6px;background:#651b35;color:#fff;font-size:12px;cursor:pointer';b.onclick=open;bar.appendChild(b);return true}
+ if(!addButton()){const mo=new MutationObserver(()=>{if(addButton())mo.disconnect()});mo.observe(document.body,{childList:true,subtree:true})}
+ window.LedgeraGoogleWorkbench={open,close};
+})();
+</script>
+
 </body></html>
