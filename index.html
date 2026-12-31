@@ -926,4 +926,60 @@ window.LedgeraProductScanner={open,close,start,stop,find};
 })();
 </script>
 
-</body></html>
+
+<!-- Ledgera professional navigation and composer refinement -->
+<style id="ledgeraProfessionalRefinementV1">
+  /* Voice belongs with the command composer, not as a floating bottom dock. */
+  #ledgeraVoiceDock{display:none!important}
+  #aiVoiceInline{display:inline-flex;align-items:center;gap:6px}
+  #aiVoiceInline button{min-width:42px;min-height:40px;border-radius:6px;font-size:15px}
+  #aiVoiceInline button[aria-pressed="true"]{background:#aa7945;color:#211018}
+  #aiVoiceInline .voice-inline-status{font-size:12px;color:#75666d;max-width:150px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  /* Audit evidence is a Home workspace action, not a floating shortcut. */
+  #evidenceOpen{position:static!important;display:inline-flex!important;align-items:center;gap:8px;margin:12px 0!important;padding:11px 15px!important;border:1px solid #aa7945!important;border-radius:6px!important;background:#651b35!important;color:#fff!important;box-shadow:none!important;font:600 13px "Segoe UI",Arial!important}
+  #nav .businessGroup [data-work="evidenceOpen"]{display:none!important}
+  /* Remove the redundant Go to launcher; retain the main header search bar. */
+  #ledgeraPaletteLaunch,#ledgeraPalette{display:none!important}
+</style>
+<script id="ledgeraProfessionalRefinementV1Script">
+(()=>{
+  const $=id=>document.getElementById(id);
+  function placeVoice(){
+    const controls=$('aiTask')?.closest('.wsComposer')?.querySelector('.wsControls');
+    if(!controls||$('aiVoiceInline'))return;
+    const wrap=document.createElement('span');wrap.id='aiVoiceInline';
+    wrap.innerHTML='<button type="button" id="aiInlineMic" title="Speak your instruction" aria-label="Speak your instruction">🎙</button><span class="voice-inline-status" id="aiInlineVoiceStatus">Voice input</span>';
+    const attach=controls.querySelector('.wsAttach');
+    if(attach)attach.insertAdjacentElement('afterend',wrap);else controls.prepend(wrap);
+    const mic=$('aiInlineMic'),status=$('aiInlineVoiceStatus');
+    mic.addEventListener('click',()=>{
+      const field=$('aiTask');
+      if(field){field.focus();try{field.setSelectionRange(field.value.length,field.value.length)}catch{}}
+      if(window.LedgeraVoice?.start){status.textContent='Listening…';mic.setAttribute('aria-pressed','true');window.LedgeraVoice.start();setTimeout(()=>{mic.setAttribute('aria-pressed','false');status.textContent='Voice input'},1200)}
+      else status.textContent='Voice input unavailable';
+    });
+  }
+  function placeEvidence(){
+    const app=$('app'),button=$('evidenceOpen');
+    if(!app||!button)return;
+    const heading=[...app.querySelectorAll('h1')].find(x=>/Welcome to Ledgera Business OS/i.test(x.textContent));
+    if(!heading){return}
+    if(button.parentElement!==app){
+      const area=document.createElement('section');
+      area.id='homeAuditEvidenceAction';
+      area.style.cssText='margin:12px 0 18px;padding:14px 16px;background:#fff;border:1px solid #dfd1d4;border-left:4px solid #aa7945;border-radius:6px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap';
+      area.innerHTML='<div><strong style="color:#651b35">Audit Evidence &amp; Approval Centre</strong><div style="font-size:12px;color:#75666d;margin-top:4px">Review audit findings, supporting evidence and approval decisions.</div></div>';
+      heading.insertAdjacentElement('afterend',area);
+      area.appendChild(button);
+    }
+  }
+  function refresh(){placeVoice();placeEvidence()}
+  refresh();
+  const observer=new MutationObserver(refresh);
+  observer.observe(document.body,{childList:true,subtree:true});
+  // Keep the existing global header search as the single navigation/search entry point.
+  const palette=$('ledgeraPalette');
+  if(palette)palette.setAttribute('aria-hidden','true');
+})();
+</script>
+\n</body></html>
