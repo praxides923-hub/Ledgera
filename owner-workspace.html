@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#21151d"><title>Ledgera | Owner Workspace</title>
+<style>
+:root{--ink:#251d23;--muted:#68776e;--line:#dce7df;--wine:#57243c;--wine2:#71384f;--green:#23785c;--bg:#f0f5f1;--soft:#f6faf6;--white:#fff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 Inter,system-ui,Arial}button,input{font:inherit}button{cursor:pointer}.top{background:#21151d;color:white;padding:15px max(18px,calc((100vw - 1180px)/2));display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:3}.brand{font-weight:900;letter-spacing:1.4px}.brand small{display:block;font-size:10px;letter-spacing:1px;color:#c8b4bd;font-weight:500}.wrap{max-width:1180px;margin:auto;padding:28px 18px 60px}.head{display:flex;justify-content:space-between;gap:12px;align-items:center;margin-bottom:20px}.head h1{font-size:30px;letter-spacing:-1px;margin:0}.muted{color:var(--muted)}.btn{border:1px solid var(--line);background:white;color:var(--wine);padding:9px 13px;border-radius:10px;font-weight:700}.primary{background:var(--wine);border-color:var(--wine);color:white}.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.card,.panel{background:var(--white);border:1px solid var(--line);border-radius:15px;box-shadow:0 6px 20px #21151d08}.metric{padding:17px}.metric label{font-size:11px;color:var(--muted);font-weight:700}.metric strong{display:block;font-size:27px;margin-top:5px;letter-spacing:-.7px}.metric small{color:var(--muted);font-size:11px}.columns{display:grid;grid-template-columns:1.2fr .8fr;gap:14px;margin-top:14px}.panel{padding:18px;min-width:0}.panel h2{font-size:16px;margin:0 0 12px}.rowitem{display:flex;justify-content:space-between;gap:10px;padding:11px 0;border-top:1px solid var(--line);align-items:center}.rowitem:first-of-type{border-top:0}.rowitem b{display:block;font-size:12px}.rowitem small{color:var(--muted);font-size:11px}.pill{background:#edf5ef;color:#365e49;border-radius:99px;padding:4px 8px;font-size:10px;white-space:nowrap}.pill.warn{background:#fbf2e8;color:#865b31}.amount{font-weight:800;white-space:nowrap}.calendar{display:grid;gap:8px}.event{border-left:3px solid var(--green);background:var(--soft);padding:9px 11px;border-radius:0 9px 9px 0}.event b{display:block;font-size:12px}.event small{color:var(--muted);font-size:11px}.maplink{color:var(--green);font-weight:700;text-decoration:none;font-size:11px}.auth{max-width:430px;margin:8vh auto;padding:24px}.auth input{width:100%;padding:12px;border:1px solid var(--line);border-radius:9px;margin:6px 0 12px}.auth button{width:100%}.status{font-size:12px;margin-top:10px;color:var(--wine)}.empty{padding:18px 0;color:var(--muted);font-size:12px}.hidden{display:none!important}.toolbar{display:flex;gap:8px;align-items:center}.toolbar select{padding:8px;border:1px solid var(--line);border-radius:9px;background:#fff}@media(max-width:760px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.columns{grid-template-columns:1fr}.head{align-items:flex-start;flex-direction:column}.metric strong{font-size:23px}}
+</style></head><body>
+<header class="top"><div class="brand">LEDGERA <small>PRIVATE OWNER WORKSPACE</small></div><div id="account" class="muted"></div></header>
+<main id="auth" class="panel auth"><h2>Owner sign in</h2><p class="muted">This workspace is private. Sign in using your Ledgera owner account.</p><label>Email</label><input id="email" type="email" autocomplete="username"><label>Password</label><input id="password" type="password" autocomplete="current-password"><button id="login" class="btn primary">Sign in</button><div id="authMsg" class="status"></div></main>
+<main id="app" class="wrap hidden">
+<div class="head"><div><div class="muted" style="font-size:11px;font-weight:800;letter-spacing:1.5px">BUSINESS OVERVIEW</div><h1>Owner dashboard</h1><div class="muted">A focused view of projects, clients, money and deadlines.</div></div><div class="toolbar"><button id="refresh" class="btn">Refresh data</button><button id="logout" class="btn">Sign out</button></div></div>
+<section class="grid">
+<div class="card metric"><label>PROJECTS</label><strong id="projects">—</strong><small>Active and completed projects</small></div>
+<div class="card metric"><label>CLIENTS</label><strong id="clients">—</strong><small>Distinct clients with requests</small></div>
+<div class="card metric"><label>ACTIVE USERS</label><strong id="users">—</strong><small>Registered organisation members</small></div>
+<div class="card metric"><label>NET RECORDED</label><strong id="net">—</strong><small>Paid income minus paid expenses</small></div>
+</section>
+<section class="grid" style="margin-top:12px">
+<div class="card metric"><label>PAID INCOME</label><strong id="income">—</strong><small>Recorded successful receipts</small></div>
+<div class="card metric"><label>PAID EXPENSES</label><strong id="expenses">—</strong><small>Recorded business costs</small></div>
+<div class="card metric"><label>OPEN REQUESTS</label><strong id="requests">—</strong><small>Not yet completed or cancelled</small></div>
+<div class="card metric"><label>UPCOMING DEADLINES</label><strong id="deadlines">—</strong><small>Next 30 days</small></div>
+</section>
+<div class="columns">
+<section class="panel"><h2>Latest transactions</h2><div id="transactions" class="empty">Loading…</div></section>
+<section class="panel"><h2>Upcoming calendar</h2><div id="calendar" class="calendar empty">Loading…</div></section>
+</div>
+<div class="columns">
+<section class="panel"><h2>Client locations</h2><p class="muted" style="font-size:11px;margin-top:-5px">Only city/country details clients voluntarily share with Ledgera appear here.</p><div id="locations" class="empty">Loading…</div></section>
+<section class="panel"><h2>Project pipeline</h2><div id="projectList" class="empty">Loading…</div></section>
+</div>
+<div id="status" class="status"></div>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.57.0/dist/umd/supabase.min.js"></script><script>
+(()=>{const url="https://dsgbcajhoyinolpawida.supabase.co",key="sb_publishable_7EFN1YAGtWarl2j0erpdWA_RxIZGMYQ",db=window.supabase.createClient(url,key);const $=id=>document.getElementById(id);let user=null,org=null;
+const money=(n,c="KES")=>new Intl.NumberFormat("en-KE",{style:"currency",currency:c,maximumFractionDigits:0}).format(Number(n||0));
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const date=s=>s?new Date(s).toLocaleString("en-KE",{dateStyle:"medium",timeStyle:"short"}):"Date not set";
+function msg(t){$("status").textContent=t||""}
+async function boot(){const {data:{session}}=await db.auth.getSession();user=session?.user||null;if(!user){$("auth").classList.remove("hidden");$("app").classList.add("hidden");return;}const {data,error}=await db.from("organizations").select("id,name").eq("owner_id",user.id).limit(1).maybeSingle();if(error||!data){$("auth").classList.remove("hidden");$("app").classList.add("hidden");$("authMsg").textContent=error?.message||"This account does not yet have an owner organisation. Sign in with the account that owns Ledgera.";return;}org=data;$("account").textContent=(user.email||"Owner")+" · "+org.name;$("auth").classList.add("hidden");$("app").classList.remove("hidden");await load();}
+async function load(){msg("Refreshing dashboard…");const oid=org.id;
+const [projects,requests,members,transactions,locations]=await Promise.all([
+db.from("ledgera_projects").select("id,title,status,budget_amount,currency,due_at,created_at").eq("organization_id",oid).order("created_at",{ascending:false}).limit(100),
+db.from("ledgera_client_requests").select("id,user_id,request_text,status,created_at,requested_due_at").order("created_at",{ascending:false}).limit(500),
+db.from("org_members").select("user_id,role").eq("organization_id",oid),
+db.from("ledgera_transactions").select("id,kind,status,amount,currency,description,provider,reference,occurred_at").eq("organization_id",oid).order("occurred_at",{ascending:false}).limit(100),
+db.from("ledgera_client_locations").select("client_user_id,city,country,map_url,updated_at").eq("organization_id",oid)
+]);
+for(const [name,r] of [["projects",projects],["requests",requests],["members",members],["transactions",transactions],["locations",locations]])if(r.error){msg(name+" could not load: "+r.error.message);return;}
+const p=projects.data||[],q=requests.data||[],m=members.data||[],t=transactions.data||[],l=locations.data||[];
+const clientIds=new Set(q.map(x=>x.user_id));const income=t.filter(x=>x.kind==="income"&&x.status==="paid").reduce((s,x)=>s+Number(x.amount),0);const expense=t.filter(x=>x.kind==="expense"&&x.status==="paid").reduce((s,x)=>s+Number(x.amount),0);
+$("projects").textContent=p.length;$("clients").textContent=clientIds.size;$("users").textContent=m.length;$("income").textContent=money(income);$("expenses").textContent=money(expense);$("net").textContent=money(income-expense);$("requests").textContent=q.filter(x=>!["completed","cancelled"].includes(x.status)).length;
+const now=Date.now(),end=now+30*86400000;const events=[...q.filter(x=>x.requested_due_at).map(x=>({title:"Client deadline · "+x.request_text.slice(0,70),at:x.requested_due_at,kind:"request"})),...p.filter(x=>x.due_at).map(x=>({title:"Project · "+x.title,at:x.due_at,kind:"project"}))].filter(x=>new Date(x.at).getTime()>=now&&new Date(x.at).getTime()<=end).sort((a,b)=>new Date(a.at)-new Date(b.at));
+$("deadlines").textContent=events.length;$("calendar").innerHTML=events.length?events.map(e=>'<div class="event"><b>'+esc(e.title)+'</b><small>'+esc(date(e.at))+'</small></div>').join(""):'<div class="empty">No deadlines in the next 30 days.</div>';
+$("transactions").innerHTML=t.length?t.slice(0,8).map(x=>'<div class="rowitem"><div><b>'+esc(x.description)+'</b><small>'+esc(date(x.occurred_at))+' · '+esc(x.status)+' · '+esc(x.provider||"Manual")+'</small></div><span class="amount">'+(x.kind==="expense"?"−":"+")+esc(money(x.amount,x.currency))+'</span></div>').join(""):'<div class="empty">No transactions recorded yet. Revenue is not guessed from quotes or requests.</div>';
+$("projectList").innerHTML=p.length?p.slice(0,8).map(x=>'<div class="rowitem"><div><b>'+esc(x.title)+'</b><small>Due '+esc(date(x.due_at))+'</small></div><span class="pill">'+esc(x.status)+'</span></div>').join(""):'<div class="empty">No projects recorded yet.</div>';
+$("locations").innerHTML=l.length?l.map(x=>'<div class="rowitem"><div><b>'+esc(x.city)+', '+esc(x.country)+'</b><small>Client location shared with consent</small></div><a class="maplink" href="'+esc(x.map_url)+'" target="_blank" rel="noopener">Open Google Maps ↗</a></div>').join(""):'<div class="empty">No client locations shared yet. Add optional city/country sharing to the client portal before this list can populate.</div>';
+msg("Updated "+new Date().toLocaleTimeString("en-KE"));}
+$("login").onclick=async()=>{const {error}=await db.auth.signInWithPassword({email:$("email").value.trim(),password:$("password").value});$("authMsg").textContent=error?.message||"Signed in.";if(!error)await boot();};
+$("password").addEventListener("keydown",e=>{if(e.key==="Enter")$("login").click()});$("refresh").onclick=load;$("logout").onclick=async()=>{await db.auth.signOut();user=null;org=null;boot();};db.auth.onAuthStateChange(()=>{boot();});boot();
+})();
+</script></body></html>
