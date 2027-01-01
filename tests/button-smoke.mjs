@@ -8,15 +8,17 @@ try {
   await page.goto('http://127.0.0.1:4173/', { waitUntil: 'domcontentloaded' });
   await page.locator('#app .home-hero').waitFor({ state: 'visible' });
   assert.match(await page.title(), /Ledgera/i);
-  await page.getByRole('button', { name: /Client Workspace/i }).waitFor({ state: 'visible' });
-  await page.getByRole('button', { name: /Owner Workspace/i }).waitFor({ state: 'visible' });
+  await page.locator('button[onclick*="client.html"]').waitFor({ state: 'visible' });
+  await page.locator('button[onclick*="owner-workspace.html"]').waitFor({ state: 'visible' });
   await page.goto('http://127.0.0.1:4173/client.html', { waitUntil: 'domcontentloaded' });
   await page.locator('#authScreen').waitFor({ state: 'visible' });
   await page.locator('#authTitle').waitFor({ state: 'visible' });
+  await page.locator('#googleBtn').waitFor({ state: 'visible' });
   await page.goto('http://127.0.0.1:4173/owner-workspace.html', { waitUntil: 'domcontentloaded' });
   await page.locator('#auth').waitFor({ state: 'visible' });
   await page.locator('#login').waitFor({ state: 'visible' });
+  await page.locator('#googleLogin').waitFor({ state: 'visible' });
   await page.locator('a[href="./client.html"]').waitFor({ state: 'visible' });
   assert.deepEqual(errors, [], 'Browser JavaScript errors');
-  console.log('Passed: homepage, client sign-in page, owner sign-in page and owner-to-client shortcut.');
+  console.log('Passed: homepage portal shortcuts, client auth UI, owner email and Google auth UI.');
 } finally { await browser.close(); }
