@@ -12,7 +12,7 @@ This document separates code support from a real provider connection. A provider
 - Google OAuth code is present in client.html, but Google is not configured in the Supabase Auth project. This is why Supabase can return an unsupported/not-enabled provider error.
 - The private client-uploads Storage bucket exists and is marked non-public. Its policies restrict uploads to a user's own folder and reads to that user or an authorised Ledgera owner/worker.
 - Row Level Security is enabled on the main Ledgera tables.
-- Supabase Vault is installed and should be used for secrets/tokens that vary by connected user or organisation. Never put provider secrets in browser JavaScript or ordinary client-readable tables.
+- Supabase Vault is installed. A Vault-backed credential-reference table and server-role-only store/read/revoke functions are now deployed. No provider credentials have been stored yet. Never put provider secrets in browser JavaScript or ordinary client-readable tables.
 - The ledgera_connections table currently has zero rows. It stores basic connection status/scopes only; provider credentials and provider-specific adapters have not yet been connected.
 - The gateway currently recognises provider names but refuses writes until a real adapter and approval workflow exist.
 - The current AI analysis function uses sample data. A live model key and a server-side AI adapter are still required.
@@ -138,7 +138,7 @@ There are several unrelated payment products using the name “MaxiPay”. Do no
 ## Implementation order
 
 1. Fix Google sign-in and verify a client can create/sign in to an account.
-2. Add secure connection-secret handling and a real integration test framework.
+2. Implement the first provider adapter and connection verification using the Vault-backed secret store.
 3. Connect one AI provider and verify a real request.
 4. Connect M-Pesa sandbox and payment reconciliation.
 5. Connect n8n + messaging (Twilio/WATI/Africa's Talking).
