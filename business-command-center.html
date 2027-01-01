@@ -91,5 +91,13 @@ function renderInvoices(){$('#invoiceRows').innerHTML=invoices.map(r=>'<tr><td><
 $('#newInvoice').onclick=()=>{const client=prompt('Client name');if(!client)return;const amount=prompt('Invoice amount in KES');if(!amount||!Number.isFinite(Number(amount))||Number(amount)<=0){toast('Enter a valid amount.');return}invoices.push(['INV-'+(2092+invoices.length),client,Number(amount).toLocaleString(),'Not set','New','No']);renderInvoices();toast('Demo invoice row added locally.')};
 })();
 </script>
+<style>
+#ledgeraBackend{margin:22px 0 0;padding:18px;border:1px solid #c8a66a;border-radius:14px;background:#fff;color:#251d22}
+#ledgeraBackend button{margin:5px;padding:9px 12px;border:1px solid #c8a66a;border-radius:8px;background:#421629;color:#fff}
+#ledgeraBackend input,#ledgeraBackend select{padding:9px;border:1px solid #d8cbd0;border-radius:7px;max-width:100%}
+#ledgeraBackend article,#ledgeraBackend details{margin:10px 0;padding:10px;border:1px solid #e8dfe2;border-radius:8px}
+</style>
+<section id="ledgeraBackend"><h2>Cloud Intelligence</h2><p>Sign in on the main Ledgera workspace first, then return here to run the protected cloud demo audit.</p></section>
+<script type="module" src="./cloud-intelligence.mjs"></script>
 </body></html>
 <script type="module" src="./ledgera-navigation.mjs"></script>
